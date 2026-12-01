@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import mapboxgl from 'mapbox-gl';
-import { Plus, Minus, WifiOff } from 'lucide-react';
+import { Plus, Minus, WifiOff, Compass } from 'lucide-react';
 import { fetchCampusData } from '../../navigation/services/dataService';
 import { coordsBounds } from '../../navigation/services/geo';
 import { MAPBOX_TOKEN, RTU_PASIG_CENTER, COLORS } from '../../navigation/constants';
@@ -97,14 +97,221 @@ function normalizeCollection(fc) {
 }
 
 
-function floorFeatures(data, floor) {
+function boundsToClosedRing([minLon, minLat, maxLon, maxLat]) {
+  const w = Number(minLon.toFixed(8));
+  const s = Number(minLat.toFixed(8));
+  const e = Number(maxLon.toFixed(8));
+  const n = Number(maxLat.toFixed(8));
+  return [[w, n], [w, s], [e, s], [e, n], [w, n]];
+}
+
+function extractBounds(structure) {
+  if (Array.isArray(structure.bounds) && structure.bounds.length === 4) {
+    return structure.bounds;
+  }
+  const ring = structure.geometry?.coordinates?.[0] || [];
+  const lons = ring.map((pt) => pt[0]);
+  const lats = ring.map((pt) => pt[1]);
+  return [Math.min(...lons), Math.min(...lats), Math.max(...lons), Math.max(...lats)];
+}
+
+function sliceBoundingBox(bounds, count, direction) {
+  const [minLon, minLat, maxLon, maxLat] = bounds;
+  const dir = (direction || 'north').toLowerCase();
+  const boxes = [];
+
+  if (dir === 'north' || dir === 'south') {
+    const stepLat = (maxLat - minLat) / count;
+    for (let i = 0; i < count; i++) {
+      const sLat = dir === 'north' ? minLat + i * stepLat : maxLat - (i + 1) * stepLat;
+      const nLat = dir === 'north' ? minLat + (i + 1) * stepLat : maxLat - i * stepLat;
+      boxes.push([minLon, Math.min(sLat, nLat), maxLon, Math.max(sLat, nLat)]);
+    }
+  } else {
+    const stepLon = (maxLon - minLon) / count;
+    for (let i = 0; i < count; i++) {
+      const wLon = dir === 'east' ? minLon + i * stepLon : maxLon - (i + 1) * stepLon;
+      const eLon = dir === 'east' ? minLon + (i + 1) * stepLon : maxLon - i * stepLon;
+      boxes.push([Math.min(wLon, eLon), minLat, Math.max(wLon, eLon), maxLat]);
+    }
+  }
+  return boxes;
+}
+
+function sliceStaircase(structure, floorNum, idOffset) {
+  const features = [];
+  const stepInc = structure.step_increment ?? 0.2;
+  const totalSteps = structure.steps || 17;
+  const floorBaseElevation = (floorNum - 1) * 3.5;
+  // Every full-storey stair climbs exactly one storey (3.5 m) so its top meets the next
+  // floor. Steps are numbered in sequence (landing counts as one slot), so a U-turn's
+  // second flight keeps climbing instead of restarting at step 1. 
+  const FLOOR_RISE = 3.5;
+  // Floor 1: only the full-storey stairs are evened out; entrance steps and the canteen
+  // stairs keep their own (shorter) heights.
+  const F1_FULL_STOREY = ['STAIRS-MAE-WEST', 'STAIRS-MAE-EAST', 'STAIRS-CAS-NORTH',
+    'STAIRS-JAVIER-SECURITY', 'STAIRS-JAVIER-JANITORIAL', 'STAIRS-BFMU-CENTRAL'];
+  const evenRise = floorNum >= 2 || F1_FULL_STOREY.includes(structure.id);
+
+  const createTread = (stepNum, absoluteHeight, groundedHeight, box) => {
+    return {
+      type: 'Feature',
+      id: idOffset + stepNum,
+      properties: {
+        feature_type: 'stair_tread',
+        indoor: 'staircase',
+        floor_level: floorNum,
+        level: String(floorNum),
+        type: 'stair_tread',
+        code: `${structure.id}-T${String(stepNum).padStart(2, '0')}`,
+        staircase_id: structure.id,
+        step_number: stepNum,
+        label: '',
+        name: `${structure.name} (Step ${stepNum})`,
+        full_name: `${structure.full_name || structure.name} — Step ${stepNum}`,
+        building: structure.building,
+        height: Number(absoluteHeight.toFixed(2)),
+        grounded_height: Number(groundedHeight.toFixed(2)),
+        color: '#D5D8DC',
+        outline_color: '#AEB6BF',
+        campus: 'Rizal Technological University - Pasig Branch'
+      },
+      geometry: { type: 'Polygon', coordinates: [boundsToClosedRing(box)] }
+    };
+  };
+
+  if (Array.isArray(structure.flights) && structure.flights.length > 0) {
+    let counter = 0;
+    let inc = stepInc;
+    if (evenRise) {
+      const slots = structure.flights.reduce(
+        (n, f) => n + (f.kind === 'landing' ? 1 : (f.steps || 0)), 0);
+      inc = FLOOR_RISE / slots;
+    }
+    for (const flight of structure.flights) {
+      if (flight.kind === 'landing') {
+        counter += 1;
+        const groundedH = evenRise ? Number((counter * inc).toFixed(2)) : 1.75;
+        const h = floorBaseElevation + groundedH;
+        features.push(createTread(evenRise ? counter : (flight.step_number || 9), h, groundedH, flight.bounds));
+      } else {
+        const subBoxes = sliceBoundingBox(flight.bounds, flight.steps, flight.direction);
+        subBoxes.forEach((box, idx) => {
+          const stepNum = evenRise ? counter + idx + 1 : (flight.start_step || 1) + idx;
+          const groundedH = Number((stepNum * inc).toFixed(2));
+          const h = Number((floorBaseElevation + groundedH).toFixed(2));
+          features.push(createTread(stepNum, h, groundedH, box));
+        });
+        counter += flight.steps || 0;
+      }
+    }
+    return features;
+  }
+
+  const bounds = extractBounds(structure);
+  const sliceBoxes = sliceBoundingBox(bounds, totalSteps, structure.direction);
+  const plainInc = evenRise ? FLOOR_RISE / totalSteps : stepInc;
+  sliceBoxes.forEach((box, idx) => {
+    const stepNum = idx + 1;
+    const groundedH = Number((stepNum * plainInc).toFixed(2));
+    const h = Number((floorBaseElevation + groundedH).toFixed(2));
+    features.push(createTread(stepNum, h, groundedH, box));
+  });
+  return features;
+}
+
+// Slice a PWD ramp structure into progressive 'pwd_ramp' polygon features (Floor 1 only).
+function sliceRampStructure(structure) {
+  const bounds = extractBounds(structure);
+  const sliceCount = structure.slices || 12;
+  const startH = structure.start_height ?? 0.05;
+  const targetH = structure.target_height ?? 1.2;
+  const labelSliceIndex = Math.floor(sliceCount / 2);
+  const sliceBoxes = sliceBoundingBox(bounds, sliceCount, structure.direction);
+
+  return sliceBoxes.map((box, idx) => {
+    const sliceNum = idx + 1;
+    const ratio = sliceCount > 1 ? idx / (sliceCount - 1) : 1;
+    const height = Number((startH + ratio * (targetH - startH)).toFixed(2));
+    const isCenterSlice = sliceNum === labelSliceIndex;
+    return {
+      type: 'Feature',
+      properties: {
+        feature_type: 'pwd_ramp',
+        indoor: 'ramp',
+        floor_level: 1,
+        level: '1',
+        type: 'pwd_ramp',
+        code: `${structure.id}-S${String(sliceNum).padStart(2, '0')}`,
+        ramp_id: structure.id,
+        slice_number: sliceNum,
+        label: isCenterSlice ? (structure.label || 'PWD RAMP') : '',
+        name: structure.name,
+        full_name: `${structure.full_name || structure.name} — Incline Section ${sliceNum} (${height}m)`,
+        building: structure.building,
+        height,
+        color: '#A0E7E5',
+        outline_color: '#48C9B0',
+        'fill-extrusion-opacity': 0.88,
+        campus: 'Rizal Technological University - Pasig Branch'
+      },
+      geometry: { type: 'Polygon', coordinates: [boundsToClosedRing(box)] }
+    };
+  });
+}
+
+// Flat "DOWNSTAIRS" transit block (Floor 4): one thin slab, no steps.
+function sliceFlatStair(structure, floorNum, id) {
+  const floorBaseElevation = (floorNum - 1) * 3.5;
+  const groundedH = structure.height ?? 0.1;
+  const ring = structure.geometry?.coordinates?.[0] || boundsToClosedRing(extractBounds(structure));
+  return {
+    type: 'Feature',
+    id,
+    properties: {
+      feature_type: 'stairs_flat',
+      indoor: 'staircase_transit',
+      floor_level: structure.floor_level ?? floorNum,
+      level: String(structure.floor_level ?? floorNum),
+      type: 'stairs_flat',
+      code: structure.id,
+      staircase_id: structure.id,
+      label: structure.label || 'DOWNSTAIRS',
+      name: structure.name,
+      full_name: structure.full_name || structure.name,
+      building: structure.building,
+      height: Number((floorBaseElevation + groundedH).toFixed(2)),
+      grounded_height: groundedH,
+      color: structure.color || '#E5E8E8',
+      outline_color: structure.outline_color || '#BDC3C7',
+      campus: 'Rizal Technological University - Pasig Branch'
+    },
+    geometry: { type: 'Polygon', coordinates: [ring] }
+  };
+}
+
+function processFloorStairs(structures, floorNum, idStart) {
+  const treads = [];
+  (structures || []).forEach((st, idx) => {
+    if (st.type === 'stairs_flat' || st.layout === 'flat') {
+      treads.push(sliceFlatStair(st, floorNum, idStart + idx * 30));
+    } else if (st.type === 'stairs' || st.type === 'stairs_down') {
+      treads.push(...sliceStaircase(st, floorNum, idStart + idx * 30));
+    } else if (st.type === 'ramp') {
+      treads.push(...sliceRampStructure(st));
+    }
+  });
+  return treads;
+}
+
+
+export function floorFeatures(data, floor) {
   const fd = data?.floors?.[floor] || {};
   const rawStructures = Array.isArray(fd.structures)
     ? fd.structures
     : Array.isArray(fd.structures?.features)
       ? fd.structures.features.map((f) => ({
-          type: f.properties?.type,
-          name: f.properties?.name,
+          ...f.properties,
           geometry: f.geometry,
         }))
       : [];
@@ -112,6 +319,10 @@ function floorFeatures(data, floor) {
   return {
     rooms: normalizeCollection(fd.rooms),
     paths: normalizeCollection(fd.paths),
+    detailedStructures: {
+      type: 'FeatureCollection',
+      features: processFloorStairs(rawStructures.filter((s) => s && s.geometry), Number(floor) || 1, 1000),
+    },
     structures: {
       type: 'FeatureCollection',
       features: rawStructures
@@ -123,6 +334,27 @@ function floorFeatures(data, floor) {
         })),
     },
   };
+}
+
+// Fit the selected floor's actual geometry, not the previous route's camera.
+export function fitFloorOverview(map, data, floor, perspective = {}) {
+  if (!map || !data) return;
+  const selected = floor === 'all' ? [1, 2, 3, 4, 5, 6] : [floor];
+  const bounds = new mapboxgl.LngLatBounds();
+  const add = (coords) => {
+    if (!Array.isArray(coords)) return;
+    if (typeof coords[0] === 'number' && typeof coords[1] === 'number') {
+      if (Number.isFinite(coords[0]) && Number.isFinite(coords[1])) bounds.extend(coords.slice(0, 2));
+    } else coords.forEach(add);
+  };
+  for (const n of selected) {
+    const f = floorFeatures(data, n);
+    for (const feature of [...f.rooms.features, ...f.structures.features]) add(feature.geometry?.coordinates);
+  }
+  if (floor === 1 || floor === 'all') for (const f of data.site?.features || []) add(f.geometry?.coordinates);
+  if (bounds.isEmpty()) { map.easeTo({ center: RTU_PASIG_CENTER, zoom: 17.5, pitch: 0, bearing: 0, duration: 500, ...perspective }); return; }
+  const padding = Math.min(64, Math.max(12, Math.floor(Math.min(map.getContainer().clientWidth, map.getContainer().clientHeight) / 6)));
+  map.fitBounds(bounds, { padding, maxZoom: 19.5, pitch: 0, bearing: 0, duration: 550, ...perspective });
 }
 
 // "Route" panel: floor-only Mapbox map (floors 1-6, no campus overview layer) with the route, stairs markers and the play-guide dot
@@ -144,6 +376,8 @@ export default function RouteMapPanel({
   const markersRef = useRef({ start: null, end: null, guide: null, stairs: [], gates: [] });
   const lastFitRef = useRef('');
   const lastFollowRef = useRef(0);
+  const [is3D, setIs3D] = useState(true);
+  const resetCameraRef = useRef(false);
   const [mapLoaded, setMapLoaded] = useState(false);
   const [mapError, setMapError] = useState(!MAPBOX_TOKEN);
 
@@ -163,6 +397,8 @@ export default function RouteMapPanel({
         },
         center: RTU_PASIG_CENTER,
         zoom: 17.5,
+        pitch: 45,
+        bearing: -15,
         minZoom: 16.5,
         maxBounds: [
           [RTU_PASIG_CENTER[0] - BUFFER, RTU_PASIG_CENTER[1] - BUFFER],
@@ -201,6 +437,7 @@ export default function RouteMapPanel({
         map.addSource('rooms', { type: 'geojson', data: fInitial.rooms });
         map.addSource('floor-paths', { type: 'geojson', data: fInitial.paths });
         map.addSource('structures', { type: 'geojson', data: fInitial.structures });
+        map.addSource('lookit-detailed-structures', { type: 'geojson', data: fInitial.detailedStructures });
         map.addSource('route-line', { type: 'geojson', data: EMPTY, lineMetrics: true });
 
         // Parking lots and gates (ground level only), drawn under the rooms like the Mapbox map
@@ -230,6 +467,15 @@ export default function RouteMapPanel({
           });
 
         map.addLayer({ id: 'rooms-fill', type: 'fill', source: 'rooms', paint: { 'fill-color': ROOM_FILL, 'fill-opacity': 0.95 } });
+        map.addLayer({
+          id: 'lookit-rooms-3d', type: 'fill-extrusion', source: 'rooms',
+          paint: {
+            'fill-extrusion-color': ['coalesce', ['get', 'color'], '#EAF0F7'],
+            'fill-extrusion-base': 0,
+            'fill-extrusion-height': ['case', ['has', 'flat_height'], ['get', 'flat_height'], ['==', ['get', 'feature_type'], 'roof'], ['coalesce', ['get', 'roof_thickness'], 0.2], 3.5],
+            'fill-extrusion-opacity': 0.65,
+          },
+        });
         map.addLayer({ id: 'rooms-outline', type: 'line', source: 'rooms', paint: { 'line-color': '#8FA3BA', 'line-width': 0.8 } });
         map.addLayer({
           id: 'structures-fill',
@@ -237,7 +483,16 @@ export default function RouteMapPanel({
           source: 'structures',
           paint: { 'fill-color': ['match', ['get', 'type'], 'ramp', '#A2D9CE', '#C5CBD3'], 'fill-opacity': 0.9 },
         });
-        map.addLayer({ id: 'floor-paths-line', type: 'line', source: 'floor-paths', paint: { 'line-color': '#B8C4D2', 'line-width': 1.2, 'line-dasharray': [2, 2] } });
+        map.addLayer({ id: 'floor-paths-line', type: 'line', source: 'floor-paths', layout: { visibility: 'none' }, paint: { 'line-color': '#B8C4D2', 'line-width': 1.2, 'line-dasharray': [2, 2] } });
+        map.addLayer({
+          id: 'lookit-structures-3d', type: 'fill-extrusion', source: 'lookit-detailed-structures',
+          paint: {
+            'fill-extrusion-color': ['coalesce', ['get', 'color'], '#D5D8DC'],
+            'fill-extrusion-base': 0,
+            'fill-extrusion-height': ['coalesce', ['get', 'grounded_height'], ['get', 'height'], 0.1],
+            'fill-extrusion-opacity': 0.95,
+          },
+        });
         map.addLayer({
           id: 'rooms-labels',
           type: 'symbol',
@@ -296,11 +551,26 @@ export default function RouteMapPanel({
     map.getSource('rooms')?.setData(f.rooms);
     map.getSource('floor-paths')?.setData(f.paths);
     map.getSource('structures')?.setData(f.structures);
+    map.getSource('lookit-detailed-structures')?.setData(f.detailedStructures);
     map.getSource('site')?.setData(activeFloor === 1 && dataRef.current?.site ? dataRef.current.site : EMPTY);
     markersRef.current.gates.forEach((g) => {
       g.getElement().style.display = activeFloor === 1 ? '' : 'none';
     });
   }, [activeFloor, mapLoaded]);
+
+  // Switch rendering layers without rebuilding the map or changing the active route.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapLoaded) return;
+    for (const id of ['rooms-fill', 'rooms-outline', 'structures-fill']) {
+      map.setLayoutProperty(id, 'visibility', is3D ? 'none' : 'visible');
+    }
+    for (const id of ['lookit-rooms-3d', 'lookit-structures-3d']) {
+      map.setLayoutProperty(id, 'visibility', is3D ? 'visible' : 'none');
+    }
+    if (resetCameraRef.current) { resetCameraRef.current = false; return; }
+    map.easeTo({ pitch: is3D ? 45 : 0, bearing: is3D ? -15 : 0, duration: 400 });
+  }, [is3D, mapLoaded]);
 
   // --- Destination room highlight ---
   const destCode = route?.to?.type === 'room' && route.to.floor === activeFloor ? route.to.code : null;
@@ -308,6 +578,8 @@ export default function RouteMapPanel({
     const map = mapRef.current;
     if (!map || !mapLoaded || !map.getLayer('rooms-fill')) return;
     map.setPaintProperty('rooms-fill', 'fill-color', destCode ? ['case', ['==', ['get', 'code'], destCode], '#F3DE8A', ROOM_FILL] : ROOM_FILL);
+    const originalColor = ['coalesce', ['get', 'color'], ROOM_FILL];
+    map.setPaintProperty('lookit-rooms-3d', 'fill-extrusion-color', destCode ? ['case', ['==', ['get', 'code'], destCode], '#F3DE8A', originalColor] : originalColor);
   }, [destCode, mapLoaded, activeFloor]);
 
   // --- Route line, markers and camera for the active floor ---
@@ -325,7 +597,7 @@ export default function RouteMapPanel({
       type: 'FeatureCollection',
       features: legs.map((l) => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: l.coords } })),
     });
-    if (!route) return;
+    if (!route) { fitFloorOverview(map, dataRef.current, activeFloor, { pitch: map.getPitch(), bearing: map.getBearing() }); return; }
 
     if (route.start.floor === activeFloor) {
       m.start = new mapboxgl.Marker({ element: dot(COLORS.gold), anchor: 'center' }).setLngLat(route.start.coordinate).addTo(map);
@@ -343,7 +615,9 @@ export default function RouteMapPanel({
       const pts = legs.flatMap((l) => l.coords).concat(stairs.map((s) => s.coordinate));
       if (pts.length) {
         const [a, b, c, d] = coordsBounds(pts);
-        map.fitBounds([[a, b], [c, d]], { padding: 32, duration: 600, maxZoom: 20 });
+        map.fitBounds([[a, b], [c, d]], { padding: 48, duration: 600, maxZoom: 20, pitch: map.getPitch(), bearing: map.getBearing() });
+      } else {
+        fitFloorOverview(map, dataRef.current, activeFloor, { pitch: map.getPitch(), bearing: map.getBearing() });
       }
     }
   }, [route, activeFloor, mapLoaded]);
@@ -411,6 +685,13 @@ export default function RouteMapPanel({
     map.flyTo({ center: focus.coordinate, zoom: 20, duration: 500, essential: true });
   }, [focus, mapLoaded]);
 
+  const resetView = () => {
+    const map = mapRef.current;
+    if (!map || !mapLoaded) return;
+    if (is3D) { resetCameraRef.current = true; setIs3D(false); }
+    map.stop();
+    fitFloorOverview(map, dataRef.current, activeFloor);
+  };
   const zoom = (dir) => () => (dir > 0 ? mapRef.current?.zoomIn({ duration: 250 }) : mapRef.current?.zoomOut({ duration: 250 }));
   const btn = 'w-8 h-8 rounded-md bg-[#E5EEF7] text-[#0B2545] flex items-center justify-center shadow-sm active:scale-95 transition hover:bg-[#D5E2EE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2545]';
 
@@ -436,6 +717,8 @@ export default function RouteMapPanel({
           <div className="absolute z-20 top-2 right-2 flex flex-col gap-1.5">
             <button type="button" onClick={zoom(1)} aria-label="Zoom in" className={btn}><Plus className="w-4 h-4 stroke-[2.5]" /></button>
             <button type="button" onClick={zoom(-1)} aria-label="Zoom out" className={btn}><Minus className="w-4 h-4 stroke-[2.5]" /></button>
+            <button type="button" onClick={() => setIs3D((v) => !v)} aria-label={is3D ? 'Switch to 2D view' : 'Switch to 3D view'} aria-pressed={is3D} title={is3D ? 'Switch to 2D view' : 'Switch to 3D view'} className={`${btn} text-xs font-bold`}>{is3D ? '2D' : '3D'}</button>
+            <button type="button" onClick={resetView} aria-label="Center map and reset to top view" title="Center map / top view" className={btn}><Compass className="w-4 h-4 stroke-[2.2]" /></button>
           </div>
         )}
 

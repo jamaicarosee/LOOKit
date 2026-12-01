@@ -3044,10 +3044,6 @@
           [
             121.099344364,
             14.572627233
-          ],
-          [
-            121.099481806,
-            14.572627233
           ]
         ]
       }
@@ -4986,6 +4982,68 @@
           [
             121.0993,
             14.573016
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "f1_parking2_east_two_way",
+        "name": "Parking 2 east two-way walkway",
+        "feature_type": "pedestrian_path",
+        "type": "pedestrian_path",
+        "highway": "footway",
+        "floor_level": 1,
+        "level": "1",
+        "kind": "stub",
+        "oneway": false,
+        "color": "#BDC3C7",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.099339037,
+            14.572997482
+          ],
+          [
+            121.099339037,
+            14.57267622
+          ],
+          [
+            121.099344364,
+            14.57264
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "f1_gate2_south_link",
+        "name": "Gate 2 south two-way access",
+        "feature_type": "pedestrian_path",
+        "type": "pedestrian_path",
+        "highway": "footway",
+        "floor_level": 1,
+        "level": "1",
+        "kind": "stub",
+        "oneway": false,
+        "color": "#BDC3C7",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.099344364,
+            14.572586825
+          ],
+          [
+            121.099344364,
+            14.572627233
           ]
         ]
       }

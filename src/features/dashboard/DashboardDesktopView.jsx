@@ -5,6 +5,7 @@ import DesktopSearchSection from './components/desktop/DesktopSearchSection';
 import DesktopFilterRibbon from './components/desktop/DesktopFilterRibbon';
 import DesktopCampusHeader from './components/desktop/DesktopCampusHeader';
 import CampusMapPreview from './components/CampusMapPreview';
+import CampusFloorExplorer from './components/CampusFloorExplorer';
 import useMinLoading from '../loading/hooks/useMinLoading';
 import SkeletonFadeOverlay from '../loading/components/SkeletonFadeOverlay';
 import {
@@ -29,6 +30,7 @@ export default function DashboardDesktopView({
   } = useDashboardState();
 
   const [isMapZoomed, setIsMapZoomed] = useState(false);
+  const [explorerOpen, setExplorerOpen] = useState(false);
 
   // Skeleton for the search bar, filter ribbon and map until the map has painted
   // (at least 600ms, so it never just flashes by when the map is already cached)
@@ -64,22 +66,22 @@ export default function DashboardDesktopView({
       {loading ? (
         <DesktopRibbonSkeleton />
       ) : (
-        <DesktopFilterRibbon
-          activeFilter={activeFilter}
-          setActiveFilter={setActiveFilter}
-        />
+        <>
+          {!explorerOpen && <DesktopFilterRibbon activeFilter={activeFilter} setActiveFilter={setActiveFilter} />}
+          <div className="flex justify-center py-2 px-4">
+            <button type="button" aria-pressed={explorerOpen} onClick={() => setExplorerOpen(v => !v)} className="rounded-lg bg-[#0B2545] text-white px-5 py-2 text-sm font-bold shadow-sm hover:opacity-90 focus-visible:ring-2 focus-visible:ring-[#0B2545]">
+              {explorerOpen ? '← Campus Overview' : 'Explore Campus Floors →'}
+            </button>
+          </div>
+        </>
       )}
 
       {/* 4. Full-Height Map Workspace with Floating Animated Header */}
       <div className="relative flex-1 w-full overflow-hidden flex flex-col">
-        <DesktopCampusHeader isHidden={isMapZoomed || activeFilter !== 'all'} />
-
-        <CampusMapPreview
-          activeFilter={activeFilter}
-          isDesktop
-          onZoomStateChange={setIsMapZoomed}
-          onMapReady={handleMapReady}
-        />
+        {explorerOpen ? <CampusFloorExplorer /> : <>
+          <DesktopCampusHeader isHidden={isMapZoomed || activeFilter !== 'all'} />
+          <CampusMapPreview activeFilter={activeFilter} isDesktop onZoomStateChange={setIsMapZoomed} onMapReady={handleMapReady} />
+        </>}
 
         <SkeletonFadeOverlay visible={loading} className="z-40">
           <DesktopMapSkeleton />

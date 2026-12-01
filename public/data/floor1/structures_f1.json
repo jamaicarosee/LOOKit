@@ -522,7 +522,7 @@
     "name": "Canteen West Flank Staircase",
     "full_name": "Canteen Wing West Flank Staircase (Continuous Upstairs Flight 0.0m-3.5m)",
     "building": "Canteen Wing",
-    "direction": "south",
+    "direction": "north",
     "layout": "continuous",
     "steps": 15,
     "start_height": 0,
