@@ -918,6 +918,16 @@ def build_graph_from_raw(raw: Dict[str, Any]) -> Dict[str, Any]:
             }
         )
 
+    # Gate 1 exit is a distinct search destination, without duplicating the map gate.
+    for f in site_features:
+        p = f.get("properties") or {}
+        if p.get("name") == "Gate 1" and p.get("exit_geometry"):
+            geometry = p["exit_geometry"]
+            locations.append({"id": "gate:Gate 1 Exit", "name": "Gate 1 Exit",
+                              "fullName": "Gate 1 Exit", "type": "gate", "building": None,
+                              "floor": 1, "coordinates": polygon_centroid(geometry),
+                              "geometry": geometry, "keywords": "gate 1 exit outbound"})
+
     for floor in FLOORS:
         rooms = ((raw.get("floors") or {}).get(floor) or {}).get("rooms") or {}
         for f in rooms.get("features", []):
