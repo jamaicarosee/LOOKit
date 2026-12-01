@@ -36,6 +36,9 @@ STAIR_MATCH_MAX_M = 8.0
 ROOM_ATTACH_MAX_M = 60.0
 MACRO_REDUNDANT_M = 4.5
 GATE1_LANE_M = 22.0
+# The one-way lanes start only AFTER the Parking 1 / Parking 2 turn-offs (they join 12.5-13.2 m from the gate),
+# so both parking entrances and the stretch next to Gate 1 are two-way.
+GATE1_LANE_MIN_M = 14.0
 
 JAVIER_BUILDING = "Javier Building"
 JAVIER_LOBBY_TAG = "node:JAVIER_LOBBY"
@@ -171,10 +174,28 @@ def _rise_line(
         a = [min_x if low_at_min else max_x, along]
         b = [max_x if low_at_min else min_x, along]
 
+    # A walkway that joins the ramp 1-3 m before its high end (the building entrance) would otherwise leave a
+    # dead stub: routes walked to the end of the ramp and back again. Trim the ramp to that junction.
+    if kind == "ramp":
+        total = haversine(a, b)
+        best_t = None
+        for l in candidates:
+            if l.get("kind") == "door":
+                continue
+            for v in l["coords"]:
+                r = project_on_line(v, [a, b])
+                if not r or r["distance"] > 0.6:
+                    continue
+                t = haversine(a, r["point"]) / total if total else 0
+                if 0.5 < t < 0.995 and (1 - t) * total <= 3.0 and (best_t is None or t > best_t[0]):
+                    best_t = (t, r["point"])
+        if best_t:
+            b = [best_t[1][0], best_t[1][1]]
+
     return {
         "id": struct.get("id"),
         "name": name,
-        "kind": ("ramp" if (_is_pwd_ramp(e) or re.search(r"(M\.A\.E .*PWD ramp|PCED PWD ramp|Storage PWD ramp|Lobby PWD Ramp)", e.get("name") or "", re.I)) else "walk" if re.match(r"^Lobby (column )?to courtyard ring", e.get("name") or "", re.I) else "entrance-stairs" if (re.search(r"(stair|stairs|staircase|lobby stairs path|door - bfmu)", e.get("name") or "", re.I) or re.match(r"^Connector 4$", (e.get("name") or "").strip(), re.I)) else (e.get("kind") or "walk")),
+        "kind": kind,
         "zone": "entrance",
         "oneway": False,
         "building": struct.get("building"),
@@ -395,6 +416,39 @@ def assign_room_ids(raw: Dict[str, Any]) -> Dict[int, str]:
     return ids
 
 
+def anchor_entries(anchors: Optional[Dict[str, Any]]) -> List[Any]:
+    """[(key, entry)] from macro/location_anchors.json; key matches the location id (building:NAME / parking:NAME)."""
+    out = []
+    for group, prefix in (("buildings", "building"), ("parking", "parking")):
+        for name, entry in ((anchors or {}).get(group) or {}).items():
+            out.append((f"{prefix}:{name}", {**entry, "name": name}))
+    return out
+
+
+def apply_route_preferences(edges: List[Dict[str, Any]], prefs: Optional[Dict[str, Any]]) -> int:
+    """Marks 'discouraged' walkways (macro/route_preferences.json) with a cost factor. Returns how many edges."""
+    n = 0
+    for rule in (prefs or {}).get("discouraged", []) or []:
+        names = [str(x).lower() for x in rule.get("names", [])]
+        box = rule.get("box")
+        factor = float(rule.get("factor", 1))
+        for e in edges:
+            nm = (e.get("name") or "").lower()
+            if not any(x in nm for x in names):
+                continue
+            if box:
+                co = e.get("coords") or []
+                if not co:
+                    continue
+                mx, my = (co[0][0] + co[-1][0]) / 2, (co[0][1] + co[-1][1]) / 2
+                if not (box[0] <= mx <= box[2] and box[1] <= my <= box[3]):
+                    continue
+            if factor > (e.get("costFactor") or 1):
+                e["costFactor"] = factor
+                n += 1
+    return n
+
+
 def load_raw_geojson(data_dir: Path) -> Dict[str, Any]:
     """Reads all static GeoJSON files from the frontend public/data directory."""
     def read_json(rel_path: str) -> Optional[Dict[str, Any]]:
@@ -415,7 +469,9 @@ def load_raw_geojson(data_dir: Path) -> Dict[str, Any]:
             "paths": read_json(f"floor{n}/paths_f{n}.geojson"),
             "structures": read_json(f"floor{n}/structures_f{n}.json"),
         }
-    return {"campus": campus, "site": site, "macroPaths": macro_paths, "floors": floors}
+    prefs = read_json("macro/route_preferences.json") or {}
+    anchors = read_json("macro/location_anchors.json") or {}
+    return {"campus": campus, "site": site, "macroPaths": macro_paths, "floors": floors, "prefs": prefs, "anchors": anchors}
 
 
 def build_graph_from_raw(raw: Dict[str, Any]) -> Dict[str, Any]:
@@ -510,6 +566,18 @@ def build_graph_from_raw(raw: Dict[str, Any]) -> Dict[str, Any]:
                 }
             )
 
+        # A connector drawn in pieces (Connector 2 = part 1 + part 2) must not "snap" the start of part 2 to a
+        # far ramp/corridor: that created a diagonal shortcut across obstacles (stone blocks).
+        for l in own_lines:
+            if l.get("snapStartOnly") and l.get("snapTol"):
+                start = l["coords"][0]
+                for o in own_lines:
+                    if o is l:
+                        continue
+                    if any(haversine(start, oc) <= 0.8 for oc in (o["coords"][0], o["coords"][-1])):
+                        l["snapTol"] = None
+                        break
+
         # Drop redundant macro lines on floor 1
         combined = list(own_lines)
         if floor == 1:
@@ -566,16 +634,17 @@ def build_graph_from_raw(raw: Dict[str, Any]) -> Dict[str, Any]:
                         q_pt = l["coords"][i_c]
                         dp = distance_to_polygon(p_pt, gate1_geom)
                         dq = distance_to_polygon(q_pt, gate1_geom)
-                        if (dp <= GATE1_LANE_M) != (dq <= GATE1_LANE_M):
-                            cut = _lerp(p_pt, q_pt, (GATE1_LANE_M - dp) / (dq - dp))
-                            cur.append(cut)
-                            parts.append(cur)
-                            cur = [cut]
+                        for limit in sorted((GATE1_LANE_MIN_M, GATE1_LANE_M), key=lambda v: (v - dp) / ((dq - dp) or 1e-9)):
+                            if (dp <= limit) != (dq <= limit):
+                                cut = _lerp(p_pt, q_pt, (limit - dp) / (dq - dp))
+                                cur.append(cut)
+                                parts.append(cur)
+                                cur = [cut]
                         cur.append(q_pt)
                     parts.append(cur)
                     for k_idx, coords_part in enumerate(parts):
                         ds = [distance_to_polygon(c, gate1_geom) for c in coords_part]
-                        near = max(ds) <= GATE1_LANE_M + 0.01
+                        near = max(ds) <= GATE1_LANE_M + 0.01 and min(ds) >= GATE1_LANE_MIN_M - 0.01
                         part_id = f"{l['id']}_p{k_idx}" if len(parts) > 1 else l["id"]
                         if not near:
                             new_base.append({**l, "id": part_id, "coords": coords_part, "oneway": False})
@@ -660,7 +729,22 @@ def build_graph_from_raw(raw: Dict[str, Any]) -> Dict[str, Any]:
             c = polygon_centroid(f["geometry"])
             same = [l for l in base if l.get("building") and l.get("building") == props.get("building")]
             pool = same if same else [l for l in base if l.get("zone") != "outdoor" or floor == 1]
-            hit = nearest_on_lines(c, [*pool, *[l for l in extra if l.get("kind") == "ramp"]])
+            # An explicitly drawn door ("f<floor>_door_<code>_<n>" path) always wins over the
+            # nearest-corridor guess, so rooms are entered through the door that was drawn for them.
+            room_code = props.get("code")
+            explicit_doors = [
+                l for l in base
+                if room_code
+                and str(l.get("id") or "").startswith(f"f{floor}_door_{room_code}_")
+            ]
+            any_hit = nearest_on_lines(c, [*pool, *[l for l in extra if l.get("kind") == "ramp"]])
+            hit = nearest_on_lines(c, explicit_doors) if explicit_doors else None
+            # ...but not when the drawn door is much farther than the nearest corridor (PCED walked out its
+            # east door and back again): then the nearest corridor wins.
+            if hit and any_hit and hit["distance"] > any_hit["distance"] + 3.0:
+                hit = any_hit
+            if not hit:
+                hit = any_hit
             if not hit or hit["distance"] > ROOM_ATTACH_MAX_M:
                 continue
             rid = room_ids[id(f)]
@@ -677,6 +761,36 @@ def build_graph_from_raw(raw: Dict[str, Any]) -> Dict[str, Any]:
                     "snapTol": 0.5,
                 }
             )
+
+        if floor == 1:
+            anchor_pool = [l for l in base if l.get("kind") != "entrance-stairs"]
+            for a_key, a_entry in anchor_entries(raw.get("anchors")):
+                if a_entry.get("mode") != "link":
+                    continue
+                a_pt = a_entry["point"]
+                a_hits = []
+                for target in a_entry.get("links") or []:
+                    h = nearest_on_lines(target, anchor_pool)
+                    if h:
+                        a_hits.append(h)
+                if not a_hits:
+                    h = nearest_on_lines(a_pt, anchor_pool)
+                    if h:
+                        a_hits.append(h)
+                for n_hit, h in enumerate(a_hits):
+                    extra.append(
+                        {
+                            "id": f"anchor_{a_key}_{n_hit}",
+                            "name": a_entry["name"],
+                            "kind": "door",
+                            "zone": "outdoor" if a_key.startswith("parking") else "indoor",
+                            "oneway": False,
+                            "building": None,
+                            "coords": [a_pt, h["point"]],
+                            "startTag": f"anchor:{a_key}",
+                            "snapTol": 0.5,
+                        }
+                    )
 
         add_planar(floor, [*base, *extra])
 
@@ -725,6 +839,23 @@ def build_graph_from_raw(raw: Dict[str, Any]) -> Dict[str, Any]:
                 }
             )
 
+    # Pins for buildings / parking lots (macro/location_anchors.json)
+    anchor_pos: Dict[str, List[float]] = {}
+    for a_key, a_entry in anchor_entries(raw.get("anchors")):
+        if a_entry.get("mode") == "link":
+            if tags.get(f"anchor:{a_key}") is not None:
+                anchor_pos[a_key] = list(a_entry["point"])
+            continue
+        best_n = None
+        for n_i, n_v in enumerate(nodes):
+            if n_v["floor"] == 1:
+                dd = haversine(n_v["coord"], a_entry["point"])
+                if dd <= 6.0 and (best_n is None or dd < best_n[0]):
+                    best_n = (dd, n_i)
+        if best_n:
+            tags[f"anchor:{a_key}"] = best_n[1]
+            anchor_pos[a_key] = list(nodes[best_n[1]]["coord"])
+
     # Build searchable locations index matching locationService.js
     locations: List[Dict[str, Any]] = []
 
@@ -764,7 +895,7 @@ def build_graph_from_raw(raw: Dict[str, Any]) -> Dict[str, Any]:
                 "building": p["name"],
                 "floor": None,
                 "floors": p.get("floors") or 0,
-                "coordinates": polygon_centroid(f["geometry"]),
+                "coordinates": anchor_pos.get(f"building:{p['name']}") or polygon_centroid(f["geometry"]),
                 "geometry": f["geometry"],
                 "keywords": _norm(f"{p['name']} {p.get('label') or ''} {p.get('amenity') or ''} {p.get('category') or ''}"),
             }
@@ -781,7 +912,7 @@ def build_graph_from_raw(raw: Dict[str, Any]) -> Dict[str, Any]:
                 "type": "gate" if is_gate else "parking",
                 "building": None,
                 "floor": 1,
-                "coordinates": polygon_centroid(f["geometry"]),
+                "coordinates": (None if is_gate else anchor_pos.get(f"parking:{p['name']}")) or polygon_centroid(f["geometry"]),
                 "geometry": f["geometry"],
                 "keywords": _norm(f"{p['name']} {'gate entrance exit' if is_gate else 'parking lot'}"),
             }
@@ -809,6 +940,8 @@ def build_graph_from_raw(raw: Dict[str, Any]) -> Dict[str, Any]:
                     ),
                 }
             )
+
+    apply_route_preferences(edges, raw.get("prefs"))
 
     adj: List[List[Dict[str, Any]]] = [[] for _ in nodes]
     for e in edges:
@@ -870,34 +1003,65 @@ class CampusGraphService:
         return all_rows
 
     def reload_graph(self) -> Dict[str, Any]:
-        """Loads graph & searchable locations from Supabase (or local GeoJSON if DB is empty)."""
-        # Try loading from Supabase first using the pagination helper
-        try:
-            loc_rows = self._fetch_all_rows("location")
-            edge_rows = self._fetch_all_rows("path_segments")
-            bldg_rows = self._fetch_all_rows("buildings")
-        except Exception as e:
-            print(f"[Graph Service] Supabase load error: {e}")
-            loc_rows, edge_rows, bldg_rows = [], [], []
+        """Loads the routing graph and searchable locations.
 
+        GRAPH_SOURCE (environment variable):
+          geojson   (default) build the graph from the map GeoJSON files shipped with the backend (./data).
+                    This is the maintained source of truth: drawn doors, gates, parking, route preferences.
+          supabase  use the graph stored in the Supabase tables (location / path_segments) instead.
+        If the chosen source is missing or fails, the other one is used.
+        """
         data_dir = self._find_geojson_dir()
-        
-        # Priority 1: Hydrate from Supabase if data exists
-        if loc_rows and edge_rows:
-            print(f"[Graph Service] Hydrating routing graph strictly from Supabase DB ({len(loc_rows)} locations, {len(edge_rows)} edges)...")
-            self._hydrate_from_supabase(loc_rows, edge_rows, bldg_rows)
-        # Priority 2: Fallback to GeoJSON files if DB is empty
-        elif data_dir:
-            print(f"[Graph Service] DB empty. Falling back to GeoJSON from {data_dir}...")
-            raw = load_raw_geojson(data_dir)
-            built = build_graph_from_raw(raw)
-            self.nodes = built["nodes"]
-            self.edges = built["edges"]
-            self.adj = built["adj"]
-            self.tags = built["tags"]
-            self.locations = built["locations"]
-            self.campus_features = built["campusFeatures"]
-            self.site_features = built["siteFeatures"]
+        source = (os.getenv("GRAPH_SOURCE") or "geojson").strip().lower()
+        built_ok = False
+
+        if source != "supabase" and data_dir:
+            try:
+                print(f"[Graph Service] Building routing graph from GeoJSON in {data_dir} (GRAPH_SOURCE={source})...")
+                raw = load_raw_geojson(data_dir)
+                built = build_graph_from_raw(raw)
+                self.nodes = built["nodes"]
+                self.edges = built["edges"]
+                self.adj = built["adj"]
+                self.tags = built["tags"]
+                self.locations = built["locations"]
+                self.campus_features = built["campusFeatures"]
+                self.site_features = built["siteFeatures"]
+                built_ok = True
+            except Exception as e:
+                print(f"[Graph Service] GeoJSON build failed ({e}); trying Supabase...")
+
+        if not built_ok:
+            try:
+                loc_rows = self._fetch_all_rows("location")
+                edge_rows = self._fetch_all_rows("path_segments")
+                bldg_rows = self._fetch_all_rows("buildings")
+            except Exception as e:
+                print(f"[Graph Service] Supabase load error: {e}")
+                loc_rows, edge_rows, bldg_rows = [], [], []
+
+            if loc_rows and edge_rows:
+                print(f"[Graph Service] Hydrating routing graph from Supabase DB ({len(loc_rows)} locations, {len(edge_rows)} edges)...")
+                self._hydrate_from_supabase(loc_rows, edge_rows, bldg_rows)
+                if data_dir:
+                    try:
+                        prefs_file = data_dir / "macro" / "route_preferences.json"
+                        if prefs_file.exists():
+                            with open(prefs_file, "r", encoding="utf-8") as fp:
+                                apply_route_preferences(self.edges, json.load(fp))
+                    except Exception as e:  # preferences are optional
+                        print(f"[Graph Service] route_preferences.json ignored: {e}")
+            elif data_dir:
+                print(f"[Graph Service] DB empty. Falling back to GeoJSON from {data_dir}...")
+                raw = load_raw_geojson(data_dir)
+                built = build_graph_from_raw(raw)
+                self.nodes = built["nodes"]
+                self.edges = built["edges"]
+                self.adj = built["adj"]
+                self.tags = built["tags"]
+                self.locations = built["locations"]
+                self.campus_features = built["campusFeatures"]
+                self.site_features = built["siteFeatures"]
 
         self.locations_by_id = {str(loc["id"]): loc for loc in self.locations}
         self.building_geometry = {
@@ -1233,12 +1397,19 @@ class CampusGraphService:
         return [nid for d, nid in scored if d <= min_d + slack][:max_nodes]
 
     def _resolve_nodes(self, loc: Dict[str, Any]) -> Dict[str, Any]:
+        if loc.get("type") in ("building", "parking"):
+            pin = self.tags.get(f"anchor:{loc.get('id')}")
+            if pin is not None:
+                return {"ids": [pin], "exact": True}
         if loc.get("type") == "room":
             own = self.tags.get(f"room:{loc.get('id')}")
             if own is not None:
                 return {"ids": [own], "exact": True}
         if loc.get("geometry"):
-            ids = self._nodes_near_geometry(loc["geometry"])
+            # Gates and parking lots only count nodes ON the shape (0.5 m); the default 6 m slack picked
+            # up nodes of neighbouring rooms (Gate 2 used to end inside the Security Barracks).
+            slack = 0.5 if loc.get("type") in ("gate", "parking") else 6.0
+            ids = self._nodes_near_geometry(loc["geometry"], slack=slack)
             if ids:
                 return {"ids": ids, "exact": loc.get("type") != "room"}
         b_geom = self.building_geometry.get(loc.get("building") or "")
@@ -1246,6 +1417,14 @@ class CampusGraphService:
         return {"ids": ids, "exact": False}
 
     def _edge_distance(self, edge: Dict[str, Any], mode: Dict[str, Any]) -> float:
+        d = self._edge_distance_base(edge, mode)
+        f = edge.get("costFactor") or 1
+        # "Discouraged" walkways (side / back of Javier) cost more, except for emergency routes
+        if f > 1 and d != float("inf") and not mode.get("emergency"):
+            d *= f
+        return d
+
+    def _edge_distance_base(self, edge: Dict[str, Any], mode: Dict[str, Any]) -> float:
         kind = edge.get("kind")
         if kind in ("stairs", "entrance-stairs") and mode.get("avoidStairs"):
             return float("inf")
@@ -1268,6 +1447,16 @@ class CampusGraphService:
             target_b = _infer_building_from_name(mode["climbBuildingOnly"]) or mode["climbBuildingOnly"]
             if eb and eb != target_b:
                 return float("inf")
+        # PWD safety net: a stairway edge must stay blocked even if it was typed "walk" when the graph was
+        # built (e.g. "Lobby Stairs Path", "Javier East Stairs - Centre Path"). Ramp edges whose name
+        # mentions stairs (e.g. "CAS PWD Ramp to Stairs") are not affected.
+        if (
+            mode.get("avoidStairs")
+            and kind not in ("stairs", "entrance-stairs", "ramp")
+            and re.search(r"stair", edge.get("name") or "", re.I)
+            and not re.search(r"ramp", edge.get("name") or "", re.I)
+        ):
+            return float("inf")
         raw_len = STAIRS_LENGTH_M if kind == "stairs" else float(edge.get("len", 0.0))
         if mode.get("avoidStairs") or mode.get("preferRamps"):
             ename = (edge.get("name") or "").lower()
@@ -1484,6 +1673,57 @@ class CampusGraphService:
 
         return sorted(node_ids)
 
+    def _building_pwd_ramp_edges(self, building: Optional[str]) -> List[Dict[str, Any]]:
+        """1F PWD ramp edges of a building. A PWD route must travel ON one of these edges,
+        not merely touch a node next to them (that let routes skip the ramp)."""
+        if not building:
+            return []
+        b = building.lower()
+        keywords: List[str] = []
+        if "m.a.e" in b or "mae" in b:
+            keywords = ["m.a.e west pwd ramp", "m.a.e centre pwd ramp", "m.a.e east pwd ramp"]
+        elif "javier" in b:
+            keywords = ["lobby pwd ramp"]
+        elif "ced" in b:
+            keywords = ["pced pwd ramp", "pced ramp to activity hall"]
+        elif "cas" in b:
+            keywords = ["storage pwd ramp"]
+        if not keywords:
+            return []
+        matched = [
+            e for e in self.edges
+            if (e.get("floor", 1) or 1) == 1
+            and any(k in (e.get("name") or "").lower() for k in keywords)
+        ]
+        real = [e for e in matched if e.get("kind") == "ramp"]
+        return real or matched
+
+    def _shortest_path_through_ramp_edge(
+        self, sources: List[int], ramp_edges: List[Dict[str, Any]], targets: List[int], mode: Dict[str, Any]
+    ) -> Optional[Dict[str, Any]]:
+        """Shortest path from sources to targets that travels along one of ramp_edges."""
+        best = None
+        for r in ramp_edges:
+            w = self._edge_distance(r, mode)
+            if w == float("inf"):
+                continue
+            for entry, exit_ in ((r["a"], r["b"]), (r["b"], r["a"])):
+                to_entry = self._shortest_path(sources, [entry], mode)
+                if not to_entry:
+                    continue
+                from_exit = self._shortest_path([exit_], targets, mode)
+                if not from_exit:
+                    continue
+                cost = to_entry["cost"] + w + from_exit["cost"]
+                if best is None or cost < best["cost"]:
+                    best = {
+                        "nodeIds": [*to_entry["nodeIds"], exit_, *from_exit["nodeIds"][1:]],
+                        "steps": [*to_entry["steps"], {"edge": r, "forward": r["a"] == entry}, *from_exit["steps"]],
+                        "cost": cost,
+                        "target": from_exit["target"],
+                    }
+        return best
+
     def _shortest_path_through_nodes(
         self, sources: List[int], via_nodes: List[int], targets: List[int], mode: Dict[str, Any]
     ) -> Optional[Dict[str, Any]]:
@@ -1515,40 +1755,36 @@ class CampusGraphService:
                 if direct:
                     return direct
 
-            from_ramps = self._building_pwd_ramp_nodes(from_bldg) if (not emergency and from_bldg != to_bldg) else []
-            to_ramps = self._building_pwd_ramp_nodes(to_bldg) if (not emergency and to_bldg != from_bldg) else []
+            from_ramps = self._building_pwd_ramp_edges(from_bldg) if (not emergency and from_bldg != to_bldg) else []
+            to_ramps = self._building_pwd_ramp_edges(to_bldg) if (not emergency and to_bldg != from_bldg) else []
 
             if from_ramps and to_ramps:
                 best = None
                 for r1 in from_ramps:
-                    leg1 = self._shortest_path(sources, [r1], mode)
+                    leg1 = self._shortest_path_through_ramp_edge(sources, [r1], [r1["a"], r1["b"]], mode)
                     if not leg1:
                         continue
-                    for r2 in to_ramps:
-                        leg2 = self._shortest_path([r1], [r2], mode)
-                        if not leg2:
-                            continue
-                        leg3 = self._shortest_path([r2], targets, mode)
-                        if not leg3:
-                            continue
-                        total = leg1["cost"] + leg2["cost"] + leg3["cost"]
-                        if best is None or total < best["cost"]:
-                            best = {
-                                "nodeIds": [*leg1["nodeIds"], *leg2["nodeIds"][1:], *leg3["nodeIds"][1:]],
-                                "steps": [*leg1["steps"], *leg2["steps"], *leg3["steps"]],
-                                "cost": total,
-                                "target": leg3["target"],
-                            }
+                    leg2 = self._shortest_path_through_ramp_edge([leg1["target"]], to_ramps, targets, mode)
+                    if not leg2:
+                        continue
+                    total = leg1["cost"] + leg2["cost"]
+                    if best is None or total < best["cost"]:
+                        best = {
+                            "nodeIds": [*leg1["nodeIds"], *leg2["nodeIds"][1:]],
+                            "steps": [*leg1["steps"], *leg2["steps"]],
+                            "cost": total,
+                            "target": leg2["target"],
+                        }
                 if best:
                     return best
-            elif from_ramps:
-                via_from = self._shortest_path_through_nodes(sources, from_ramps, targets, mode)
-                if via_from:
-                    return via_from
-            elif to_ramps:
-                via_to = self._shortest_path_through_nodes(sources, to_ramps, targets, mode)
+            if to_ramps:
+                via_to = self._shortest_path_through_ramp_edge(sources, to_ramps, targets, mode)
                 if via_to:
                     return via_to
+            if from_ramps:
+                via_from = self._shortest_path_through_ramp_edge(sources, from_ramps, targets, mode)
+                if via_from:
+                    return via_from
 
         return self._shortest_path(sources, targets, mode)
 
@@ -1575,6 +1811,55 @@ class CampusGraphService:
             for f in self.campus_features
         )
 
+    def _same_building(self, a: Optional[str], b: Optional[str]) -> bool:
+        if not a or not b:
+            return False
+        na = _infer_building_from_name(a) or a
+        nb = _infer_building_from_name(b) or b
+        return na == nb or na.lower() in nb.lower() or nb.lower() in na.lower()
+
+    def _pwd_stay_route(
+        self, from_loc: Dict[str, Any], to_loc: Dict[str, Any], src: Dict[str, Any], warnings: List[str]
+    ) -> Dict[str, Any]:
+        """PWD user whose destination is on a higher floor of the SAME building: nothing to walk, so the
+        'route' only shows a validation message and stays at the starting point."""
+        node = src["ids"][0]
+        coord = self.nodes[node]["coord"]
+        fl = from_loc.get("floor") or 1
+        bld = from_loc.get("building") or "this building"
+        msg = (
+            f"You are already in {bld} (Floor {fl}). {to_loc.get('name')} is on Floor {to_loc.get('floor')}, "
+            f"and there is no PWD ramp or elevator going upstairs, so no PWD route is available."
+        )
+        from_label = f"{from_loc.get('name')} ({bld}, Floor {fl})"
+        result = build_route_result(
+            {"nodeIds": [node], "steps": [], "cost": 0.0, "target": node},
+            {
+                "fromLabel": from_label,
+                "toLabel": to_loc.get("name"),
+                "arriveText": f"Validation: {msg}",
+                "mode": {"avoidStairs": True, "preferRamps": True},
+                "buildingAt": self._building_at,
+                "insideBuilding": self._inside_building,
+                "startCoord": coord,
+                "startFloor": fl,
+                "startZone": "indoor",
+                "endFloor": fl,
+            },
+        )
+        result["coordinates"] = [coord, coord]
+        result["legs"] = [{"floor": fl, "coords": [coord, coord]}]
+        result["floors"] = [fl]
+        return {
+            **result,
+            "nodes": [],
+            "warnings": [*warnings, msg],
+            "options": {"emergency": False, "pwd": True},
+            "from": from_loc,
+            "to": to_loc,
+            "pwdBlocked": True,
+        }
+
     def compute_route(
         self, from_input: Any, to_input: Any, emergency: bool = False, pwd: bool = False
     ) -> Optional[Dict[str, Any]]:
@@ -1595,6 +1880,28 @@ class CampusGraphService:
                 f"Indoor path to {from_loc.get('name')} is not mapped; the route starts at the {from_loc.get('building') or 'building'} entrance."
             )
 
+        # --- PWD rules for upper floors (a PWD user can never use stairs) -------------------------
+        pwd_start_at_entrance = False
+        pwd_same_upper_floor = False
+        route_from_loc = from_loc
+        if pwd and not emergency and to_loc and from_loc.get("type") == "room":
+            src_fl0 = from_loc.get("floor") or 1
+            dst_fl0 = to_loc.get("floor") or 1
+            same_b = self._same_building(from_loc.get("building"), to_loc.get("building"))
+            if same_b and src_fl0 != dst_fl0 and dst_fl0 > 1:
+                # same building, destination upstairs: validation only, stay where you are
+                return self._pwd_stay_route(from_loc, to_loc, src, warnings)
+            if same_b and src_fl0 == dst_fl0 and src_fl0 > 1:
+                # same upper floor: the route stays on that floor, but the user still gets the validation
+                pwd_same_upper_floor = True
+            elif src_fl0 > 1:
+                # starting upstairs: no stairs for PWD, so the route starts at the building entrance (1F)
+                entrance = self._building_f1_stair_nodes(from_loc.get("building"))
+                if entrance:
+                    src = {"ids": entrance, "exact": True}
+                    route_from_loc = {**from_loc, "floor": 1}
+                    pwd_start_at_entrance = True
+
         exits = []
         if emergency:
             for name in EMERGENCY_EXITS:
@@ -1602,7 +1909,7 @@ class CampusGraphService:
                     (x for x in self.site_features if (x.get("properties") or {}).get("name") == name),
                     None,
                 )
-                exits.append({"name": name, "ids": self._nodes_near_geometry(f["geometry"]) if f else []})
+                exits.append({"name": name, "ids": self._nodes_near_geometry(f["geometry"], slack=0.5) if f else []})
             targets = [nid for e in exits for nid in e["ids"]]
             if not targets:
                 return None
@@ -1616,12 +1923,12 @@ class CampusGraphService:
                     f"Indoor path to {to_loc.get('name')} is not mapped; the route ends at the {to_loc.get('building') or 'building'} entrance."
                 )
 
-        mode = {"avoidStairs": pwd, "preferRamps": pwd}
-        path = self._find_path(from_loc, to_loc, emergency, src["ids"], targets, mode)
+        mode = {"avoidStairs": pwd, "preferRamps": pwd, "emergency": emergency}
+        path = self._find_path(route_from_loc, to_loc, emergency, src["ids"], targets, mode)
         pwd_upper_blocked = False
         pwd_down_stairs_used = False
         if not path and pwd and not emergency and to_loc:
-            src_fl = from_loc.get("floor") or 1
+            src_fl = route_from_loc.get("floor") or 1
             dst_fl = to_loc.get("floor") or 1
             from_bldg = from_loc.get("building")
             bldg_name = to_loc.get("building")
@@ -1641,7 +1948,7 @@ class CampusGraphService:
                     dst_1f = {**to_loc, "floor": 1, "building": bldg_name}
                     # If starting on Floor 1, keep stairs completely blocked
                     if src_fl == 1:
-                        path = self._find_path(from_loc, dst_1f, False, src["ids"], f1_stair_targets, mode)
+                        path = self._find_path(route_from_loc, dst_1f, False, src["ids"], f1_stair_targets, mode)
                     # If starting on an upper floor (2F-6F), descend origin building's stairs to 1F,
                     # then strictly use 1F PWD ramps across campus and stop at destination building's 1F stairs!
                     if not path and src_fl > 1:
@@ -1720,30 +2027,43 @@ class CampusGraphService:
         )
 
 
-        if pwd_down_stairs_used:
-            src_bldg = from_loc.get("building") or "the starting building"
-            src_name = from_loc.get("name") or "the starting room"
-            src_fl = from_loc.get("floor")
-            down_msg = (
-                f"Starting on Floor {src_fl} ({src_name}) in {src_bldg}: "
+        pwd_notes: List[str] = []
+        src_bldg = from_loc.get("building") or "the starting building"
+        src_name = from_loc.get("name") or "the starting room"
+        src_floor_label = from_loc.get("floor")
+        if pwd_start_at_entrance:
+            pwd_notes.append(
+                f"Starting on Floor {src_floor_label} ({src_name}) in {src_bldg}: no PWD ramp or elevator from upper floors; "
+                f"this route starts at the {src_bldg} entrance on Floor 1."
+            )
+        elif pwd_down_stairs_used:
+            pwd_notes.append(
+                f"Starting on Floor {src_floor_label} ({src_name}) in {src_bldg}: "
                 f"no PWD ramp or elevator from upper floors; stairs are used to reach the 1st-floor PWD ramp."
             )
-            if down_msg not in warnings:
-                warnings.insert(0, down_msg)
-            steps = result.get("steps") or []
+        if pwd_same_upper_floor:
+            pwd_notes.append(
+                f"Floor {src_floor_label} of {src_bldg} has no PWD ramp or elevator, so it can only be reached by stairs. "
+                f"This route stays on Floor {src_floor_label}."
+            )
+        steps = result.get("steps") or []
+        for note_msg in reversed(pwd_notes):
+            if note_msg not in warnings:
+                warnings.insert(0, note_msg)
             if steps:
                 steps.insert(1, {
                     "id": "step-pwd-start-note",
                     "distanceMeters": 0,
                     "bearing": None,
                     "type": "note",
-                    "instruction": f"Validation: {down_msg}",
-                    "floor": src_fl,
+                    "instruction": f"Validation: {note_msg}",
+                    "floor": steps[0].get("floor"),
                     "coordinate": steps[0].get("coordinate"),
                     "coords": [steps[0].get("coordinate")] if steps[0].get("coordinate") else [],
                 })
-                for idx_s, st_s in enumerate(steps):
-                    st_s["id"] = f"step-{idx_s}"
+        if pwd_notes and steps:
+            for idx_s, st_s in enumerate(steps):
+                st_s["id"] = f"step-{idx_s}"
 
         if pwd_upper_blocked and to_loc:
             bldg_label = to_loc.get("building") or "the destination building"

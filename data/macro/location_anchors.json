@@ -1,0 +1,95 @@
+{
+  "_note": "Where a building / parking lot is pinned and where routes start or end. mode \"node\" = nearest existing walkway node within 6 m; mode \"link\" = new point joined to the nearest walkway (or to the given \"links\"). Edit the lon/lat here to move a pin.",
+  "buildings": {
+    "M.A.E Building": {
+      "mode": "node",
+      "point": [
+        121.0998,
+        14.573333
+      ],
+      "why": "middle of the M.A.E corridor"
+    },
+    "CED Building": {
+      "mode": "node",
+      "point": [
+        121.1003835,
+        14.573339
+      ],
+      "why": "middle of the PCED Activity Hall walkway"
+    },
+    "CAS Building": {
+      "mode": "link",
+      "point": [
+        121.1005831,
+        14.5732132
+      ],
+      "why": "middle of the building, linked to the nearest walkway"
+    },
+    "Javier Building": {
+      "mode": "node",
+      "point": [
+        121.099946,
+        14.57297
+      ],
+      "why": "middle of the Javier lobby walkway"
+    },
+    "Gymnasium": {
+      "mode": "link",
+      "point": [
+        121.0996278,
+        14.5727611
+      ],
+      "why": "middle of the building, linked to the nearest walkway"
+    },
+    "Garden": {
+      "mode": "link",
+      "point": [
+        121.100191,
+        14.5727596
+      ],
+      "why": "middle of the building, linked to the nearest walkway"
+    },
+    "Canteen": {
+      "mode": "link",
+      "point": [
+        121.1005933,
+        14.5725557
+      ],
+      "why": "middle of the building, linked to the nearest walkway"
+    }
+  },
+  "parking": {
+    "Parking 1": {
+      "mode": "link",
+      "point": [
+        121.0993099,
+        14.5733472
+      ],
+      "why": "middle of the parking lot",
+      "links": [
+        [
+          121.099332,
+          14.573274
+        ]
+      ]
+    },
+    "Parking 2": {
+      "mode": "link",
+      "point": [
+        121.099282,
+        14.5727293
+      ],
+      "why": "middle of the parking lot",
+      "links": [
+        [
+          121.099339,
+          14.572997
+        ],
+        [
+          121.099339,
+          14.572676
+        ]
+      ]
+    }
+  }
+}
