@@ -168,18 +168,30 @@ export function getInitials(fullName = '') {
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
-// Search by name, primary/secondary position, or primary/secondary office/program
+// Lower-case, strip accents and punctuation ("Instr. Jake Jason M. Queddeng" -> "instr jake jason m queddeng")
+const normalizeSearchText = (value) =>
+  String(value || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+
+// Search by name, primary/secondary position, or primary/secondary office/program.
+// Word order does not matter and a middle name can be skipped: "jake qued", "queddeng jake" and
+// "jake queddeng" all find "Instr. Jake Jason M. Queddeng". (No typo tolerance on purpose.)
 export function filterStaff(list, query) {
-  const q = query.trim().toLowerCase();
+  const q = normalizeSearchText(query);
   if (!q) return list;
-  return list.filter(
-    (s) =>
-      (s.name || '').toLowerCase().includes(q) ||
-      (s.position || '').toLowerCase().includes(q) ||
-      (s.secondaryPosition || '').toLowerCase().includes(q) ||
-      (s.office || '').toLowerCase().includes(q) ||
-      (s.secondaryOffice || '').toLowerCase().includes(q)
-  );
+  const tokens = q.split(' ');
+  return list.filter((s) => {
+    const fields = [s.name, s.position, s.secondaryPosition, s.office, s.secondaryOffice].map(normalizeSearchText);
+    if (fields.some((f) => f.includes(q))) return true; // the whole phrase, as before
+    const haystack = fields.join(' ');
+    const words = haystack.split(' ');
+    // 1-2 letter pieces (initials) must start a word; longer pieces may appear anywhere in a word
+    return tokens.every((t) => (t.length < 3 ? words.some((w) => w.startsWith(t)) : haystack.includes(t)));
+  });
 }
 
 const VALID_SECTION_IDS = new Set(STAFF_SECTIONS.map((s) => s.id));

@@ -12,6 +12,52 @@ const EMPTY = { type: 'FeatureCollection', features: [] };
 const ROOM_FILL = '#EAF0F7';
 const FONT = ['Open Sans Bold', 'Arial Unicode MS Bold'];
 
+// Red "Gate 1" / "Gate 2" label, same look as the dashboard map
+function gateBadge(text) {
+  const el = document.createElement('div');
+  el.textContent = text;
+  el.style.cssText =
+    'background:#E74C3C;color:#fff;font:800 10px -apple-system,Segoe UI,Roboto,sans-serif;line-height:1;padding:3px 8px;' +
+    'border-radius:9999px;box-shadow:0 2px 4px rgba(0,0,0,.35);border:1.5px solid #fff;letter-spacing:.02em;white-space:nowrap;pointer-events:none;user-select:none;';
+  return el;
+}
+
+function ringCenter(geometry) {
+  const ring = geometry.type === 'Polygon' ? geometry.coordinates[0] : geometry.coordinates[0][0];
+  const xs = ring.map((c) => c[0]);
+  const ys = ring.map((c) => c[1]);
+  return [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2];
+}
+
+const hexToRgb = (hex) => {
+  const h = String(hex).replace('#', '');
+  const n = parseInt(h.length === 3 ? h.split('').map((c) => c + c).join('') : h, 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+};
+
+// Share (0..1) of a line that lies behind `point` (nearest spot on the line, measured along it)
+function walkedFraction(coords, point) {
+  if (!coords || coords.length < 2 || !point) return 0;
+  const k = Math.cos((point[1] * Math.PI) / 180);
+  const xy = (c) => [c[0] * k * 111320, c[1] * 110574];
+  const P = xy(point);
+  let total = 0;
+  let best = { d: Infinity, along: 0 };
+  for (let i = 0; i < coords.length - 1; i++) {
+    const A = xy(coords[i]);
+    const B = xy(coords[i + 1]);
+    const dx = B[0] - A[0];
+    const dy = B[1] - A[1];
+    const len2 = dx * dx + dy * dy || 1e-9;
+    const t = Math.max(0, Math.min(1, ((P[0] - A[0]) * dx + (P[1] - A[1]) * dy) / len2));
+    const d = Math.hypot(P[0] - (A[0] + t * dx), P[1] - (A[1] + t * dy));
+    const segLen = Math.sqrt(len2);
+    if (d < best.d) best = { d, along: total + t * segLen };
+    total += segLen;
+  }
+  return total ? Math.max(0, Math.min(1, best.along / total)) : 0;
+}
+
 // --- DOM markers ---
 
 function dot(color, size = 16) {
@@ -95,7 +141,7 @@ export default function RouteMapPanel({
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const dataRef = useRef(null);
-  const markersRef = useRef({ start: null, end: null, guide: null, stairs: [] });
+  const markersRef = useRef({ start: null, end: null, guide: null, stairs: [], gates: [] });
   const lastFitRef = useRef('');
   const lastFollowRef = useRef(0);
   const [mapLoaded, setMapLoaded] = useState(false);
@@ -155,7 +201,33 @@ export default function RouteMapPanel({
         map.addSource('rooms', { type: 'geojson', data: fInitial.rooms });
         map.addSource('floor-paths', { type: 'geojson', data: fInitial.paths });
         map.addSource('structures', { type: 'geojson', data: fInitial.structures });
-        map.addSource('route-line', { type: 'geojson', data: EMPTY });
+        map.addSource('route-line', { type: 'geojson', data: EMPTY, lineMetrics: true });
+
+        // Parking lots and gates (ground level only), drawn under the rooms like the Mapbox map
+        const siteData = data.site;
+        map.addSource('site', { type: 'geojson', data: (activeFloor || 1) === 1 && siteData ? siteData : EMPTY });
+        map.addLayer({
+          id: 'site-fill',
+          type: 'fill',
+          source: 'site',
+          paint: { 'fill-color': ['match', ['get', 'category'], 'gate', '#E74C3C', '#C5CBD3'], 'fill-opacity': 0.95 },
+        });
+        map.addLayer({ id: 'site-outline', type: 'line', source: 'site', paint: { 'line-color': '#8A939E', 'line-width': 1 } });
+        map.addLayer({
+          id: 'site-parking-labels',
+          type: 'symbol',
+          source: 'site',
+          filter: ['==', ['get', 'category'], 'parking'],
+          layout: { 'text-field': ['get', 'name'], 'text-font': FONT, 'text-size': 12, 'text-allow-overlap': true },
+          paint: { 'text-color': '#475569', 'text-halo-color': '#FFFFFF', 'text-halo-width': 2 },
+        });
+        (siteData?.features || [])
+          .filter((ft) => ft.properties?.category === 'gate')
+          .forEach((ft) => {
+            const marker = new mapboxgl.Marker({ element: gateBadge(ft.properties.name), anchor: 'center' }).setLngLat(ringCenter(ft.geometry)).addTo(map);
+            marker.getElement().style.display = (activeFloor || 1) === 1 ? '' : 'none';
+            markers.gates.push(marker);
+          });
 
         map.addLayer({ id: 'rooms-fill', type: 'fill', source: 'rooms', paint: { 'fill-color': ROOM_FILL, 'fill-opacity': 0.95 } });
         map.addLayer({ id: 'rooms-outline', type: 'line', source: 'rooms', paint: { 'line-color': '#8FA3BA', 'line-width': 0.8 } });
@@ -186,7 +258,11 @@ export default function RouteMapPanel({
           type: 'line',
           source: 'route-line',
           layout: { 'line-cap': 'round', 'line-join': 'round' },
-          paint: { 'line-color': COLORS.navy, 'line-width': 5 },
+          paint: {
+            'line-color': COLORS.navy,
+            'line-width': 5,
+            'line-gradient': ['interpolate', ['linear'], ['line-progress'], 0, COLORS.navy, 1, COLORS.navy],
+          },
         });
 
         setMapLoaded(true);
@@ -200,7 +276,8 @@ export default function RouteMapPanel({
       disposed = true;
       cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
-      [markers.start, markers.end, markers.guide, ...markers.stairs].forEach((m) => m && m.remove());
+      [markers.start, markers.end, markers.guide, ...markers.stairs, ...markers.gates].forEach((m) => m && m.remove());
+      markers.gates = [];
       markers.start = null;
       markers.end = null;
       markers.guide = null;
@@ -219,6 +296,10 @@ export default function RouteMapPanel({
     map.getSource('rooms')?.setData(f.rooms);
     map.getSource('floor-paths')?.setData(f.paths);
     map.getSource('structures')?.setData(f.structures);
+    map.getSource('site')?.setData(activeFloor === 1 && dataRef.current?.site ? dataRef.current.site : EMPTY);
+    markersRef.current.gates.forEach((g) => {
+      g.getElement().style.display = activeFloor === 1 ? '' : 'none';
+    });
   }, [activeFloor, mapLoaded]);
 
   // --- Destination room highlight ---
@@ -288,6 +369,40 @@ export default function RouteMapPanel({
       map.easeTo({ center: guide.position.coordinate, duration: 120, essential: true });
     }
   }, [guide, activeFloor, mapLoaded]);
+
+  // --- The part of the route you have already walked slowly fades (Play guide) ---
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapLoaded || !map.getLayer('route-main')) return;
+    const solid = ['interpolate', ['linear'], ['line-progress'], 0, COLORS.navy, 1, COLORS.navy];
+    const legs = route ? route.legs.filter((l) => l.floor === activeFloor) : [];
+    const walking = guide?.engaged && guide.position && guide.position.floor === activeFloor && legs.length === 1;
+    if (!walking) {
+      map.setPaintProperty('route-main', 'line-gradient', solid);
+      return;
+    }
+    const f = walkedFraction(legs[0].coords, guide.position.coordinate);
+    if (f < 0.002) {
+      map.setPaintProperty('route-main', 'line-gradient', solid);
+      return;
+    }
+    const [r, g, b] = hexToRgb(COLORS.navy);
+    const rgba = (a) => `rgba(${r},${g},${b},${a})`;
+    const fadeSpan = Math.min(f, 0.25); // the fade is spread over up to a quarter of the route behind you
+    const eps = 0.001; // Mapbox needs strictly increasing stops
+    let stops;
+    if (f >= 1 - eps) {
+      stops = [0, rgba(0.25), 1, rgba(0.6)]; // everything is walked
+    } else {
+      const from = Math.max(0, f - fadeSpan);
+      stops = [0, rgba(0.25)];
+      if (from > eps) stops.push(from, rgba(0.25));
+      stops.push(f, rgba(0.6), f + eps, COLORS.navy);
+      if (f + eps < 1 - eps) stops.push(1, COLORS.navy);
+      else stops[stops.length - 2] = Math.min(f + eps, 0.9995);
+    }
+    map.setPaintProperty('route-main', 'line-gradient', ['interpolate', ['linear'], ['line-progress'], ...stops]);
+  }, [guide, route, activeFloor, mapLoaded]);
 
   // --- Tapping a step flies to it ---
   useEffect(() => {

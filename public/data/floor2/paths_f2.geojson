@@ -895,32 +895,6 @@
     },
     {
       "type": "Feature",
-      "id": 32,
-      "properties": {
-        "highway": "footway",
-        "type": "pedestrian_path",
-        "floor_level": 2,
-        "level": "2",
-        "name": "Javier Access — ULIB TOP",
-        "building": "Javier Building",
-        "campus": "Rizal Technological University - Pasig Branch"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            121.10040829,
-            14.57293087
-          ],
-          [
-            121.10040829,
-            14.57295084
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
       "id": 33,
       "properties": {
         "highway": "footway",
@@ -1152,32 +1126,6 @@
           ],
           [
             121.09945993,
-            14.5728435
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": 17,
-      "properties": {
-        "highway": "footway",
-        "type": "pedestrian_path",
-        "floor_level": 2,
-        "level": "2",
-        "name": "Javier Access — LIBRARY WING",
-        "building": "Javier Building",
-        "campus": "Rizal Technological University - Pasig Branch"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            121.10040829,
-            14.5728435
-          ],
-          [
-            121.10043856,
             14.5728435
           ]
         ]
@@ -1746,6 +1694,34 @@
         ]
       },
       "id": 53
+    },
+    {
+      "type": "Feature",
+      "id": 9001,
+      "properties": {
+        "id": "f2_door_F2-JAV-ULIB-TOP_1",
+        "name": "Door - UNIVERSITY LIBRARY",
+        "kind": "door",
+        "type": "pedestrian_path",
+        "highway": "footway",
+        "floor_level": 2,
+        "level": "2",
+        "building": "Javier Building",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.100408,
+            14.572931
+          ],
+          [
+            121.1004386,
+            14.572931
+          ]
+        ]
+      }
     }
   ]
 }

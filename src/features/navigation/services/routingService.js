@@ -70,6 +70,10 @@ export function preloadRoutingGraph() {
 
 function resolveNodes(graph, loc) {
   const floor = loc.floor || 1;
+  if (loc.type === 'building' || loc.type === 'parking') {
+    const pin = graph.tags.get(`anchor:${loc.id}`);
+    if (pin !== undefined) return { ids: [pin], exact: true };
+  }
   if (loc.type === 'room') {
     const own = graph.tags.get(`room:${loc.id}`) ?? (loc.code ? graph.tags.get(`room:${loc.code}`) : undefined);
     if (own !== undefined) return { ids: [own], exact: true };
@@ -85,7 +89,10 @@ function resolveNodes(graph, loc) {
     }
   }
   if (loc.geometry) {
-    const ids = nodesNearGeometry(graph, loc.geometry, { floor });
+    // Gates and parking lots only count nodes ON the shape (0.5 m); the default 6 m slack picked up nodes of
+    // neighbouring rooms (Gate 2 used to end inside the Security Barracks).
+    const slack = loc.type === 'gate' || loc.type === 'parking' ? 0.5 : 6;
+    const ids = nodesNearGeometry(graph, loc.geometry, { floor, slack });
     if (ids.length) return { ids, exact: loc.type !== 'room' };
   }
   const b = loc.building && graph.buildingGeometry?.get(loc.building);
@@ -152,6 +159,49 @@ function findPath(graph, from, to, emergency, sources, targets, mode) {
   return shortestPath(graph, sources, targets, mode);
 }
 
+function sameBuildingName(a, b) {
+  const x = String(inferBuildingName(a) || a || '').toLowerCase();
+  const y = String(inferBuildingName(b) || b || '').toLowerCase();
+  return !!x && !!y && (x === y || x.includes(y) || y.includes(x));
+}
+
+// PWD user, destination on a higher floor of the SAME building: nothing to walk, so the "route" only shows a
+// validation message and stays at the starting point.
+function pwdStayRoute({ graph, buildingAt, raw, from, to, srcIds, warnings }) {
+  const nodeId = srcIds[0];
+  const coord = graph.nodes[nodeId].coord;
+  const fl = from.floor || 1;
+  const bld = from.building || 'this building';
+  const msg = `You are already in ${bld} (Floor ${fl}). ${to.name} is on Floor ${to.floor}, and there is no PWD ramp or elevator going upstairs, so no PWD route is available.`;
+  const result = buildRouteResult(
+    { nodeIds: [nodeId], steps: [], cost: 0, target: nodeId },
+    {
+      fromLabel: `${from.name} (${bld}, Floor ${fl})`,
+      toLabel: to.name,
+      arriveText: `Validation: ${msg}`,
+      mode: { avoidStairs: true, preferRamps: true },
+      buildingAt,
+      insideBuilding: (c) => (raw.campus?.features || []).some((f) => f.properties.category !== 'outdoor_structure' && pointInPolygon(c, f.geometry)),
+      startCoord: coord,
+      startFloor: fl,
+      startZone: 'indoor',
+      endFloor: fl,
+    },
+  );
+  return {
+    ...result,
+    coordinates: [coord, coord],
+    legs: [{ floor: fl, coords: [coord, coord] }],
+    floors: [fl],
+    nodes: [],
+    warnings: [...warnings, msg],
+    options: { emergency: false, pwd: true },
+    from,
+    to,
+    pwdBlocked: true,
+  };
+}
+
 async function getLocalRoute(from, to, options) {
   const base = await getGraph();
   const { buildingAt, raw } = base;
@@ -168,7 +218,7 @@ async function getLocalRoute(from, to, options) {
   if (emergency) {
     exits = EMERGENCY_EXITS.map((name) => {
       const f = (raw.site?.features || []).find((x) => x.properties.name === name);
-      return { name, ids: f ? nodesNearGeometry(graph, f.geometry) : [] };
+      return { name, ids: f ? nodesNearGeometry(graph, f.geometry, { slack: 0.5 }) : [] };
     });
     targets = exits.flatMap((e) => e.ids);
     if (!targets.length) return null;
@@ -182,16 +232,51 @@ async function getLocalRoute(from, to, options) {
   const srcFloor = from?.floor || 1;
   const dstFloor = !emergency && to ? (to.floor || 1) : 1;
 
+  // --- PWD rules for upper floors (a PWD user can never use stairs) -------------------------------
+  let routeFrom = from;
+  let srcIds = src.ids;
+  let pwdStartAtEntrance = false;
+  let pwdSameUpperFloor = false;
+  if (pwd && !emergency && to && from.type === 'room') {
+    const sameB = sameBuildingName(from.building, to.building);
+    if (sameB && srcFloor !== dstFloor && dstFloor > 1) {
+      // same building, destination upstairs: validation only, stay where you are
+      return pwdStayRoute({ graph, buildingAt, raw, from, to, srcIds, warnings });
+    }
+    if (sameB && srcFloor === dstFloor && srcFloor > 1) {
+      // same upper floor: the route stays on that floor, but the user still gets the validation
+      pwdSameUpperFloor = true;
+    } else if (srcFloor > 1) {
+      // starting upstairs: no stairs for PWD, so the route starts at the building entrance (1F)
+      const entrance = buildingF1StairNodes(graph, from.building);
+      if (entrance.length) {
+        srcIds = entrance;
+        routeFrom = { ...from, floor: 1 };
+        pwdStartAtEntrance = true;
+      }
+    }
+  }
+  const effSrcFloor = routeFrom.floor || 1;
+
   // In PWD mode: if user starts on an upper floor (e.g., LMSU 2F), allow descending stairs inside their starting building only
   const baseMode = {
     avoidStairs: pwd,
+    emergency,
     preferRamps: pwd,
-    stairBuildings: pwd && srcFloor > 1 && from?.building ? [from.building] : [],
+    stairBuildings: pwd && effSrcFloor > 1 && from?.building ? [from.building] : [],
   };
 
-  let mode = baseMode;
+  const mode = baseMode;
   let pwdUpperBlocked = false;
-  let path = findPath(graph, from, to, emergency, src.ids, targets, mode);
+  let path = findPath(graph, routeFrom, to, emergency, srcIds, targets, mode);
+
+  // PWD user starting upstairs (2F+): walk down the stairs of their own building, then use the 1F ramps
+  const findDownFromUpper = (toLoc, tgts) => {
+    const down = { avoidStairs: false, preferRamps: true, allowUpperExit: true, climbBuildingOnly: from?.building };
+    let p = findPath(graph, routeFrom, toLoc, false, srcIds, tgts, down);
+    if (!p) p = findPath(graph, routeFrom, toLoc, false, srcIds, tgts, { ...down, climbBuildingOnly: undefined });
+    return p;
+  };
 
   // PWD upper-floor destination (2F+): route via 1F PWD ramps and stop at destination building's 1st-floor stairs + validation
   if (!path && pwd && !emergency && to && dstFloor > 1) {
@@ -207,17 +292,17 @@ async function getLocalRoute(from, to, options) {
             .flatMap((f) => nodesNearGeometry(graph, f.geometry, { floor: 1 }));
 
     if (f1Targets.length) {
-      path = findPath(graph, from, { ...to, floor: 1 }, false, src.ids, f1Targets, baseMode);
+      path = findPath(graph, routeFrom, { ...to, floor: 1 }, false, srcIds, f1Targets, baseMode);
+      if (!path && effSrcFloor > 1) path = findDownFromUpper({ ...to, floor: 1 }, f1Targets);
       if (path) {
         pwdUpperBlocked = true;
       }
     }
   }
 
-  // Standard fallback if standard mode had no path without ramps
-  if (!path && !pwd) {
-    mode = { avoidStairs: false, allowRamps: true };
-    path = findPath(graph, from, to, emergency, src.ids, targets, mode);
+  // PWD user starting upstairs going to a 1st-floor destination
+  if (!path && pwd && !emergency && effSrcFloor > 1 && dstFloor === 1) {
+    path = findDownFromUpper(to, targets);
   }
 
   if (!path) return null;
@@ -245,18 +330,29 @@ async function getLocalRoute(from, to, options) {
     endFloor: graph.nodes[path.target].floor,
   });
 
-  if (pwd && srcFloor > 1 && Array.isArray(result.steps) && result.steps.length) {
-    const downMsg = `You are starting on Floor ${srcFloor}. Take the stairs down to the 1st floor, then follow the accessible PWD ramp route.`;
-    warnings.push(downMsg);
-    result.steps.splice(1, 0, {
-      id: 'step-pwd-start-note',
-      distanceMeters: 0,
-      bearing: null,
-      type: 'note',
-      instruction: `Validation: ${downMsg}`,
-      floor: srcFloor,
-      coordinate: result.steps[0]?.coordinate,
-      coords: result.steps[0]?.coordinate ? [result.steps[0].coordinate] : [],
+  const pwdNotes = [];
+  const srcBldg = from.building || 'the starting building';
+  if (pwdStartAtEntrance) {
+    pwdNotes.push(`Starting on Floor ${srcFloor} (${from.name}) in ${srcBldg}: no PWD ramp or elevator from upper floors; this route starts at the ${srcBldg} entrance on Floor 1.`);
+  } else if (pwd && !emergency && srcFloor > 1 && !pwdSameUpperFloor) {
+    pwdNotes.push(`Starting on Floor ${srcFloor} (${from.name}) in ${srcBldg}: no PWD ramp or elevator from upper floors; stairs are used to reach the 1st-floor PWD ramp.`);
+  }
+  if (pwdSameUpperFloor) {
+    pwdNotes.push(`Floor ${srcFloor} of ${srcBldg} has no PWD ramp or elevator, so it can only be reached by stairs. This route stays on Floor ${srcFloor}.`);
+  }
+  if (pwdNotes.length && Array.isArray(result.steps) && result.steps.length) {
+    [...pwdNotes].reverse().forEach((msg) => {
+      if (!warnings.includes(msg)) warnings.unshift(msg);
+      result.steps.splice(1, 0, {
+        id: 'step-pwd-start-note',
+        distanceMeters: 0,
+        bearing: null,
+        type: 'note',
+        instruction: `Validation: ${msg}`,
+        floor: result.steps[0]?.floor,
+        coordinate: result.steps[0]?.coordinate,
+        coords: result.steps[0]?.coordinate ? [result.steps[0].coordinate] : [],
+      });
     });
     result.steps.forEach((st, idx) => { st.id = `step-${idx}`; });
   }

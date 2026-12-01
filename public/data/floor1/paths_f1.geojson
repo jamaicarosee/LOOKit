@@ -3325,7 +3325,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "f1_door_MAE-ICSOFFICE_2",
+        "id": "f1_door_MAE-ICSOFFICE-DIR_1",
         "name": "Door - ICS",
         "feature_type": "pedestrian_path",
         "type": "pedestrian_path",
@@ -4302,12 +4302,12 @@
         "type": "LineString",
         "coordinates": [
           [
-            121.100226751,
-            14.572614466
+            121.100044,
+            14.5727615
           ],
           [
-            121.100226751,
-            14.57264014
+            121.100069,
+            14.5727615
           ]
         ]
       }
@@ -4956,6 +4956,36 @@
           [
             121.09995276,
             14.57301605
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 9101,
+      "properties": {
+        "id": "f1_gate1_link_north",
+        "name": "Gate 1 walkway (exit road to entrance walkway)",
+        "feature_type": "pedestrian_path",
+        "type": "pedestrian_path",
+        "highway": "footway",
+        "floor_level": 1,
+        "level": "1",
+        "kind": "stub",
+        "oneway": false,
+        "color": "#BDC3C7",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.0993,
+            14.573229
+          ],
+          [
+            121.0993,
+            14.573016
           ]
         ]
       }
