@@ -1041,6 +1041,7 @@ class CampusGraphService:
             except Exception as e:
                 print(f"[Graph Service] GeoJSON build failed ({e}); trying Supabase...")
 
+        self._alternatives_geojson_ready = built_ok
         if not built_ok:
             try:
                 loc_rows = self._fetch_all_rows("location")
@@ -1507,6 +1508,8 @@ class CampusGraphService:
                 edge = item["edge"]
                 to_node = item["to"]
                 forward = item["forward"]
+                if mode.get("excludedEdge") == id(edge):
+                    continue
                 w = self._edge_distance(edge, mode)
                 if w == float("inf"):
                     continue
@@ -1530,6 +1533,45 @@ class CampusGraphService:
         steps.reverse()
         node_ids.reverse()
         return {"nodeIds": node_ids, "steps": steps, "cost": dist[found], "target": found}
+
+    def _alternative_paths(self, primary, from_loc, to_loc, mode):
+        """Bounded edge-exclusion search, without modifying the shared graph."""
+        if not primary or not primary["steps"] or primary["cost"] <= 0:
+            return []
+        start, end = primary["nodeIds"][0], primary["target"]
+        lobby = self.tags.get(JAVIER_LOBBY_TAG)
+        cross_javier = (from_loc.get("building") in JAVIER_AREA) != (to_loc.get("building") in JAVIER_AREA)
+        require_lobby = cross_javier or (lobby is not None and lobby in primary["nodeIds"])
+        if require_lobby and lobby is None:
+            return []
+        # Avoid tiny door or landing changes. Never add, reverse or reopen an edge.
+        candidates = sorted((x["edge"] for x in primary["steps"] if x["edge"].get("kind") == "walk"),
+                            key=lambda e: e.get("len", 0), reverse=True)[:20]
+        accepted = []
+        seen = {tuple(primary["nodeIds"])}
+        def distinct(candidate, reference):
+            old = {id(x["edge"]) for x in reference["steps"]}
+            length = sum(x["edge"].get("len", 0) for x in candidate["steps"])
+            new = sum(x["edge"].get("len", 0) for x in candidate["steps"] if id(x["edge"]) not in old)
+            return new >= max(5, length * .15)
+        pool = []
+        for edge in candidates:
+            restricted = {**mode, "excludedEdge": id(edge)}
+            p = (self._shortest_path_via([start], lobby, [end], restricted)
+                 if require_lobby else self._find_path(from_loc, to_loc, False, [start], [end], restricted))
+            if not p or len(set(p["nodeIds"])) != len(p["nodeIds"]):
+                continue
+            key = tuple(p["nodeIds"])
+            if key in seen or p["cost"] > primary["cost"] * 1.6 + 10 or not distinct(p, primary):
+                continue
+            seen.add(key)
+            pool.append(p)
+        for p in sorted(pool, key=lambda x: x["cost"]):
+            if all(distinct(p, other) for other in accepted):
+                accepted.append(p)
+                if len(accepted) == 2:
+                    break
+        return accepted
 
     def _shortest_path_via(
         self, sources: List[int], via: int, targets: List[int], mode: Dict[str, Any]
@@ -1871,7 +1913,8 @@ class CampusGraphService:
         }
 
     def compute_route(
-        self, from_input: Any, to_input: Any, emergency: bool = False, pwd: bool = False
+        self, from_input: Any, to_input: Any, emergency: bool = False, pwd: bool = False,
+        include_alternatives: bool = False
     ) -> Optional[Dict[str, Any]]:
         self.ensure_loaded()
         from_loc = self.resolve_location_object(from_input)
@@ -2018,9 +2061,7 @@ class CampusGraphService:
             else from_loc.get("name")
         )
 
-        result = build_route_result(
-            path,
-            {
+        route_context = {
                 "fromLabel": from_label,
                 "toLabel": to_label,
                 "arriveText": f"You have reached the emergency exit at {exit_name}"
@@ -2033,8 +2074,8 @@ class CampusGraphService:
                 "startFloor": self.nodes[path["nodeIds"][0]]["floor"],
                 "startZone": "indoor" if from_loc.get("type") == "room" else "outdoor",
                 "endFloor": self.nodes[path["target"]]["floor"],
-            },
-        )
+        }
+        result = build_route_result(path, route_context)
 
 
         pwd_notes: List[str] = []
@@ -2112,8 +2153,20 @@ class CampusGraphService:
             if tag.startswith("node:")
         }
 
+        alternatives = []
+        if (include_alternatives and not emergency and not pwd and to_loc
+                and getattr(self, "_alternatives_geojson_ready", False)):
+            for candidate in self._alternative_paths(path, from_loc, to_loc, mode):
+                alt = build_route_result(candidate, route_context)
+                # Same location, exact same start and end, separate complete instructions.
+                if (alt["distanceMeters"] <= result["distanceMeters"] * 1.6 + 10
+                        and alt["start"] == result["start"] and alt["end"] == result["end"]):
+                    alternatives.append({**alt, "warnings": list(warnings),
+                        "nodes": [named[n] for n in candidate["nodeIds"] if n in named],
+                        "options": {"emergency": False, "pwd": False}, "from": from_loc, "to": to_loc})
         return {
             **result,
+            **({"alternatives": alternatives} if include_alternatives else {}),
             "nodes": [named[nid] for nid in path["nodeIds"] if nid in named],
             "warnings": warnings,
             "options": {"emergency": emergency, "pwd": pwd},

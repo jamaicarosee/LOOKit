@@ -20,6 +20,7 @@ class RouteRequest(BaseModel):
     from_location: Any = Field(None, alias="from")
     to_location: Any = Field(None, alias="to")
     emergency: bool = False
+    alternatives: bool = False
     pwd: bool = False
     accessible_only: bool = Field(False, alias="accessibleOnly")
 
@@ -96,6 +97,7 @@ def calculate_route_post(payload: RouteRequest):
         to_input=payload.to_location,
         emergency=payload.emergency,
         pwd=payload.is_pwd,
+        include_alternatives=payload.alternatives,
     )
     if not result:
         return None

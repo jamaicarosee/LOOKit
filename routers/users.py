@@ -180,11 +180,33 @@ def list_users(
 
     rows = res.data or []
     needle = (q or "").strip().casefold()
+    def matches(row):
+        name = (row.get("full_name") or "").casefold()
+        email = (row.get("email") or "").casefold()
+        if needle in name or needle in email:
+            return True
+        tokens = re.findall(r"[^\W_]+", needle)
+        words = re.findall(r"[^\W_]+", name)
+        if not tokens:
+            return False
+        if all(any(word.startswith(token) for word in words) for token in tokens):
+            return True
+        if len(tokens) != 1:
+            return False
+        # Match joined prefixes of distinct name parts in any order.
+        def joined(rest, available):
+            if not rest:
+                return True
+            for i, word in enumerate(available):
+                for n in range(1, min(len(word), len(rest)) + 1):
+                    if rest.startswith(word[:n]) and joined(rest[n:], available[:i] + available[i+1:]):
+                        return True
+            return False
+        return len(words) <= 12 and joined(tokens[0], words)
     if needle:
         rows = [
             r for r in rows
-            if needle in (r.get("full_name") or "").casefold()
-            or needle in (r.get("email") or "").casefold()
+            if matches(r)
         ]
     rows.sort(key=lambda r: ((r.get("full_name") or "").casefold(), (r.get("email") or "").casefold()))
     return {"users": [_public(r) for r in rows]}
