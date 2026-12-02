@@ -4559,36 +4559,6 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "f1_center_4",
-        "name": "Javier East Stairs - Centre Path",
-        "feature_type": "pedestrian_path",
-        "type": "pedestrian_path",
-        "highway": "footway",
-        "floor_level": 1,
-        "level": "1",
-        "kind": "corridor",
-        "oneway": false,
-        "color": "#BDC3C7",
-        "campus": "Rizal Technological University - Pasig Branch",
-        "center_path": true
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            121.10041513,
-            14.57272857
-          ],
-          [
-            121.10052155,
-            14.57272857
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
         "id": "f1_center_5",
         "name": "Canteen West Stairs - Centre Path",
         "feature_type": "pedestrian_path",

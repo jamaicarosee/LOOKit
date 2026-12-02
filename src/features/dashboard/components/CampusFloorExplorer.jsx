@@ -57,10 +57,12 @@ export default function CampusFloorExplorer() {
         map.addSource('explorer-site', { type: 'geojson', data: site });
         map.addLayer({ id: 'explorer-site-fill', type: 'fill', source: 'explorer-site', paint: { 'fill-color': ['coalesce', ['get', 'color'], '#BDC3C7'], 'fill-opacity': 0.85 } });
         map.addLayer({ id: 'explorer-site-labels', type: 'symbol', source: 'explorer-site', layout: { 'text-field': ['get', 'name'], 'text-size': 11 }, paint: { 'text-color': '#344054', 'text-halo-color': '#FFFFFF', 'text-halo-width': 1.5 } });
+        map.addSource('explorer-establishments', { type: 'geojson', data: data.campus || EMPTY });
         map.addSource('explorer-floor', { type: 'geojson', data: EMPTY });
         map.addLayer({ id: 'explorer-flat', type: 'fill', source: 'explorer-floor', paint: { 'fill-color': ['coalesce', ['get', 'color'], '#D5D8DC'], 'fill-outline-color': ['coalesce', ['get', 'outline_color'], '#AEB6BF'], 'fill-opacity': 0.85 } });
         map.addLayer({ id: 'explorer-extruded', type: 'fill-extrusion', source: 'explorer-floor', paint: { 'fill-extrusion-color': ['coalesce', ['get', 'color'], '#D5D8DC'], 'fill-extrusion-base': ['get', 'explorerBase'], 'fill-extrusion-height': ['get', 'explorerTop'], 'fill-extrusion-opacity': 0.85 } });
         map.addLayer({ id: 'explorer-labels', type: 'symbol', source: 'explorer-floor', layout: { 'text-field': ['get', 'explorerLabel'], 'text-size': 11, 'text-max-width': 10 }, paint: { 'text-color': '#24364A', 'text-halo-color': '#FFFFFF', 'text-halo-width': 1.5 } });
+        map.addLayer({ id: 'explorer-establishment-labels', type: 'symbol', source: 'explorer-establishments', layout: { visibility: 'none', 'text-field': ['coalesce', ['get', 'label'], ['get', 'name']], 'text-font': ['Open Sans Bold', 'Arial Unicode MS Bold'], 'text-size': 12, 'text-max-width': 12, 'text-allow-overlap': false }, paint: { 'text-color': '#24364A', 'text-halo-color': '#FFFFFF', 'text-halo-width': 2 } });
         setReady(true);
       } catch (e) { if (!disposed) setError('Unable to load campus floor data. Return to overview and try again.'); console.error(e); }
     });
@@ -72,6 +74,7 @@ export default function CampusFloorExplorer() {
     const features = explorerFeatures(dataRef.current, floor);
     map.getSource('explorer-floor').setData(features);
     for (const id of ['explorer-site-fill', 'explorer-site-labels']) map.setLayoutProperty(id, 'visibility', floor === 1 || floor === 'all' ? 'visible' : 'none');
+    map.setLayoutProperty('explorer-establishment-labels', 'visibility', floor === 'all' ? 'visible' : 'none');
     map.setLayoutProperty('explorer-flat', 'visibility', is3D ? 'none' : 'visible');
     map.setLayoutProperty('explorer-extruded', 'visibility', is3D ? 'visible' : 'none');
     fitFloorOverview(map, dataRef.current, floor, { pitch: is3D ? 45 : 0, bearing: is3D ? -15 : 0 });

@@ -501,6 +501,10 @@ export default function RouteMapPanel({
           layout: { 'text-field': ['get', 'label'], 'text-font': FONT, 'text-size': 9 },
           paint: { 'text-color': '#334155', 'text-halo-color': '#FFFFFF', 'text-halo-width': 1.5 },
         });
+        // Exact polygon fallback for campus facilities without a room feature, and Gate 1 Exit.
+        map.addSource('lookit-destination-shape', { type: 'geojson', data: EMPTY });
+        map.addLayer({ id: 'lookit-destination-shape-fill', type: 'fill', source: 'lookit-destination-shape', paint: { 'fill-color': '#F3DE8A', 'fill-opacity': 0.65 } });
+        map.addLayer({ id: 'lookit-destination-shape-outline', type: 'line', source: 'lookit-destination-shape', paint: { 'line-color': '#D4A72C', 'line-width': 2.5 } });
         map.addLayer({
           id: 'route-casing',
           type: 'line',
@@ -572,15 +576,40 @@ export default function RouteMapPanel({
     map.easeTo({ pitch: is3D ? 45 : 0, bearing: is3D ? -15 : 0, duration: 400 });
   }, [is3D, mapLoaded]);
 
-  // --- Destination room highlight ---
-  const destCode = route?.to?.type === 'room' && route.to.floor === activeFloor ? route.to.code : null;
+  // Highlight the selected destination, including campus-level facilities and site features.
+  const dest = route?.to;
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapLoaded || !map.getLayer('rooms-fill')) return;
-    map.setPaintProperty('rooms-fill', 'fill-color', destCode ? ['case', ['==', ['get', 'code'], destCode], '#F3DE8A', ROOM_FILL] : ROOM_FILL);
     const originalColor = ['coalesce', ['get', 'color'], ROOM_FILL];
-    map.setPaintProperty('lookit-rooms-3d', 'fill-extrusion-color', destCode ? ['case', ['==', ['get', 'code'], destCode], '#F3DE8A', originalColor] : originalColor);
-  }, [destCode, mapLoaded, activeFloor]);
+    const siteColor = ['match', ['get', 'category'], 'gate', '#E74C3C', '#C5CBD3'];
+    const name = dest?.name || '';
+    const campusName = dest?.id?.startsWith('building:') ? dest.id.slice(9) : name;
+    const facilityCodes = { 'Basketball Court': 'FAC-BASKETBALL', Gymnasium: 'FAC-GYM-COURT', Garden: 'FAC-GARDEN' };
+    let match = null;
+    if (dest?.type === 'room' && dest.floor === activeFloor && dest.code) {
+      match = ['==', ['get', 'code'], dest.code];
+    } else if (dest?.type === 'building' && activeFloor === 1) {
+      match = facilityCodes[campusName] ? ['==', ['get', 'code'], facilityCodes[campusName]] : ['==', ['get', 'building'], campusName === 'Canteen' ? 'Canteen Wing' : campusName];
+    }
+    const tint = (base) => match ? ['case', match, '#F3DE8A', base] : base;
+    map.setPaintProperty('rooms-fill', 'fill-color', tint(ROOM_FILL));
+    map.setPaintProperty('lookit-rooms-3d', 'fill-extrusion-color', tint(originalColor));
+    const siteName = name.replace(/ \(emergency exit\)$/i, '');
+    const siteMatch = activeFloor === 1 && ['parking', 'gate'].includes(dest?.type);
+    map.setPaintProperty('site-fill', 'fill-color', siteMatch ? ['case', ['==', ['get', 'name'], siteName], '#F3DE8A', siteColor] : siteColor);
+    const features = floorFeatures(dataRef.current, activeFloor).rooms.features;
+    const roomMatch = match && features.some((f) => f.properties?.[match[1][1]] === match[2]);
+    let geometry = null;
+    if (activeFloor === 1 && dest?.type === 'building' && !roomMatch) {
+      geometry = dataRef.current?.campus?.features?.find((f) => f.properties?.name === campusName)?.geometry || dest.geometry;
+    } else if (activeFloor === 1 && siteName === 'Gate 1 Exit') {
+      geometry = dataRef.current?.site?.features?.find((f) => f.properties?.name === 'Gate 1')?.properties?.exit_geometry || dest?.geometry;
+    } else if (dest?.type === 'room' && dest.floor === activeFloor && !roomMatch) {
+      geometry = dest.geometry;
+    }
+    map.getSource('lookit-destination-shape')?.setData(geometry ? { type: 'FeatureCollection', features: [{ type: 'Feature', properties: {}, geometry }] } : EMPTY);
+  }, [dest, mapLoaded, activeFloor]);
 
   // --- Route line, markers and camera for the active floor ---
   useEffect(() => {

@@ -8,7 +8,7 @@ const floors = {};
 for (let n = 1; n <= 6; n++) floors[n] = { rooms: rd(`floor${n}/buildings_f${n}.geojson`), paths: rd(`floor${n}/paths_f${n}.geojson`), structures: rd(`floor${n}/structures_f${n}.json`) };
 const site = rd('macro/site_features.geojson');
 const campus = rd('macro/rtu_pasig_campus.geojson');
-const raw = { macroPaths: rd('macro/paths.geojson'), site, campus, floors };
+const raw = { macroPaths: rd('macro/paths.geojson'), site, campus, floors, prefs: rd('macro/route_preferences.json'), anchors: rd('macro/location_anchors.json') };
 
 let failed = false;
 const fail = (msg) => { failed = true; console.log('FAIL', msg); };
@@ -79,4 +79,13 @@ console.log(`detours flagged: ${flagged}`);
   if (attachPoint(g, [121.2, 14.6])) fail('point far off campus should not snap');
   if (g.nodes.length !== before[0] || g.edges.length !== before[1]) fail('attachPoint modified the shared graph');
 }
+// 6. Closed ground-floor connections and the two Basketball Court search identities.
+const closedIds = new Set(['f1_center_4', 'path_east_return', 'path_court_center', 'path_court_east']);
+const forbidden = g.edges.filter((e) => e.floor === 1 && closedIds.has(e.lineId));
+if (forbidden.length) fail('closed path reappeared in the routing graph');
+const courtRoom = g.tags.get('room:FAC-BASKETBALL@F1');
+const courtBuilding = g.tags.get('anchor:building:Basketball Court');
+if (courtRoom === undefined || courtBuilding === undefined || courtRoom !== courtBuilding) fail('Basketball Court search entries do not share the same arrival node');
+else console.log('Basketball Court: both search entries share the same arrival node');
+console.log(`closed path edges: ${forbidden.length}`);
 process.exit(failed ? 1 : 0);
