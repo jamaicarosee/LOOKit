@@ -1,10 +1,9 @@
 import React, { useCallback, useState } from 'react';
-import { Bookmark } from 'lucide-react';
 import { useDashboardState } from './hooks/useDashboardState';
 import MobileTopBar from './components/MobileTopBar';
 import SearchBar from './components/SearchBar';
 import BuildingFilterTabs from './components/BuildingFilterTabs';
-import CampusMapPreview from './components/CampusMapPreview';
+import CampusFloorExplorer from './components/CampusFloorExplorer';
 import MobileBottomSheet from './components/MobileBottomSheet';
 import useMinLoading from '../loading/hooks/useMinLoading';
 import SkeletonFadeOverlay from '../loading/components/SkeletonFadeOverlay';
@@ -17,7 +16,6 @@ import {
 export default function DashboardMobileView({
   onOpenSearch,
   onSelectDestination,
-  onOpenSaved,
   onLoginClick,
   onMapReady,
 }) {
@@ -65,11 +63,10 @@ export default function DashboardMobileView({
         />
       )}
 
-      {!loading && <div className="flex justify-end px-4 py-2"><button type="button" onClick={onOpenSaved} className="flex items-center gap-2 rounded-xl bg-[#E5EEF7] px-4 py-2 text-sm font-bold text-[#0B2545] hover:bg-[#D5E2EE] motion-safe:transition-colors"><Bookmark size={17}/> Saved Locations</button></div>}
 
       {/* 4. Live Vector Mapbox Canvas */}
       <div className="relative flex-1 min-h-0 flex flex-col">
-        <CampusMapPreview activeFilter={activeFilter} onMapReady={handleMapReady} />
+        <CampusFloorExplorer activeFilter={activeFilter} onMapReady={handleMapReady} />
         <SkeletonFadeOverlay visible={loading} className="z-40">
           <MobileMapSkeleton />
         </SkeletonFadeOverlay>

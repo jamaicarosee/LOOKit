@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { X, MapPin, Info } from 'lucide-react';
-import CampusMapPreview from '../../dashboard/components/CampusMapPreview';
+import CampusFloorExplorer from '../../dashboard/components/CampusFloorExplorer';
+import RouteMapPanel from '../../directions/components/RouteMapPanel';
 import { getInitials } from '../data/staffData';
 
 const NOT_EXACT_NOTE = {
@@ -24,18 +25,21 @@ function placeText(loc) {
 export default function StaffMapPanel({ staff, location, isDesktop, onClose, onShowPath }) {
   const isReady = location.status === 'ready' && location.result?.loc;
   const result = location.result;
+  const loc = result?.loc;
+  const [floor, setFloor] = useState(1);
+  useEffect(() => { setFloor(Number(loc?.floor || 1)); }, [loc]);
   const roomName = result?.loc?.type === 'room' ? result.loc.fullName || result.loc.name : null;
 
   return (
     <div className="absolute inset-0 bg-[#F8F9F9]">
       {/* Map: the building the staff member is in is highlighted, the rest is dimmed */}
       <div className="absolute inset-0">
-        <CampusMapPreview activeFilter={result?.filterId || 'all'} isDesktop={isDesktop} />
+        {isReady ? <RouteMapPanel key={loc.id} previewLocation={loc} route={null} status="preview" activeFloor={floor} onFloorChange={setFloor} mapClassName={isDesktop ? 'h-[55dvh] min-h-[250px]' : 'h-[36dvh] min-h-[180px]'} /> : <CampusFloorExplorer activeFilter="all" /> }
       </div>
 
       {/* Staff + location card */}
       <div
-        className={`absolute z-40 bg-white rounded-2xl shadow-xl p-4 ${
+        className={`absolute z-40 bg-white rounded-2xl shadow-xl p-4 max-h-[40%] overflow-y-auto ${
           isDesktop ? 'left-6 bottom-6 w-full max-w-sm' : 'inset-x-3 bottom-3'
         }`}
       >
@@ -74,6 +78,7 @@ export default function StaffMapPanel({ staff, location, isDesktop, onClose, onS
           </div>
         </div>
 
+        {location.status === 'ready' && !loc && <p className="mt-2 text-xs text-slate-500">No mapped office found.</p>}
         {isReady && !result.exact && (
           <p className="mt-2 flex items-start gap-1.5 text-[11px] leading-snug text-slate-500">
             <Info className="w-3.5 h-3.5 mt-px shrink-0" />

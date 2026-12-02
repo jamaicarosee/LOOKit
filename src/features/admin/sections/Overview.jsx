@@ -1,6 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import { ChevronRight } from 'lucide-react';
-import CampusMapPreview from '../../dashboard/components/CampusMapPreview';
+import CampusFloorExplorer from '../../dashboard/components/CampusFloorExplorer';
 import StaffList from '../../staff/components/StaffList';
 import useStaffData from '../../staff/hooks/useStaffData';
 import useUsersData from '../hooks/useUsersData';
@@ -37,7 +37,7 @@ function MapPanelBody() {
   return (
     <>
       {/* Sized for a small panel, so it uses the phone zoom level */}
-      <CampusMapPreview activeFilter="all" isDesktop={false} onMapReady={handleReady} />
+      <div className="absolute inset-0 flex flex-col"><CampusFloorExplorer activeFilter="all" onMapReady={handleReady} /></div>
       <MapCanvasSkeleton visible={!ready} />
     </>
   );

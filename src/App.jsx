@@ -231,13 +231,13 @@ function AppContent() {
 
       {screen === 'saved-locations' && isAuthenticated && (
         <main className={mainClass}>
-          <SavedLocations key={user.id} userId={user.id} onBack={closeSearch} onSelect={selectDestination} onProfileClick={openLogin} />
+          <SavedLocations key={user.id} userId={user.id} onBack={() => setScreen("account")} onExplore={closeSearch} onSelect={selectDestination} onProfileClick={() => setScreen("account")} />
         </main>
       )}
 
       {screen === 'location-preview' && previewLocation && (
         <main className={mainClass}>
-          <LocationPreview location={previewLocation} userId={isAuthenticated ? user?.id : null} onRequireLogin={requireLogin} onOpenSaved={openSaved}
+          <LocationPreview location={previewLocation} userId={isAuthenticated ? user?.id : null} onRequireLogin={requireLogin}
             onBack={closeSearch} onDirections={(location) => openPreviewRoute(false, location)}
             onSetOrigin={(location) => openPreviewRoute(true, location)}
             onNavSelect={(id) => { if (id === 'map') closeSearch(); }}
@@ -287,6 +287,7 @@ function AppContent() {
             profile={profile}
             onBackToMap={() => setScreen(previousScreen)}
             onLogout={handleLogout}
+            onOpenSaved={openSaved}
           />
         </main>
       )}
@@ -299,7 +300,6 @@ function AppContent() {
                 key={dashboardRefreshKey}
                 onOpenSearch={openSearch}
                 onSelectDestination={selectDestination}
-                onOpenSaved={openSaved}
                 onLoginClick={openLogin}
                 onMapReady={markMapLoaded}
               />
@@ -310,7 +310,6 @@ function AppContent() {
                 key={dashboardRefreshKey}
                 onOpenSearch={openSearch}
                 onSelectDestination={selectDestination}
-                onOpenSaved={openSaved}
                 onLoginClick={openLogin}
                 onMapReady={markMapLoaded}
               />

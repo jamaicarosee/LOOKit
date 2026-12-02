@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import mapboxgl from 'mapbox-gl';
-import { Plus, Minus, Compass } from 'lucide-react';
+import { Plus, Minus, Compass, Layers } from 'lucide-react';
 import { fetchCampusData } from '../../navigation/services/dataService';
 import { MAPBOX_TOKEN, RTU_PASIG_CENTER } from '../../navigation/constants';
 import { floorFeatures, fitFloorOverview } from '../../directions/components/RouteMapPanel';
@@ -29,14 +29,18 @@ function explorerFeatures(data, selected) {
   }) };
 }
 
-export default function CampusFloorExplorer() {
+export default function CampusFloorExplorer({ activeFilter = "all", onMapReady }) {
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const dataRef = useRef(null);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState('');
-  const [floor, setFloor] = useState(1);
+  const [floor, setFloor] = useState("all");
+  const [floorOpen, setFloorOpen] = useState(false);
   const [is3D, setIs3D] = useState(true);
+  const readyCallback = useRef(onMapReady);
+  useEffect(() => { readyCallback.current = onMapReady; }, [onMapReady]);
+  useEffect(() => { if (ready || error) readyCallback.current?.(); }, [ready, error]);
   useEffect(() => {
     if (!MAPBOX_TOKEN) { setError('Mapbox token is missing.'); return undefined; }
     mapboxgl.accessToken = MAPBOX_TOKEN;
@@ -64,7 +68,7 @@ export default function CampusFloorExplorer() {
         map.addLayer({ id: 'explorer-labels', type: 'symbol', source: 'explorer-floor', layout: { 'text-field': ['get', 'explorerLabel'], 'text-size': 11, 'text-max-width': 10 }, paint: { 'text-color': '#24364A', 'text-halo-color': '#FFFFFF', 'text-halo-width': 1.5 } });
         map.addLayer({ id: 'explorer-establishment-labels', type: 'symbol', source: 'explorer-establishments', layout: { visibility: 'none', 'text-field': ['coalesce', ['get', 'label'], ['get', 'name']], 'text-font': ['Open Sans Bold', 'Arial Unicode MS Bold'], 'text-size': 12, 'text-max-width': 12, 'text-allow-overlap': false }, paint: { 'text-color': '#24364A', 'text-halo-color': '#FFFFFF', 'text-halo-width': 2 } });
         setReady(true);
-      } catch (e) { if (!disposed) setError('Unable to load campus floor data. Return to overview and try again.'); console.error(e); }
+      } catch (e) { if (!disposed) setError('Unable to load campus floor data. Please reload and try again.'); console.error(e); }
     });
     return () => { disposed = true; observer.disconnect(); map.remove(); mapRef.current = null; };
   }, []);
@@ -79,17 +83,37 @@ export default function CampusFloorExplorer() {
     map.setLayoutProperty('explorer-extruded', 'visibility', is3D ? 'visible' : 'none');
     fitFloorOverview(map, dataRef.current, floor, { pitch: is3D ? 45 : 0, bearing: is3D ? -15 : 0 });
   }, [ready, floor, is3D]);
-  const reset = () => { if (!ready) return; setIs3D(false); fitFloorOverview(mapRef.current, dataRef.current, floor); };
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!ready || !map) return;
+    const names = { mae: ['M.A.E Building'], ced: ['CED Building'], cas: ['CAS Building'], javier: ['Javier Building', 'Gymnasium', 'Garden'], canteen: ['Canteen', 'Canteen Wing'] };
+    const allowed = names[activeFilter];
+    const match = allowed ? ['in', ['coalesce', ['get', 'building'], ['get', 'name'], ''], ['literal', allowed]] : null;
+    // Mapbox extrusion opacity is layer-wide; tint non-selected geometry instead.
+    const original = ['coalesce', ['get', 'color'], '#D5D8DC'];
+    const color = match ? ['case', match, original, '#D5D8DC'] : original;
+    map.setPaintProperty('explorer-flat', 'fill-color', color);
+    map.setPaintProperty('explorer-extruded', 'fill-extrusion-color', color);
+    if (!allowed) { fitFloorOverview(map, dataRef.current, floor, { pitch: map.getPitch(), bearing: map.getBearing() }); return; }
+    const bounds = new mapboxgl.LngLatBounds();
+    const add = coords => { if (!Array.isArray(coords)) return; if (typeof coords[0] === 'number') bounds.extend(coords.slice(0,2)); else coords.forEach(add); };
+    explorerFeatures(dataRef.current, floor).features.filter(f => allowed.includes(f.properties?.building || f.properties?.name)).forEach(f => add(f.geometry?.coordinates));
+    if (!bounds.isEmpty()) map.fitBounds(bounds, { padding: 42, maxZoom: 19.5, pitch: map.getPitch(), bearing: map.getBearing(), duration: 550 });
+  }, [ready, floor, activeFilter, is3D]);
+  const reset = () => { const map = mapRef.current; if (!ready || !map) return; map.stop(); fitFloorOverview(map, dataRef.current, floor, { pitch: map.getPitch(), bearing: map.getBearing() }); };
   return <div className="relative flex-1 min-h-0 w-full bg-[#F8F9F9] overflow-hidden">
     <div ref={containerRef} className="absolute inset-0" />
-    <div className="absolute top-3 left-3 right-16 flex flex-wrap gap-2 z-20" aria-label="Campus floors">
-      { [...FLOORS, 'all'].map(f => <button key={f} type="button" onClick={() => { setFloor(f); if (f === 'all') setIs3D(true); }} aria-pressed={floor === f} className={`px-4 py-2 rounded-lg text-sm font-bold shadow-sm ${floor === f ? 'bg-[#0B2545] text-white' : 'bg-white text-[#0B2545]'}`}>{f === 'all' ? 'All Floors' : `${f}F`}</button>) }
-    </div>
-    <div className="absolute top-3 right-3 flex flex-col gap-2 z-20">
+    <div className="absolute top-3 right-3 flex flex-col items-end gap-2 z-20">
       <button type="button" className={control} onClick={() => mapRef.current?.zoomIn()} aria-label="Zoom in"><Plus size={18}/></button>
       <button type="button" className={control} onClick={() => mapRef.current?.zoomOut()} aria-label="Zoom out"><Minus size={18}/></button>
       <button type="button" className={`${control} text-xs font-bold`} onClick={() => setIs3D(v => !v)} aria-label="Toggle 2D or 3D">{is3D ? '2D' : '3D'}</button>
-      <button type="button" className={control} onClick={reset} aria-label="Center map and reset to top view" title="Center map / top view"><Compass size={18}/></button>
+      <button type="button" className={control} onClick={reset} aria-label="Center map" title="Center map"><Compass size={18}/></button>
+      <div className="relative">
+        <button type="button" className={control} aria-label="Select campus floor" aria-expanded={floorOpen} title="Select campus floor" onClick={() => setFloorOpen(v => !v)}><Layers size={18}/></button>
+        {floorOpen && <div className="absolute right-full mr-2 top-0 w-28 rounded-lg bg-white shadow-lg p-1 z-30" onKeyDown={e => { if (e.key === 'Escape') setFloorOpen(false); }}>
+          {['all', ...FLOORS].map(f => <button key={f} type="button" aria-pressed={floor === f} className={`block w-full text-left rounded px-2 py-2 text-xs font-bold ${floor === f ? 'bg-[#0B2545] text-white' : 'text-[#0B2545] hover:bg-[#E5EEF7]'}`} onClick={() => {setFloor(f); setFloorOpen(false);}}>{f === 'all' ? 'All Floors' : `Floor ${f}`}</button>)}
+        </div>}
+      </div>
     </div>
     {(!ready || error) && <div className="absolute inset-x-0 bottom-4 mx-auto w-fit rounded-lg bg-white px-4 py-2 text-sm text-[#0B2545] shadow" role="status">{error || 'Loading detailed campus map…'}</div>}
     {floor === 'all' && !is3D && <div className="absolute bottom-3 left-3 rounded bg-white px-3 py-2 text-xs text-[#0B2545]">Switch to 3D to see the stacked floors.</div>}

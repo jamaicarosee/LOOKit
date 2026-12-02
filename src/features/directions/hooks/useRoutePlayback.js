@@ -151,12 +151,13 @@ export default function useRoutePlayback(route) {
   const step = steps?.[Math.min(stepIndex, (steps?.length || 1) - 1)];
   let position = null;
   if (step) {
-    const vertical = step.type === 'stairs-up' || step.type === 'stairs-down';
+    const vertical = (step.type === 'stairs-up' || step.type === 'stairs-down') && Number.isFinite(step.floorTo) && step.floorTo !== step.floor;
     const along = step.coords?.length > 1 ? pointAlong(step.coords, progress) : null;
     position = {
       coordinate: vertical && progress > 0.5 && step.coordTo ? step.coordTo : along ? along.point : step.coordinate,
       floor: vertical && progress > 0.5 ? step.floorTo : step.floor,
       vertical,
+      bearing: along && !vertical ? along.bearing : null,
     };
   }
 

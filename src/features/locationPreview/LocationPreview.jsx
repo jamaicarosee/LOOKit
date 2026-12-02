@@ -26,7 +26,7 @@ function floorOf(location) {
   return FLOORS.includes(floor) ? floor : 1;
 }
 
-export default function LocationPreview({ location, onBack, onDirections, onSetOrigin, onNavSelect, onProfileClick, userId, onRequireLogin, onOpenSaved }) {
+export default function LocationPreview({ location, onBack, onDirections, onSetOrigin, onNavSelect, onProfileClick, userId, onRequireLogin }) {
   const { isDesktop } = useViewport(1024);
   const [selected, setSelected] = useState(location);
   const [floor, setFloor] = useState(() => floorOf(location));
@@ -82,7 +82,6 @@ export default function LocationPreview({ location, onBack, onDirections, onSetO
                 </div>
                 <button type="button" className={`${action} w-full bg-[#E5EEF7] hover:bg-[#D5E2EE]`} disabled={Boolean(pendingAction)} onClick={() => openRouteSetup('origin', onSetOrigin)}><MapPin size={18} className={`motion-safe:transition-transform motion-safe:duration-150 ${pendingAction === 'origin' ? 'motion-safe:-translate-y-1' : ''}`}/> {pendingAction === 'origin' ? 'Setting starting point…' : 'Set as Starting Point'}</button>
               </div>
-              <button type="button" onClick={onOpenSaved} className="mt-3 text-sm font-semibold underline">View Saved Locations</button>
               <div className="mt-5 border-t border-slate-200 pt-4">
                 <h2 className="text-base font-bold">Location Details</h2>
                 <dl className="mt-3 space-y-3 text-sm">
