@@ -316,62 +316,6 @@
         "highway": "footway",
         "level": "0",
         "type": "pedestrian_path",
-        "id": "path_court_center",
-        "name": "Court centre line to return row",
-        "oneway": true
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            121.10029761,
-            14.57323604
-          ],
-          [
-            121.10030063,
-            14.57303846
-          ],
-          [
-            121.10030063,
-            14.5730187
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "highway": "footway",
-        "level": "0",
-        "type": "pedestrian_path",
-        "id": "path_court_east",
-        "name": "Court east side to return row",
-        "oneway": true
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            121.10042438,
-            14.5732525
-          ],
-          [
-            121.10042891,
-            14.57304669
-          ],
-          [
-            121.10042891,
-            14.5730187
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "highway": "footway",
-        "level": "0",
-        "type": "pedestrian_path",
         "id": "path_pced_ramp",
         "name": "PCED PWD ramp",
         "oneway": true
@@ -438,34 +382,6 @@
           [
             121.10052851,
             14.57321793
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "highway": "footway",
-        "level": "0",
-        "type": "pedestrian_path",
-        "id": "path_east_return",
-        "name": "East return to lobby",
-        "oneway": true
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            121.10052549,
-            14.57304175
-          ],
-          [
-            121.10051644,
-            14.57301376
-          ],
-          [
-            121.09999578,
-            14.57301376
           ]
         ]
       }

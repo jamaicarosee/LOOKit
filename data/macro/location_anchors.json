@@ -56,6 +56,20 @@
         14.5725557
       ],
       "why": "middle of the building, linked to the nearest walkway"
+    },
+    "Basketball Court": {
+      "mode": "link",
+      "point": [
+        121.1002778,
+        14.5731227
+      ],
+      "links": [
+        [
+          121.1002778,
+          14.573097
+        ]
+      ],
+      "why": "Court centre connected to existing Court Cross Path, not closed southern walkway"
     }
   },
   "parking": {
