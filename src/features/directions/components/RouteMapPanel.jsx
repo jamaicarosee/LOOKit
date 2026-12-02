@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import mapboxgl from 'mapbox-gl';
 import { Plus, Minus, WifiOff, Compass } from 'lucide-react';
 import { fetchCampusData } from '../../navigation/services/dataService';
-import { coordsBounds } from '../../navigation/services/geo';
+import { coordsBounds, polygonCentroid } from '../../navigation/services/geo';
 import { MAPBOX_TOKEN, RTU_PASIG_CENTER, COLORS } from '../../navigation/constants';
 import RouteSummaryChip from './RouteSummaryChip';
 import FloorTabs from './FloorTabs';
@@ -368,6 +368,7 @@ export default function RouteMapPanel({
   focus,
   hasRequest,
   emptyMessage,
+  previewLocation = null,
   mapClassName = 'h-[32dvh] min-h-[180px]',
 }) {
   const containerRef = useRef(null);
@@ -577,7 +578,7 @@ export default function RouteMapPanel({
   }, [is3D, mapLoaded]);
 
   // Highlight the selected destination, including campus-level facilities and site features.
-  const dest = route?.to;
+  const dest = previewLocation || route?.to;
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapLoaded || !map.getLayer('rooms-fill')) return;
@@ -626,7 +627,29 @@ export default function RouteMapPanel({
       type: 'FeatureCollection',
       features: legs.map((l) => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: l.coords } })),
     });
-    if (!route) { fitFloorOverview(map, dataRef.current, activeFloor, { pitch: map.getPitch(), bearing: map.getBearing() }); return; }
+    if (!route) {
+      if (previewLocation && Number(previewLocation.floor || 1) === activeFloor) {
+        // Use the actual feature centroid rather than a routing entrance anchor.
+        const feature = floorFeatures(dataRef.current, activeFloor).rooms.features.find(
+          (f) => previewLocation.type === 'room' && previewLocation.code && f.properties?.code === previewLocation.code);
+        const geometry = feature?.geometry || previewLocation.geometry;
+        const center = geometry && ['Polygon', 'MultiPolygon', 'Point'].includes(geometry.type)
+          ? polygonCentroid(geometry) : previewLocation.coordinates;
+        if (Array.isArray(center) && center.length === 2 && center.every(Number.isFinite)) {
+          const element = pin();
+          element.firstElementChild?.firstElementChild?.setAttribute('fill', COLORS.gold);
+          const label = badge(previewLocation.name || 'Selected location');
+          label.style.cssText += 'max-width:220px;white-space:normal;text-align:center;margin-bottom:3px;';
+          element.prepend(label);
+          element.style.cssText += 'display:flex;flex-direction:column;align-items:center;';
+          m.end = new mapboxgl.Marker({ element, anchor: 'bottom' }).setLngLat(center).addTo(map);
+          map.flyTo({ center, zoom: previewLocation.type === 'building' ? 19.5 : 20.5, duration: 1400, pitch: 45, bearing: -15 });
+          return;
+        }
+      }
+      fitFloorOverview(map, dataRef.current, activeFloor, { pitch: map.getPitch(), bearing: map.getBearing() });
+      return;
+    }
 
     if (route.start.floor === activeFloor) {
       m.start = new mapboxgl.Marker({ element: dot(COLORS.gold), anchor: 'center' }).setLngLat(route.start.coordinate).addTo(map);
@@ -649,7 +672,7 @@ export default function RouteMapPanel({
         fitFloorOverview(map, dataRef.current, activeFloor, { pitch: map.getPitch(), bearing: map.getBearing() });
       }
     }
-  }, [route, activeFloor, mapLoaded]);
+  }, [route, activeFloor, mapLoaded, previewLocation]);
 
   // --- Play-guide marker (follows the camera while playing) ---
   useEffect(() => {
@@ -725,9 +748,9 @@ export default function RouteMapPanel({
   const btn = 'w-8 h-8 rounded-md bg-[#E5EEF7] text-[#0B2545] flex items-center justify-center shadow-sm active:scale-95 transition hover:bg-[#D5E2EE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2545]';
 
   return (
-    <section aria-label="Route" className="rounded-xl bg-[#E5EBF5] p-2 pt-2.5">
+    <section aria-label={previewLocation ? 'Location map' : 'Route'} className="rounded-xl bg-[#E5EBF5] p-2 pt-2.5">
       <div className="flex items-center gap-2 px-1 pb-2">
-        <h3 className="text-sm font-black text-[#0B2545]">Route</h3>
+        <h3 className="text-sm font-black text-[#0B2545]">{previewLocation ? 'Location' : 'Route'}</h3>
         <div className="flex-1 min-w-0">
           <FloorTabs activeFloor={activeFloor} routeFloors={route?.floors || []} onChange={onFloorChange} />
         </div>
@@ -738,7 +761,7 @@ export default function RouteMapPanel({
 
         {mapError && (
           <div className="absolute inset-0 flex items-center justify-center p-4 text-center text-xs font-medium text-[#607289]">
-            The map is unavailable (missing Mapbox token or WebGL). Your step-by-step directions still work below.
+            {previewLocation ? 'The location map is unavailable. You can still view details or choose Directions.' : 'The map is unavailable (missing Mapbox token or WebGL). Your step-by-step directions still work below.'}
           </div>
         )}
 
@@ -780,7 +803,7 @@ export default function RouteMapPanel({
             )}
           </div>
         )}
-        {status === 'idle' && !hasRequest && (
+        {status === 'idle' && !hasRequest && !previewLocation && (
           <div className="absolute inset-x-0 bottom-0 z-20 p-2 text-center text-[11px] font-medium text-[#607289] bg-white/80">
             Choose a start and destination, then press Start Navigation.
           </div>

@@ -1,4 +1,5 @@
 import React, { useCallback, useState } from 'react';
+import { Bookmark } from 'lucide-react';
 import { useDashboardState } from './hooks/useDashboardState';
 import DesktopTopNav from './components/desktop/DesktopTopNav';
 import DesktopSearchSection from './components/desktop/DesktopSearchSection';
@@ -17,6 +18,7 @@ import {
 export default function DashboardDesktopView({
   onOpenSearch,
   onSelectDestination,
+  onOpenSaved,
   onLoginClick,
   onMapReady,
 }) {
@@ -75,6 +77,8 @@ export default function DashboardDesktopView({
           </div>
         </>
       )}
+
+      {!loading && <div className="flex justify-end px-4 py-2"><button type="button" onClick={onOpenSaved} className="flex items-center gap-2 rounded-xl bg-[#E5EEF7] px-4 py-2 text-sm font-bold text-[#0B2545] hover:bg-[#D5E2EE] motion-safe:transition-colors"><Bookmark size={17}/> Saved Locations</button></div>}
 
       {/* 4. Full-Height Map Workspace with Floating Animated Header */}
       <div className="relative flex-1 w-full overflow-hidden flex flex-col">

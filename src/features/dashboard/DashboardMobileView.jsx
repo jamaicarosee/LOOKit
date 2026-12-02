@@ -1,4 +1,5 @@
 import React, { useCallback, useState } from 'react';
+import { Bookmark } from 'lucide-react';
 import { useDashboardState } from './hooks/useDashboardState';
 import MobileTopBar from './components/MobileTopBar';
 import SearchBar from './components/SearchBar';
@@ -16,6 +17,7 @@ import {
 export default function DashboardMobileView({
   onOpenSearch,
   onSelectDestination,
+  onOpenSaved,
   onLoginClick,
   onMapReady,
 }) {
@@ -62,6 +64,8 @@ export default function DashboardMobileView({
           onSelectFilter={setActiveFilter}
         />
       )}
+
+      {!loading && <div className="flex justify-end px-4 py-2"><button type="button" onClick={onOpenSaved} className="flex items-center gap-2 rounded-xl bg-[#E5EEF7] px-4 py-2 text-sm font-bold text-[#0B2545] hover:bg-[#D5E2EE] motion-safe:transition-colors"><Bookmark size={17}/> Saved Locations</button></div>}
 
       {/* 4. Live Vector Mapbox Canvas */}
       <div className="relative flex-1 min-h-0 flex flex-col">

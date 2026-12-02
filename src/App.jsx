@@ -2,6 +2,8 @@ import React, { Component, lazy, Suspense, useEffect, useState } from 'react';
 import DashboardMobileView from './features/dashboard/DashboardMobileView';
 import DashboardDesktopView from './features/dashboard/DashboardDesktopView';
 import NavigationFlow from './features/navigation/NavigationFlow';
+import LocationPreview from './features/locationPreview/LocationPreview';
+import SavedLocations from './features/savedLocations/SavedLocations';
 import { useViewport } from './features/dashboard/hooks/useViewport';
 import LoginModal from './features/login/components/LoginModal';
 import AboutPage from './features/about/AboutPage';
@@ -47,6 +49,8 @@ function AppContent() {
   const [loginRequired, setLoginRequired] = useState(false);
   const [pendingStaff, setPendingStaff] = useState(false);
   const [navTarget, setNavTarget] = useState(null);
+  const [navFrom, setNavFrom] = useState(null);
+  const [previewLocation, setPreviewLocation] = useState(null);
   const [navOrigin, setNavOrigin] = useState('dashboard');
   const [dashboardRefreshKey, setDashboardRefreshKey] = useState(0);
 
@@ -56,12 +60,19 @@ function AppContent() {
 
   const openSearch = () => {
     setNavTarget(null);
+    setNavFrom(null);
     setNavOrigin('dashboard');
     setScreen('navigation');
   };
   const selectDestination = (location) => {
-    setNavTarget(location);
-    setNavOrigin('dashboard');
+    setPreviewLocation(location);
+    setScreen('location-preview');
+  };
+  const openPreviewRoute = (asOrigin = false, location = previewLocation) => {
+    setPreviewLocation(location);
+    setNavFrom(asOrigin ? location : null);
+    setNavTarget(asOrigin ? null : location);
+    setNavOrigin('location-preview');
     setScreen('navigation');
   };
   const openAbout = () => setScreen('about');
@@ -98,6 +109,11 @@ function AppContent() {
     return true;
   };
 
+  const openSaved = () => {
+    if (authLoading || !requireLogin()) return;
+    setScreen('saved-locations');
+  };
+
   const openStaff = () => {
     if (authLoading) return;
     if (!isAuthenticated) {
@@ -109,6 +125,7 @@ function AppContent() {
   };
 
   const openRouteTo = (location) => {
+    setNavFrom(null);
     setNavTarget(location);
     setNavOrigin('staff');
     setScreen('navigation');
@@ -176,7 +193,7 @@ function AppContent() {
   }, [pendingStaff, showLoginModal, isAuthenticated]);
 
   useEffect(() => {
-    if (screen === 'staff' && !authLoading && !isAuthenticated) setScreen('dashboard');
+    if ((screen === 'staff' || screen === 'saved-locations') && !authLoading && !isAuthenticated) setScreen('dashboard');
   }, [screen, authLoading, isAuthenticated]);
 
   useEffect(() => {
@@ -212,10 +229,27 @@ function AppContent() {
         </main>
       )}
 
+      {screen === 'saved-locations' && isAuthenticated && (
+        <main className={mainClass}>
+          <SavedLocations key={user.id} userId={user.id} onBack={closeSearch} onSelect={selectDestination} onProfileClick={openLogin} />
+        </main>
+      )}
+
+      {screen === 'location-preview' && previewLocation && (
+        <main className={mainClass}>
+          <LocationPreview location={previewLocation} userId={isAuthenticated ? user?.id : null} onRequireLogin={requireLogin} onOpenSaved={openSaved}
+            onBack={closeSearch} onDirections={(location) => openPreviewRoute(false, location)}
+            onSetOrigin={(location) => openPreviewRoute(true, location)}
+            onNavSelect={(id) => { if (id === 'map') closeSearch(); }}
+            onProfileClick={openLogin} />
+        </main>
+      )}
+
       {screen === 'navigation' && (
         <main className={mainClass}>
           <NavigationFlow
-            key={navTarget?.id || 'blank'}
+            key={`${navFrom?.id || 'blank'}>${navTarget?.id || 'blank'}`}
+            initialFrom={navFrom}
             initialTo={navTarget}
             onBackToMap={closeNavigation}
             onNavSelect={(id) => {
@@ -265,6 +299,7 @@ function AppContent() {
                 key={dashboardRefreshKey}
                 onOpenSearch={openSearch}
                 onSelectDestination={selectDestination}
+                onOpenSaved={openSaved}
                 onLoginClick={openLogin}
                 onMapReady={markMapLoaded}
               />
@@ -275,6 +310,7 @@ function AppContent() {
                 key={dashboardRefreshKey}
                 onOpenSearch={openSearch}
                 onSelectDestination={selectDestination}
+                onOpenSaved={openSaved}
                 onLoginClick={openLogin}
                 onMapReady={markMapLoaded}
               />
