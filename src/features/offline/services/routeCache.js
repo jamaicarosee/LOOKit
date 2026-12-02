@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'lookit_offline_routes_v1';
+const STORAGE_KEY = 'lookit_offline_routes_v2';
 const MAX_CACHED_ROUTES = 15;
 
 export class OfflineRouteError extends Error {

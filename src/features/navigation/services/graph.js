@@ -27,6 +27,9 @@ const ROOM_ATTACH_MAX_M = 60; // room centroid -> nearest corridor
 // The stretch runs from the gate to the first junction (Connector 1, 21.6 m out) plus 0.4 m tolerance.
 // The one-way flags in the GeoJSON are digitising artefacts and are ignored.
 const GATE1_LANE_M = 22;
+// The one-way lanes start only AFTER the Parking 1 / Parking 2 turn-offs (they join 12.5-13.2 m from the gate),
+// so both parking entrances and the stretch next to Gate 1 are two-way.
+const GATE1_LANE_MIN_M = 14;
 const GATE1_LANES = [
   { re: /^Exit road/i, flow: 'in' }, // travel allowed towards Gate 1
   { re: /^Entrance walkway/i, flow: 'out' }, // travel allowed away from Gate 1
@@ -71,7 +74,7 @@ function macroLines(macroPaths) {
 }
 
 function floorLines(floor, paths) {
-  return (paths?.features || []).map((f, i) => {
+  const lines = (paths?.features || []).map((f, i) => {
     const p = f.properties;
     const name = p.name || `Floor ${floor} path`;
     const ramp = isRampName(name);
@@ -91,6 +94,15 @@ function floorLines(floor, paths) {
       snapStartOnly: /^Connector/i.test(name),
     };
   });
+  // A connector drawn in pieces (Connector 2 = part 1 + part 2) must not "snap" the start of part 2 to a far
+  // ramp/corridor: that created a diagonal shortcut across obstacles (stone blocks).
+  lines.forEach((l) => {
+    if (!l.snapStartOnly || !l.snapTol) return;
+    const start = l.coords[0];
+    const continues = lines.some((o) => o !== l && [o.coords[0], o.coords[o.coords.length - 1]].some((oc) => haversine(start, oc) <= 0.8));
+    if (continues) l.snapTol = undefined;
+  });
+  return lines;
 }
 
 // Entrance stairs / ramps are drawn as a straight line from low end to high end.
@@ -118,6 +130,23 @@ function riseLine(struct, kind, name, candidates) {
   const [a, b] = vertical
     ? [[along, lowAtMin ? minY : maxY], [along, lowAtMin ? maxY : minY]]
     : [[lowAtMin ? minX : maxX, along], [lowAtMin ? maxX : minX, along]];
+  // A walkway that joins the ramp 1-3 m before its high end (the building entrance) would otherwise leave a
+  // dead stub: routes walked to the end of the ramp and back again. Trim the ramp to that junction.
+  let b2 = b;
+  if (kind === 'ramp') {
+    const total = haversine(a, b);
+    let bestT = null;
+    for (const l of candidates) {
+      if (l.kind === 'door') continue;
+      for (const v of l.coords) {
+        const r = projectOnLine(v, [a, b]);
+        if (r.distance > 0.6) continue;
+        const t = total ? haversine(a, r.point) / total : 0;
+        if (t > 0.5 && t < 0.995 && (1 - t) * total <= 3 && (!bestT || t > bestT.t)) bestT = { t, point: r.point };
+      }
+    }
+    if (bestT) b2 = [bestT.point[0], bestT.point[1]];
+  }
   return {
     id: struct.id,
     name,
@@ -125,7 +154,7 @@ function riseLine(struct, kind, name, candidates) {
     zone: 'entrance',
     oneway: false,
     building: struct.building,
-    coords: [a, b],
+    coords: [a, b2],
     snapTol: 8,
   };
 }
@@ -365,18 +394,21 @@ function applyGateLanes(lines, gateGeom) {
       const q = l.coords[i];
       const dp = dist(p);
       const dq = dist(q);
-      if (dp <= GATE1_LANE_M !== dq <= GATE1_LANE_M) {
-        const cut = lerp(p, q, (GATE1_LANE_M - dp) / (dq - dp));
-        cur.push(cut);
-        parts.push(cur);
-        cur = [cut];
+      const limits = [GATE1_LANE_MIN_M, GATE1_LANE_M].sort((u, v) => (u - dp) / (dq - dp || 1e-9) - (v - dp) / (dq - dp || 1e-9));
+      for (const limit of limits) {
+        if (dp <= limit !== dq <= limit) {
+          const cut = lerp(p, q, (limit - dp) / (dq - dp));
+          cur.push(cut);
+          parts.push(cur);
+          cur = [cut];
+        }
       }
       cur.push(q);
     }
     parts.push(cur);
     parts.forEach((coords, k) => {
       const ds = coords.map(dist);
-      const near = Math.max(...ds) <= GATE1_LANE_M + 0.01;
+      const near = Math.max(...ds) <= GATE1_LANE_M + 0.01 && Math.min(...ds) >= GATE1_LANE_MIN_M - 0.01;
       if (!near) {
         out.push({ ...l, id: parts.length > 1 ? `${l.id}_p${k}` : l.id, coords, oneway: false });
         return;
@@ -516,7 +548,18 @@ export function buildGraph(raw) {
       const c = polygonCentroid(f.geometry);
       const same = base.filter((l) => l.building && l.building === f.properties.building);
       const pool = same.length ? same : base.filter((l) => l.zone !== 'outdoor' || floor === 1);
-      const hit = nearestOnLines(c, [...pool, ...extra.filter((l) => l.kind === 'ramp')]);
+      // An explicitly drawn door ("f<floor>_door_<code>_<n>" path) always wins over the nearest-corridor
+      // guess, so rooms are entered through the door that was drawn for them.
+      const roomCode = f.properties.code;
+      const explicitDoors = roomCode
+        ? base.filter((l) => String(l.id || '').startsWith(`f${floor}_door_${roomCode}_`))
+        : [];
+      const anyHit = nearestOnLines(c, [...pool, ...extra.filter((l) => l.kind === 'ramp')]);
+      let hit = explicitDoors.length ? nearestOnLines(c, explicitDoors) : null;
+      // ...but not when the drawn door is much farther than the nearest corridor (PCED walked out its east door
+      // and back again): then the nearest corridor wins.
+      if (hit && anyHit && hit.distance > anyHit.distance + 3) hit = anyHit;
+      if (!hit) hit = anyHit;
       if (!hit || hit.distance > ROOM_ATTACH_MAX_M) return;
       const id = roomIds.get(f);
       extra.push({
@@ -531,6 +574,35 @@ export function buildGraph(raw) {
         snapTol: 0.5,
       });
     });
+
+    if (floor === 1) {
+      const anchorPool = base.filter((l) => l.kind !== 'entrance-stairs');
+      anchorEntries(raw.anchors).forEach(([key, entry]) => {
+        if (entry.mode !== 'link') return;
+        const hits = [];
+        (entry.links || []).forEach((t) => {
+          const h = nearestOnLines(t, anchorPool);
+          if (h) hits.push(h);
+        });
+        if (!hits.length) {
+          const h = nearestOnLines(entry.point, anchorPool);
+          if (h) hits.push(h);
+        }
+        hits.forEach((h, n) =>
+          extra.push({
+            id: `anchor_${key}_${n}`,
+            name: entry.name,
+            kind: 'door',
+            zone: key.startsWith('parking') ? 'outdoor' : 'indoor',
+            oneway: false,
+            building: undefined,
+            coords: [entry.point, h.point],
+            startTag: `anchor:${key}`,
+            snapTol: 0.5,
+          }),
+        );
+      });
+    }
 
     addPlanar(floor, [...base, ...extra]);
   }
@@ -574,13 +646,34 @@ export function buildGraph(raw) {
     }
   }
 
+  applyRoutePreferences(edges, raw.prefs);
+
+  // Pins for buildings / parking lots (macro/location_anchors.json)
+  const anchorPos = new Map();
+  anchorEntries(raw.anchors).forEach(([key, entry]) => {
+    if (entry.mode === 'link') {
+      if (tags.has(`anchor:${key}`)) anchorPos.set(key, entry.point);
+      return;
+    }
+    let best = null;
+    nodes.forEach((n, i) => {
+      if (n.floor !== 1) return;
+      const d = haversine(n.coord, entry.point);
+      if (d <= 6 && (!best || d < best.d)) best = { d, i };
+    });
+    if (best) {
+      tags.set(`anchor:${key}`, best.i);
+      anchorPos.set(key, nodes[best.i].coord);
+    }
+  });
+
   const adj = nodes.map(() => []);
   edges.forEach((e) => {
     adj[e.a].push({ edge: e, to: e.b, forward: true });
     if (!e.oneway) adj[e.b].push({ edge: e, to: e.a, forward: false });
   });
 
-  return { nodes, edges, adj, tags, roomIds };
+  return { nodes, edges, adj, tags, roomIds, anchorPos };
 }
 
 // Unique, stable room ids (code + floor, plus #n when a code repeats on a floor).
@@ -686,16 +779,76 @@ function isBlockedPwdFloor1StairSegment(edge) {
   return false;
 }
 
+// A PWD user who STARTS upstairs has to walk down the stairs of the building they are in.
+// mode.allowUpperExit opens only the interior stair landings for that; the outside entrance stairs stay closed.
+const EXTERIOR_ENTRY_STAIR = /(connector 4|lobby stairs path|court east line|door - bfmu|staircase approach)/i;
+const INTERIOR_STAIR_LANDING = /(u-stair|stairs - centre path|stairway access)/i;
+function isInteriorStairLanding(edge) {
+  const f1 = edge.floor || 1;
+  const f2 = edge.floorTo || f1;
+  const name = edge.name || '';
+  return (f1 !== f2 || f1 > 1 || f2 > 1 || INTERIOR_STAIR_LANDING.test(name)) && !EXTERIOR_ENTRY_STAIR.test(name);
+}
+// "Canteen Wing" (edge) and "Canteen" (room) are the same building
+function sameBuildingName(a, b) {
+  const x = String(a || '').toLowerCase();
+  const y = String(b || '').toLowerCase();
+  return !!x && !!y && (x === y || x.includes(y) || y.includes(x));
+}
+
+// "Discouraged" walkways (side / back of Javier) from macro/route_preferences.json: they stay in the map but
+// cost `factor` times more in normal routes (emergency routes ignore this).
+// [[key, entry]] from macro/location_anchors.json; key matches the location id (building:NAME / parking:NAME)
+export function anchorEntries(anchors) {
+  const out = [];
+  [['buildings', 'building'], ['parking', 'parking']].forEach(([group, prefix]) => {
+    Object.entries(anchors?.[group] || {}).forEach(([name, entry]) => out.push([`${prefix}:${name}`, { ...entry, name }]));
+  });
+  return out;
+}
+
+export function applyRoutePreferences(edges, prefs) {
+  let n = 0;
+  for (const rule of prefs?.discouraged || []) {
+    const names = (rule.names || []).map((x) => String(x).toLowerCase());
+    const factor = Number(rule.factor || 1);
+    for (const e of edges) {
+      const nm = String(e.name || '').toLowerCase();
+      if (!names.some((x) => nm.includes(x))) continue;
+      if (rule.box) {
+        const co = e.coords || [];
+        if (!co.length) continue;
+        const mx = (co[0][0] + co[co.length - 1][0]) / 2;
+        const my = (co[0][1] + co[co.length - 1][1]) / 2;
+        const [w, s, ea, no] = rule.box;
+        if (!(mx >= w && mx <= ea && my >= s && my <= no)) continue;
+      }
+      if (factor > (e.costFactor || 1)) {
+        e.costFactor = factor;
+        n += 1;
+      }
+    }
+  }
+  return n;
+}
+
 export function edgeDistance(edge, mode = {}) {
-  const ramp = isPwdRampEdge(edge);
-  // Standard mode (pwd=false): never use PWD ramps
-  if (ramp && !mode.avoidStairs && !mode.preferRamps && !mode.allowRamps) return Infinity;
+  const d = edgeDistanceBase(edge, mode);
+  const f = edge.costFactor || 1;
+  return f > 1 && Number.isFinite(d) && !mode.emergency ? d * f : d;
+}
+
+function edgeDistanceBase(edge, mode = {}) {
+  // Ramps are open to everyone: standard users may use them whenever they are the shortest way.
+  // PWD mode only differs by forbidding stairs (see below).
+  const pwdLike = mode.avoidStairs || mode.preferRamps;
+  const upperExitOk = pwdLike && mode.allowUpperExit && edge.kind === 'entrance-stairs' && isInteriorStairLanding(edge);
 
   // PWD mode: block all 1st-floor building entrance staircase segments so ramps are mandatory
-  if ((mode.avoidStairs || mode.preferRamps) && isBlockedPwdFloor1StairSegment(edge)) return Infinity;
+  if (pwdLike && !upperExitOk && isBlockedPwdFloor1StairSegment(edge)) return Infinity;
 
   // Entrance stairs (including lobby/plaza staircase approaches) are always forbidden in PWD mode
-  if (edge.kind === 'entrance-stairs' && (mode.avoidStairs || mode.preferRamps)) return Infinity;
+  if (edge.kind === 'entrance-stairs' && pwdLike && !upperExitOk) return Infinity;
 
   // Interior vertical stairs (stairs between floors)
   if (edge.kind === 'stairs') {
@@ -705,6 +858,7 @@ export function edgeDistance(edge, mode = {}) {
       }
       return Infinity;
     }
+    if (mode.climbBuildingOnly && edge.building && !sameBuildingName(edge.building, mode.climbBuildingOnly)) return Infinity;
     return STAIRS_LENGTH_M;
   }
 

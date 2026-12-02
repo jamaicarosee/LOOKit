@@ -11,10 +11,12 @@ async function getJson(url) {
 }
 
 async function loadAll() {
-  const [campus, site, macroPaths] = await Promise.all([
+  const [campus, site, macroPaths, prefs, anchors] = await Promise.all([
     getJson('/data/macro/rtu_pasig_campus.geojson'),
     getJson('/data/macro/site_features.geojson'),
     getJson('/data/macro/paths.geojson'),
+    getJson('/data/macro/route_preferences.json').catch(() => ({})), // optional
+    getJson('/data/macro/location_anchors.json').catch(() => ({})), // optional
   ]);
 
   // A missing floor must not break the whole app
@@ -31,7 +33,7 @@ async function loadAll() {
     floors[n] = { rooms: val(i * 3), paths: val(i * 3 + 1), structures: val(i * 3 + 2) };
   });
 
-  return { campus, site, macroPaths, floors };
+  return { campus, site, macroPaths, floors, prefs, anchors };
 }
 
 // Resolves once; a failure clears the cache so "Retry" works

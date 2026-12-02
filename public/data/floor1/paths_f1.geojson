@@ -3044,10 +3044,6 @@
           [
             121.099344364,
             14.572627233
-          ],
-          [
-            121.099481806,
-            14.572627233
           ]
         ]
       }
@@ -3325,7 +3321,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "f1_door_MAE-ICSOFFICE_2",
+        "id": "f1_door_MAE-ICSOFFICE-DIR_1",
         "name": "Door - ICS",
         "feature_type": "pedestrian_path",
         "type": "pedestrian_path",
@@ -4302,12 +4298,12 @@
         "type": "LineString",
         "coordinates": [
           [
-            121.100226751,
-            14.572614466
+            121.100044,
+            14.5727615
           ],
           [
-            121.100226751,
-            14.57264014
+            121.100069,
+            14.5727615
           ]
         ]
       }
@@ -4555,36 +4551,6 @@
           ],
           [
             121.09937694,
-            14.57272857
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "f1_center_4",
-        "name": "Javier East Stairs - Centre Path",
-        "feature_type": "pedestrian_path",
-        "type": "pedestrian_path",
-        "highway": "footway",
-        "floor_level": 1,
-        "level": "1",
-        "kind": "corridor",
-        "oneway": false,
-        "color": "#BDC3C7",
-        "campus": "Rizal Technological University - Pasig Branch",
-        "center_path": true
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            121.10041513,
-            14.57272857
-          ],
-          [
-            121.10052155,
             14.57272857
           ]
         ]
@@ -4956,6 +4922,98 @@
           [
             121.09995276,
             14.57301605
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 9101,
+      "properties": {
+        "id": "f1_gate1_link_north",
+        "name": "Gate 1 walkway (exit road to entrance walkway)",
+        "feature_type": "pedestrian_path",
+        "type": "pedestrian_path",
+        "highway": "footway",
+        "floor_level": 1,
+        "level": "1",
+        "kind": "stub",
+        "oneway": false,
+        "color": "#BDC3C7",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.0993,
+            14.573229
+          ],
+          [
+            121.0993,
+            14.573016
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "f1_parking2_east_two_way",
+        "name": "Parking 2 east two-way walkway",
+        "feature_type": "pedestrian_path",
+        "type": "pedestrian_path",
+        "highway": "footway",
+        "floor_level": 1,
+        "level": "1",
+        "kind": "stub",
+        "oneway": false,
+        "color": "#BDC3C7",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.099339037,
+            14.572997482
+          ],
+          [
+            121.099339037,
+            14.57267622
+          ],
+          [
+            121.099344364,
+            14.57264
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "f1_gate2_south_link",
+        "name": "Gate 2 south two-way access",
+        "feature_type": "pedestrian_path",
+        "type": "pedestrian_path",
+        "highway": "footway",
+        "floor_level": 1,
+        "level": "1",
+        "kind": "stub",
+        "oneway": false,
+        "color": "#BDC3C7",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.099344364,
+            14.572586825
+          ],
+          [
+            121.099344364,
+            14.572627233
           ]
         ]
       }

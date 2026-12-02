@@ -97,7 +97,7 @@ export default function ForgotPassword({ onBack }) {
                   Sending...
                 </>
               ) : (
-                'Send Reset Link'
+                'Send reset link'
               )}
             </button>
           </form>
@@ -110,7 +110,7 @@ export default function ForgotPassword({ onBack }) {
               className="inline-flex items-center justify-center gap-2 text-[12px] font-medium text-[#102747] transition hover:underline"
             >
               <ArrowLeft size={15} />
-              Back to Log in
+              Back to log in
             </button>
           </div>
         </>
@@ -140,7 +140,7 @@ export default function ForgotPassword({ onBack }) {
               onClick={resetForm}
               className="h-[50px] w-full rounded-[10px] bg-[#102747] text-[14px] font-bold text-white transition hover:bg-[#1B3A5E] active:scale-[0.99]"
             >
-              Back to Log in
+              Back to log in
             </button>
           </div>
         </>

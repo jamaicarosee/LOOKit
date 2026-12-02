@@ -11,8 +11,8 @@
         "level": "2",
         "type": "room",
         "code": "F2-MAE-FACCR1",
-        "label": "FACULTY CR",
-        "name": "FACULTY CR",
+        "label": "FACULTY CR 1",
+        "name": "FACULTY CR 1",
         "full_name": "MAE Faculty Comfort Room 1",
         "building": "M.A.E Building",
         "base_height": 3.5,
@@ -61,8 +61,8 @@
         "level": "2",
         "type": "room",
         "code": "F2-MAE-FACCR2",
-        "label": "FACULTY CR",
-        "name": "FACULTY CR",
+        "label": "FACULTY CR 2",
+        "name": "FACULTY CR 2",
         "full_name": "MAE Faculty Comfort Room 2",
         "building": "M.A.E Building",
         "base_height": 3.5,
@@ -1563,7 +1563,7 @@
         "code": "F2-JAV-ULIB-TOP",
         "label": "UNIVERSITY LIBRARY",
         "name": "UNIVERSITY LIBRARY",
-        "full_name": "University Library (North Section)",
+        "full_name": "University Library",
         "building": "Javier Building",
         "base_height": 3.5,
         "height": 7.0,
@@ -1586,8 +1586,16 @@
               14.5729508
             ],
             [
-              121.10052729,
+              121.1004386,
               14.5729508
+            ],
+            [
+              121.1004386,
+              14.5727362
+            ],
+            [
+              121.10052729,
+              14.5727362
             ],
             [
               121.10052729,
@@ -1763,8 +1771,8 @@
         "level": "2",
         "type": "room",
         "code": "F2-JAV-STOCK1",
-        "label": "STOCK",
-        "name": "STOCKROOM",
+        "label": "STOCK 1",
+        "name": "STOCKROOM 1",
         "full_name": "Stockroom (West Central)",
         "building": "Javier Building",
         "base_height": 3.5,
@@ -1814,8 +1822,8 @@
         "level": "2",
         "type": "room",
         "code": "F2-JAV-STOCK2",
-        "label": "STOCK",
-        "name": "STOCKROOM",
+        "label": "STOCK 2",
+        "name": "STOCKROOM 2",
         "full_name": "Stockroom (East Central 1)",
         "building": "Javier Building",
         "base_height": 3.5,
@@ -1916,8 +1924,8 @@
         "level": "2",
         "type": "room",
         "code": "F2-JAV-STOCK3",
-        "label": "STOCK",
-        "name": "STOCKROOM",
+        "label": "STOCK 3",
+        "name": "STOCKROOM 3",
         "full_name": "Stockroom (East Central 2)",
         "building": "Javier Building",
         "base_height": 3.5,
@@ -1952,56 +1960,6 @@
             [
               121.10002687,
               14.57288016
-            ]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": 2041,
-      "properties": {
-        "feature_type": "room",
-        "indoor": "room",
-        "floor_level": 2,
-        "level": "2",
-        "type": "room",
-        "code": "F2-JAV-ULIB-WING",
-        "label": "UNIVERSITY\nLIBRARY",
-        "name": "UNIVERSITY LIBRARY",
-        "full_name": "University Library Main Hall",
-        "building": "Javier Building",
-        "base_height": 3.5,
-        "height": 7.0,
-        "clearance": 3.5,
-        "color": "#F1C40F",
-        "outline_color": "#5F6368",
-        "fill-extrusion-opacity": 0.6,
-        "campus": "Rizal Technological University - Pasig Branch"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              121.1004386,
-              14.5729508
-            ],
-            [
-              121.1004386,
-              14.5727362
-            ],
-            [
-              121.1005273,
-              14.5727362
-            ],
-            [
-              121.1005273,
-              14.5729508
-            ],
-            [
-              121.1004386,
-              14.5729508
             ]
           ]
         ]
