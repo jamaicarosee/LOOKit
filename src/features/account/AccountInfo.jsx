@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import {
   ArrowLeft,
+  Bookmark,
+  ChevronRight,
   UserRound,
   Search,
   X,
@@ -14,6 +16,7 @@ import apiClient from '../../services/apiClient';
 export default function AccountInfo({
   onBackToMap,
   onLogout,
+  onOpenSaved,
   user,
   profile,
 }) {
@@ -348,6 +351,10 @@ export default function AccountInfo({
               </div>
             </div>
 
+            <button type="button" onClick={onOpenSaved} className="mb-6 flex w-full items-center gap-3 rounded-xl bg-[#E7EDF6] p-4 text-left font-bold text-[#102747] hover:bg-[#D5E2EE]">
+              <Bookmark size={21} className="text-[#C9A227]" />
+              <span className="flex-1">Saved Locations</span><ChevronRight size={18} />
+            </button>
             {/* RECENT SEARCHES */}
             <div className="mb-[35px]">
               <div className="mb-[9px] flex items-center justify-between">

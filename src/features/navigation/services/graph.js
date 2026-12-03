@@ -886,6 +886,7 @@ export function shortestPath(graph, sources, targets, mode = {}) {
       break;
     }
     for (const { edge, to, forward } of graph.adj[u]) {
+      if (mode.excludedEdge === edge) continue;
       const w = edgeDistance(edge, mode);
       if (w === Infinity) continue;
       const nd = d + w;
@@ -909,6 +910,36 @@ export function shortestPath(graph, sources, targets, mode = {}) {
   steps.reverse();
   nodeIds.reverse();
   return { nodeIds, steps, cost: dist.get(found), target: found };
+}
+
+// Generate up to two distinct, loop-free alternatives using the same graph and routing rules.
+// The supplied finder must retain the required lobby waypoint, when applicable.
+export function alternativePaths(primary, find) {
+  if (!primary?.steps?.length || !(primary.cost > 0)) return [];
+  const edges = primary.steps.map(s => s.edge).filter(e => e.kind === 'walk')
+    .sort((a,b) => (b.len || 0) - (a.len || 0)).slice(0,20);
+  const seen = new Set([primary.nodeIds.join(',')]);
+  const distinct = (candidate, reference) => {
+    const old = new Set(reference.steps.map(s => s.edge));
+    const length = candidate.steps.reduce((n,s) => n + (s.edge.len || 0),0);
+    const added = candidate.steps.reduce((n,s) => n + (old.has(s.edge) ? 0 : (s.edge.len || 0)),0);
+    return added >= Math.max(5,length*.15);
+  };
+  const pool = [];
+  for (const edge of edges) {
+    const candidate = find(edge);
+    if (!candidate || new Set(candidate.nodeIds).size !== candidate.nodeIds.length) continue;
+    if (candidate.nodeIds[0] !== primary.nodeIds[0] || candidate.target !== primary.target) continue;
+    const key = candidate.nodeIds.join(',');
+    if (seen.has(key) || candidate.cost > primary.cost*1.6+10 || !distinct(candidate, primary)) continue;
+    seen.add(key); pool.push(candidate);
+  }
+  const accepted = [];
+  for (const p of pool.sort((a,b) => a.cost-b.cost)) {
+    if (accepted.every(other => distinct(p,other))) accepted.push(p);
+    if (accepted.length === 2) break;
+  }
+  return accepted;
 }
 
 // Shortest path that must stop at `via` on the way (e.g. the Javier lobby).

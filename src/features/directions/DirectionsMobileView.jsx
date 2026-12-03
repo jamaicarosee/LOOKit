@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { TriangleAlert } from 'lucide-react';
 import ScreenShell from '../navigation/ScreenShell';
 import { useViewport } from '../dashboard/hooks/useViewport';
@@ -25,8 +25,18 @@ export default function DirectionsMobileView({
 }) {
   const { isDesktop } = useViewport(1024);
 
-  const { route, status, error } = useRoute(request);
+  const { route: primary, status, error } = useRoute(request);
+  const choices = useMemo(() => primary ? [primary, ...(primary.alternatives || [])] : [], [primary]);
+  const [selection, setSelection] = useState(null);
+  const selectedIndex = selection?.primary === primary ? selection.index : 0;
+  const route = choices[selectedIndex] || primary;
   const playback = useRoutePlayback(route);
+  // Switching while paused restarts simulated playback from the chosen route's origin.
+  const selectRoute = useCallback((index) => {
+    if (status !== 'success' || playback.isPlaying || !choices[index] || index === selectedIndex) return;
+    setSelection({ primary, index });
+    setFocus(null);
+  }, [primary, choices, selectedIndex, status, playback.isPlaying]);
 
   const [activeFloor, setActiveFloor] = useState(1);
   const [focus, setFocus] = useState(null);
@@ -109,6 +119,7 @@ export default function DirectionsMobileView({
   );
 
   const mapPanel = (mapClassName) => (
+    <>
     <RouteMapPanel
       route={route}
       status={status}
@@ -119,7 +130,26 @@ export default function DirectionsMobileView({
       focus={focus}
       hasRequest={!!request}
       mapClassName={mapClassName}
+      routeChoices={choices}
+      selectedRouteIndex={selectedIndex}
+      onSelectRoute={selectRoute}
+      selectionLocked={playback.isPlaying || status !== 'success'}
     />
+    {status === 'success' && choices.length > 1 && (
+      <div className="space-y-2 rounded-xl bg-white p-3 text-[#0B2545]">
+        <div className="flex items-center justify-between gap-2"><h3 className="text-sm font-black">Choose a route</h3><span className="text-[11px] text-[#607289]">{playback.isPlaying ? 'Pause to switch' : 'Switching restarts playback'}</span></div>
+        <div className="grid gap-2 sm:grid-cols-2">
+          {choices.map((r,i) => (
+            <button key={i} type="button" disabled={playback.isPlaying} aria-pressed={selectedIndex===i} onClick={() => selectRoute(i)}
+              className={`rounded-lg border px-3 py-2 text-left text-xs transition disabled:opacity-60 ${selectedIndex===i ? 'border-[#0B2545] bg-[#E5EEF7]' : 'border-slate-200 bg-white'}`}>
+              <span className="block font-bold">{i===0 ? 'Recommended' : `Alternative ${i}`} {selectedIndex===i ? '· Selected' : ''}</span>
+              <span className="block mt-1">{r.distanceMeters} m · {Math.max(1,Math.round(r.durationSeconds/60))} min</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    )}
+    </>
   );
 
   // Guests can see the guide button but must log in.

@@ -6,6 +6,7 @@ import { fetchCampusData } from './dataService';
 import {
   buildGraph,
   shortestPath,
+  alternativePaths,
   shortestPathVia,
   shortestPathThroughRamp,
   buildingF1StairNodes,
@@ -317,7 +318,7 @@ async function getLocalRoute(from, to, options) {
     ? `${from.name} (${from.building}, Floor ${from.floor})`
     : from.name;
 
-  const result = buildRouteResult(path, {
+  const routeContext = {
     fromLabel: fromDisplay,
     toLabel,
     arriveText: emergency ? `You have reached the emergency exit at ${exitName}` : `You have arrived at ${dest}`,
@@ -328,7 +329,8 @@ async function getLocalRoute(from, to, options) {
     startFloor: graph.nodes[path.nodeIds[0]].floor,
     startZone: from.type === 'room' || srcFloor > 1 ? 'indoor' : 'outdoor',
     endFloor: graph.nodes[path.target].floor,
-  });
+  };
+  const result = buildRouteResult(path, routeContext);
 
   const pwdNotes = [];
   const srcBldg = from.building || 'the starting building';
@@ -384,8 +386,21 @@ async function getLocalRoute(from, to, options) {
   }
 
   const named = new Map([...graph.tags].filter(([t]) => t.startsWith('node:')).map(([t, id]) => [id, t.slice(5)]));
+  const alternatives = !pwd && !emergency && to ? alternativePaths(path, (excludedEdge) => {
+    const restricted = { ...mode, excludedEdge };
+    const lobby = graph.tags.get(JAVIER_LOBBY_TAG);
+    const start = [path.nodeIds[0]], end = [path.target];
+    const needsLobby = inJavier(from) !== inJavier(to) || (lobby !== undefined && path.nodeIds.includes(lobby));
+    if (needsLobby) return lobby === undefined ? null : shortestPathVia(graph, start, lobby, end, restricted);
+    return findPath(graph, routeFrom, to, false, start, end, restricted);
+  }).map(candidate => ({ ...buildRouteResult(candidate, routeContext),
+    nodes: candidate.nodeIds.map(id => named.get(id)).filter(Boolean), warnings: [...warnings],
+    options: { emergency, pwd }, from, to,
+  })).filter(alt => alt.distanceMeters <= result.distanceMeters*1.6+10 &&
+    JSON.stringify(alt.start) === JSON.stringify(result.start) && JSON.stringify(alt.end) === JSON.stringify(result.end)) : [];
   return {
     ...result,
+    alternatives,
     nodes: path.nodeIds.map((id) => named.get(id)).filter(Boolean),
     warnings,
     options: { emergency, pwd },
@@ -399,11 +414,13 @@ async function getRemoteRoute(from, to, options) {
     from,
     to,
     ...options,
+    alternatives: !options.emergency && !options.pwd && !options.accessibleOnly,
   });
   if (!data) return null;
   return {
     distanceMeters: data.distanceMeters,
     durationSeconds: data.durationSeconds,
+    alternatives: Array.isArray(data.alternatives) ? data.alternatives : [],
     coordinates: data.coordinates || [],
     legs: data.legs || [{ floor: 1, coords: data.coordinates || [] }],
     floors: data.floors || [1],

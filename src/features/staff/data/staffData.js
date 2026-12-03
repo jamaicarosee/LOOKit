@@ -180,13 +180,34 @@ const normalizeSearchText = (value) =>
 // Search by name, primary/secondary position, or primary/secondary office/program.
 // Word order does not matter and a middle name can be skipped: "jake qued", "queddeng jake" and
 // "jake queddeng" all find "Instr. Jake Jason M. Queddeng". (No typo tolerance on purpose.)
+// Match concatenated name parts, even when an intervening name is omitted.
+// Require at least three characters per piece to avoid matching arbitrary initials.
+function matchesJoinedName(query, name) {
+  if (query.length < 6 || query.length > 120) return false;
+  const words = name.split(' ').filter((word) => word.length >= 3);
+  const visit = (offset, used) => {
+    if (offset === query.length) return true;
+    for (let i = 0; i < words.length; i += 1) {
+      if (used.has(i)) continue;
+      const word = words[i];
+      for (let n = 3; n <= word.length && offset + n <= query.length; n += 1) {
+        if (!query.startsWith(word.slice(0, n), offset)) break;
+        if (visit(offset + n, new Set([...used, i]))) return true;
+      }
+    }
+    return false;
+  };
+  return visit(0, new Set());
+}
+
 export function filterStaff(list, query) {
   const q = normalizeSearchText(query);
   if (!q) return list;
   const tokens = q.split(' ');
   return list.filter((s) => {
-    const fields = [s.name, s.position, s.secondaryPosition, s.office, s.secondaryOffice].map(normalizeSearchText);
+    const fields = [s.name, s.position, s.secondaryPosition, s.office, s.secondaryOffice, s.room_code].map(normalizeSearchText);
     if (fields.some((f) => f.includes(q))) return true; // the whole phrase, as before
+    if (tokens.length === 1 && matchesJoinedName(q, fields[0])) return true;
     const haystack = fields.join(' ');
     const words = haystack.split(' ');
     // 1-2 letter pieces (initials) must start a word; longer pieces may appear anywhere in a word

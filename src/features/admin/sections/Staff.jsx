@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ChevronRight } from 'lucide-react';
 import StaffList from '../../staff/components/StaffList';
 import useStaffData from '../../staff/hooks/useStaffData';
-import { STAFF_SECTIONS, normalizeSectionId } from '../../staff/data/staffData';
+import { STAFF_SECTIONS, normalizeSectionId, filterStaff } from '../../staff/data/staffData';
 import {
   addStaff,
   updateStaff,
@@ -112,18 +112,7 @@ export default function Staff() {
   const actionLabel = ACTIONS.find((a) => a.id === action)?.label;
 
   // Filtered staff list based on search query
-  const filteredStaff = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    if (!q) return staff;
-    return staff.filter((s) =>
-      (s.name || '').toLowerCase().includes(q) ||
-      (s.position || '').toLowerCase().includes(q) ||
-      (s.secondaryPosition || '').toLowerCase().includes(q) ||
-      (s.office || '').toLowerCase().includes(q) ||
-      (s.secondaryOffice || '').toLowerCase().includes(q) ||
-      (s.room_code || '').toLowerCase().includes(q)
-    );
-  }, [staff, search]);
+  const filteredStaff = useMemo(() => filterStaff(staff, search), [staff, search]);
 
   function chooseAction(id) {
     setAction(id);

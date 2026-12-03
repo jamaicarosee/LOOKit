@@ -169,7 +169,7 @@ export default function MapEditor() {
       <ConfirmModal
         isOpen={confirmModalOpen}
         title="Rename Location on Map"
-        message={`Are you sure you want to rename "${from?.name}" to "${toName.trim()}"? This change will immediately affect routing across the entire system.`}
+        message={`Are you sure you want to rename "${from?.name}" to "${toName.trim()}"? This updates the database location record. GeoJSON navigation data must be updated separately.`}
         isDanger={false}
         onCancel={() => setConfirmModalOpen(false)}
         onConfirm={() => {

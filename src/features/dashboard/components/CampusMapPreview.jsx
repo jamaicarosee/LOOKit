@@ -427,8 +427,8 @@ export default function CampusMapPreview({
     mapRef.current?.flyTo({
       center: initialCenter,
       zoom: initialZoom,
-      pitch: is3D ? 55 : 0,
-      bearing: is3D ? -15 : 0,
+      pitch: mapRef.current?.getPitch(),
+      bearing: mapRef.current?.getBearing(),
       duration: 500,
     });
   };

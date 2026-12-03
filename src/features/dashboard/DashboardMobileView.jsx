@@ -3,7 +3,7 @@ import { useDashboardState } from './hooks/useDashboardState';
 import MobileTopBar from './components/MobileTopBar';
 import SearchBar from './components/SearchBar';
 import BuildingFilterTabs from './components/BuildingFilterTabs';
-import CampusMapPreview from './components/CampusMapPreview';
+import CampusFloorExplorer from './components/CampusFloorExplorer';
 import MobileBottomSheet from './components/MobileBottomSheet';
 import useMinLoading from '../loading/hooks/useMinLoading';
 import SkeletonFadeOverlay from '../loading/components/SkeletonFadeOverlay';
@@ -63,9 +63,10 @@ export default function DashboardMobileView({
         />
       )}
 
+
       {/* 4. Live Vector Mapbox Canvas */}
       <div className="relative flex-1 min-h-0 flex flex-col">
-        <CampusMapPreview activeFilter={activeFilter} onMapReady={handleMapReady} />
+        <CampusFloorExplorer activeFilter={activeFilter} onMapReady={handleMapReady} />
         <SkeletonFadeOverlay visible={loading} className="z-40">
           <MobileMapSkeleton />
         </SkeletonFadeOverlay>

@@ -1,14 +1,27 @@
 import React, { useEffect, useRef, useState } from 'react';
 import mapboxgl from 'mapbox-gl';
-import { Plus, Minus, WifiOff, Compass } from 'lucide-react';
+import { Plus, Minus, WifiOff, Compass, LocateFixed } from 'lucide-react';
 import { fetchCampusData } from '../../navigation/services/dataService';
-import { coordsBounds } from '../../navigation/services/geo';
+import { coordsBounds, polygonCentroid, pointAlong } from '../../navigation/services/geo';
 import { MAPBOX_TOKEN, RTU_PASIG_CENTER, COLORS } from '../../navigation/constants';
 import RouteSummaryChip from './RouteSummaryChip';
 import FloorTabs from './FloorTabs';
 
+// Smooth shortest-angle heading updates; keep the marker below center.
+function followCamera(map, position, is3D, immediate = false) {
+  const current = map.getBearing();
+  const target = Number.isFinite(position.bearing) ? position.bearing : current;
+  const delta = ((target - current + 540) % 360) - 180;
+  const bearing = current + delta * (immediate ? 1 : 0.14);
+  const zoom = Math.max(map.getZoom(), 20.3);
+  const pitch = is3D ? 60 : 0;
+  const padding = {top: 0, bottom: Math.round(map.getCanvas().clientHeight * .30), left: 0, right: 0};
+  // Bottom padding would push the marker upward, so use top padding instead.
+  map.jumpTo({center: position.coordinate, bearing, zoom, pitch, padding: {...padding, top:padding.bottom, bottom:0}});
+}
 const BUFFER = 0.005;
 const EMPTY = { type: 'FeatureCollection', features: [] };
+const NO_CHOICES = [];
 const ROOM_FILL = '#EAF0F7';
 const FONT = ['Open Sans Bold', 'Arial Unicode MS Bold'];
 
@@ -368,16 +381,28 @@ export default function RouteMapPanel({
   focus,
   hasRequest,
   emptyMessage,
+  previewLocation = null,
+  routeChoices = NO_CHOICES,
+  selectedRouteIndex = 0,
+  onSelectRoute,
+  selectionLocked = false,
   mapClassName = 'h-[32dvh] min-h-[180px]',
 }) {
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const dataRef = useRef(null);
-  const markersRef = useRef({ start: null, end: null, guide: null, stairs: [], gates: [] });
+  const markersRef = useRef({ start: null, end: null, guide: null, stairs: [], gates: [], eta: [] });
   const lastFitRef = useRef('');
-  const lastFollowRef = useRef(0);
+  const followingRef = useRef(true);
+  const pendingRecenterRef = useRef(false);
+  const [following, setFollowing] = useState(true);
+
+  // Ref makes gesture changes immediate, even between playback renders.
+  const setFollowMode = (value) => {
+    followingRef.current = value;
+    setFollowing(value);
+  };
   const [is3D, setIs3D] = useState(true);
-  const resetCameraRef = useRef(false);
   const [mapLoaded, setMapLoaded] = useState(false);
   const [mapError, setMapError] = useState(!MAPBOX_TOKEN);
 
@@ -413,6 +438,15 @@ export default function RouteMapPanel({
     }
 
     mapRef.current = map;
+    const detachOnGesture = (event) => {
+      if (!event.originalEvent) return;
+      pendingRecenterRef.current = false;
+      setFollowMode(false);
+    };
+    map.on('dragstart', detachOnGesture);
+    map.on('zoomstart', detachOnGesture);
+    map.on('rotatestart', detachOnGesture);
+    map.on('pitchstart', detachOnGesture);
     const markers = markersRef.current;
     let disposed = false;
 
@@ -439,6 +473,7 @@ export default function RouteMapPanel({
         map.addSource('structures', { type: 'geojson', data: fInitial.structures });
         map.addSource('lookit-detailed-structures', { type: 'geojson', data: fInitial.detailedStructures });
         map.addSource('route-line', { type: 'geojson', data: EMPTY, lineMetrics: true });
+        map.addSource('alternate-routes', { type: 'geojson', data: EMPTY });
 
         // Parking lots and gates (ground level only), drawn under the rooms like the Mapbox map
         const siteData = data.site;
@@ -466,7 +501,7 @@ export default function RouteMapPanel({
             markers.gates.push(marker);
           });
 
-        map.addLayer({ id: 'rooms-fill', type: 'fill', source: 'rooms', paint: { 'fill-color': ROOM_FILL, 'fill-opacity': 0.95 } });
+        map.addLayer({ id: 'rooms-fill', type: 'fill', source: 'rooms', paint: { 'fill-color': ['coalesce', ['get', 'color'], ROOM_FILL], 'fill-opacity': 0.95 } });
         map.addLayer({
           id: 'lookit-rooms-3d', type: 'fill-extrusion', source: 'rooms',
           paint: {
@@ -476,7 +511,7 @@ export default function RouteMapPanel({
             'fill-extrusion-opacity': 0.65,
           },
         });
-        map.addLayer({ id: 'rooms-outline', type: 'line', source: 'rooms', paint: { 'line-color': '#8FA3BA', 'line-width': 0.8 } });
+        map.addLayer({ id: 'rooms-outline', type: 'line', source: 'rooms', paint: { 'line-color': ['coalesce', ['get', 'outline_color'], '#8FA3BA'], 'line-width': 0.8 } });
         map.addLayer({
           id: 'structures-fill',
           type: 'fill',
@@ -505,6 +540,12 @@ export default function RouteMapPanel({
         map.addSource('lookit-destination-shape', { type: 'geojson', data: EMPTY });
         map.addLayer({ id: 'lookit-destination-shape-fill', type: 'fill', source: 'lookit-destination-shape', paint: { 'fill-color': '#F3DE8A', 'fill-opacity': 0.65 } });
         map.addLayer({ id: 'lookit-destination-shape-outline', type: 'line', source: 'lookit-destination-shape', paint: { 'line-color': '#D4A72C', 'line-width': 2.5 } });
+        map.addLayer({ id: 'alternate-route-casing', type: 'line', source: 'alternate-routes',
+          layout: {'line-cap':'round','line-join':'round'}, paint: {'line-color':'#FFFFFF','line-width':8} });
+        map.addLayer({ id: 'alternate-route-main', type: 'line', source: 'alternate-routes',
+          layout: {'line-cap':'round','line-join':'round'}, paint: {'line-color':'#8C9AA7','line-width':5} });
+        map.addLayer({ id: 'alternate-route-hit', type: 'line', source: 'alternate-routes',
+          paint: {'line-color':'#8C9AA7','line-width':20,'line-opacity':0} });
         map.addLayer({
           id: 'route-casing',
           type: 'line',
@@ -535,12 +576,16 @@ export default function RouteMapPanel({
       disposed = true;
       cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
-      [markers.start, markers.end, markers.guide, ...markers.stairs, ...markers.gates].forEach((m) => m && m.remove());
+      [markers.start, markers.end, markers.guide, ...markers.stairs, ...markers.gates, ...markers.eta].forEach((m) => m && m.remove());
       markers.gates = [];
       markers.start = null;
       markers.end = null;
       markers.guide = null;
       markers.stairs = [];
+      map.off('dragstart', detachOnGesture);
+      map.off('zoomstart', detachOnGesture);
+      map.off('rotatestart', detachOnGesture);
+      map.off('pitchstart', detachOnGesture);
       map.remove();
       mapRef.current = null;
       setMapLoaded(false);
@@ -572,12 +617,11 @@ export default function RouteMapPanel({
     for (const id of ['lookit-rooms-3d', 'lookit-structures-3d']) {
       map.setLayoutProperty(id, 'visibility', is3D ? 'visible' : 'none');
     }
-    if (resetCameraRef.current) { resetCameraRef.current = false; return; }
     map.easeTo({ pitch: is3D ? 45 : 0, bearing: is3D ? -15 : 0, duration: 400 });
   }, [is3D, mapLoaded]);
 
   // Highlight the selected destination, including campus-level facilities and site features.
-  const dest = route?.to;
+  const dest = previewLocation || route?.to;
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapLoaded || !map.getLayer('rooms-fill')) return;
@@ -593,7 +637,7 @@ export default function RouteMapPanel({
       match = facilityCodes[campusName] ? ['==', ['get', 'code'], facilityCodes[campusName]] : ['==', ['get', 'building'], campusName === 'Canteen' ? 'Canteen Wing' : campusName];
     }
     const tint = (base) => match ? ['case', match, '#F3DE8A', base] : base;
-    map.setPaintProperty('rooms-fill', 'fill-color', tint(ROOM_FILL));
+    map.setPaintProperty('rooms-fill', 'fill-color', tint(originalColor));
     map.setPaintProperty('lookit-rooms-3d', 'fill-extrusion-color', tint(originalColor));
     const siteName = name.replace(/ \(emergency exit\)$/i, '');
     const siteMatch = activeFloor === 1 && ['parking', 'gate'].includes(dest?.type);
@@ -611,22 +655,98 @@ export default function RouteMapPanel({
     map.getSource('lookit-destination-shape')?.setData(geometry ? { type: 'FeatureCollection', features: [{ type: 'Feature', properties: {}, geometry }] } : EMPTY);
   }, [dest, mapLoaded, activeFloor]);
 
+  // A new route starts with follow mode enabled.
+  useEffect(() => {
+    pendingRecenterRef.current = false;
+    setFollowMode(true);
+  }, [route]);
+
+  // Exploring before starting must not disable the first playback follow.
+  useEffect(() => {
+    if (guide?.engaged) setFollowMode(true);
+  }, [guide?.engaged]);
+
+  // Alternate route geometry and accessible ETA controls. Selected route stays above gray lines.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapLoaded) return undefined;
+    const altLegs = routeChoices.flatMap((r,index) => index === selectedRouteIndex ? [] :
+      (r.legs || []).filter(l => l.floor === activeFloor && l.coords?.length > 1).map(l => ({...l,index})));
+    map.getSource('alternate-routes')?.setData({type:'FeatureCollection',features:altLegs.map(l => ({
+      type:'Feature', properties:{index:l.index}, geometry:{type:'LineString',coordinates:l.coords}
+    }))});
+    const markers = [];
+    const segmentKey = (a,b) => [a.join(','),b.join(',')].sort().join('|');
+    const selectedSegments = new Set((route?.legs || []).filter(l=>l.floor===activeFloor).flatMap(l =>
+      l.coords.slice(1).map((p,i)=>segmentKey(l.coords[i],p))));
+    const labelCoords = [];
+    routeChoices.forEach((r,index) => {
+      if(index===selectedRouteIndex) return;
+      const segments = altLegs.filter(l=>l.index===index).flatMap(l=>l.coords.slice(1).map((p,i)=>[l.coords[i],p]));
+      const unique = segments.filter(([a,b])=>!selectedSegments.has(segmentKey(a,b)));
+      const longest = unique.sort((a,b)=>Math.hypot(b[1][0]-b[0][0],b[1][1]-b[0][1])-Math.hypot(a[1][0]-a[0][0],a[1][1]-a[0][1]))[0];
+      // Where routes overlap entirely on this floor, use the route picker instead of an overlapping label.
+      if (!longest || !Number.isFinite(r.durationSeconds)) return;
+      const center = pointAlong(longest,.5).point;
+      const offset = labelCoords.some(c=>Math.hypot(c[0]-center[0],c[1]-center[1])<0.000025) ? 34 : 8;
+      labelCoords.push(center);
+      const el = document.createElement('button');
+      el.type = 'button'; el.disabled = selectionLocked;
+      el.textContent = `${Math.max(1,Math.round(r.durationSeconds/60))} min`;
+      el.setAttribute('aria-label',`Choose ${index===0?'recommended route':`alternative ${index}`}, ${el.textContent}`);
+      el.title = selectionLocked ? 'Pause to switch routes' : el.getAttribute('aria-label');
+      el.style.cssText = `background:#697887;color:white;border:1px solid white;border-radius:999px;padding:4px 9px;font:700 11px system-ui;box-shadow:0 1px 4px #0004;cursor:${selectionLocked?'default':'pointer'};pointer-events:auto;`;
+      el.onclick = event => {event.stopPropagation(); if (!selectionLocked) onSelectRoute?.(index);};
+      markers.push(new mapboxgl.Marker({element:el,anchor:'bottom',offset:[0,-offset]}).setLngLat(center).addTo(map));
+    });
+    const click = event => {
+      if (selectionLocked || map.queryRenderedFeatures(event.point,{layers:['route-main']}).length) return;
+      const index = Number(event.features?.[0]?.properties?.index);
+      if (Number.isInteger(index)) onSelectRoute?.(index);
+    };
+    map.on('click','alternate-route-hit',click);
+    return () => { markers.forEach(m=>m.remove()); map.off('click','alternate-route-hit',click); };
+  }, [route, routeChoices, selectedRouteIndex, onSelectRoute, selectionLocked, activeFloor, mapLoaded]);
+
   // --- Route line, markers and camera for the active floor ---
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapLoaded) return;
     const m = markersRef.current;
-    [m.start, m.end, ...m.stairs].forEach((x) => x && x.remove());
+    [m.start, m.end, ...m.stairs, ...m.eta].forEach((x) => x && x.remove());
     m.start = null;
     m.end = null;
     m.stairs = [];
+    m.eta = [];
 
     const legs = route ? route.legs.filter((l) => l.floor === activeFloor) : [];
     map.getSource('route-line')?.setData({
       type: 'FeatureCollection',
       features: legs.map((l) => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: l.coords } })),
     });
-    if (!route) { fitFloorOverview(map, dataRef.current, activeFloor, { pitch: map.getPitch(), bearing: map.getBearing() }); return; }
+    if (!route) {
+      if (previewLocation && Number(previewLocation.floor || 1) === activeFloor) {
+        // Use the actual feature centroid rather than a routing entrance anchor.
+        const feature = floorFeatures(dataRef.current, activeFloor).rooms.features.find(
+          (f) => previewLocation.type === 'room' && previewLocation.code && f.properties?.code === previewLocation.code);
+        const geometry = feature?.geometry || previewLocation.geometry;
+        const center = geometry && ['Polygon', 'MultiPolygon', 'Point'].includes(geometry.type)
+          ? polygonCentroid(geometry) : previewLocation.coordinates;
+        if (Array.isArray(center) && center.length === 2 && center.every(Number.isFinite)) {
+          const element = pin();
+          element.firstElementChild?.firstElementChild?.setAttribute('fill', COLORS.gold);
+          const label = badge(previewLocation.name || 'Selected location');
+          label.style.cssText += 'max-width:220px;white-space:normal;text-align:center;margin-bottom:3px;';
+          element.prepend(label);
+          element.style.cssText += 'display:flex;flex-direction:column;align-items:center;';
+          m.end = new mapboxgl.Marker({ element, anchor: 'bottom' }).setLngLat(center).addTo(map);
+          map.flyTo({ center, zoom: previewLocation.type === 'building' ? 19.5 : 20.5, duration: 1400, pitch: 45, bearing: -15 });
+          return;
+        }
+      }
+      fitFloorOverview(map, dataRef.current, activeFloor, { pitch: map.getPitch(), bearing: map.getBearing() });
+      return;
+    }
 
     if (route.start.floor === activeFloor) {
       m.start = new mapboxgl.Marker({ element: dot(COLORS.gold), anchor: 'center' }).setLngLat(route.start.coordinate).addTo(map);
@@ -638,10 +758,19 @@ export default function RouteMapPanel({
       m.stairs.push(new mapboxgl.Marker({ element: badge(text), anchor: 'bottom', offset: [0, -4] }).setLngLat(s.coordinate).addTo(map));
     });
 
-    const key = `${route.distanceMeters}-${route.steps.length}-${activeFloor}-${route.start.coordinate.join()}`;
+    // Route-level ETA on the longest visible leg; the bottom summary stays intact.
+    const leg = legs.filter(l => l.coords.length > 1).sort((a,b) => b.coords.length - a.coords.length)[0];
+    if (leg && Number.isFinite(route.durationSeconds)) {
+      const el = badge(`${Math.max(1, Math.round(route.durationSeconds / 60))} min`);
+      el.style.cssText += 'background:#0B2545;color:white;pointer-events:none;';
+      m.eta.push(new mapboxgl.Marker({element:el, anchor:'bottom', offset:[0,-8]}).setLngLat(pointAlong(leg.coords,.5).point).addTo(map));
+    }
+    const key = `${selectedRouteIndex}-${route.distanceMeters}-${route.steps.length}-${activeFloor}-${route.start.coordinate.join()}`;
     if (lastFitRef.current !== key) {
       lastFitRef.current = key;
-      const pts = legs.flatMap((l) => l.coords).concat(stairs.map((s) => s.coordinate));
+      // During playback, the guide effect owns the camera, including floor changes.
+      if (guide?.engaged && (guide.isPlaying || pendingRecenterRef.current)) return;
+      const pts = legs.flatMap((l) => l.coords).concat(stairs.map((s) => s.coordinate), routeChoices.flatMap(r => (r.legs || []).filter(l=>l.floor===activeFloor).flatMap(l=>l.coords)));
       if (pts.length) {
         const [a, b, c, d] = coordsBounds(pts);
         map.fitBounds([[a, b], [c, d]], { padding: 48, duration: 600, maxZoom: 20, pitch: map.getPitch(), bearing: map.getBearing() });
@@ -649,7 +778,7 @@ export default function RouteMapPanel({
         fitFloorOverview(map, dataRef.current, activeFloor, { pitch: map.getPitch(), bearing: map.getBearing() });
       }
     }
-  }, [route, activeFloor, mapLoaded]);
+  }, [route, activeFloor, mapLoaded, previewLocation, routeChoices, selectedRouteIndex]);
 
   // --- Play-guide marker (follows the camera while playing) ---
   useEffect(() => {
@@ -666,12 +795,14 @@ export default function RouteMapPanel({
     }
     if (!m.guide) m.guide = new mapboxgl.Marker({ element: guideDot(), anchor: 'center' }).setLngLat(guide.position.coordinate).addTo(map);
     else m.guide.setLngLat(guide.position.coordinate);
-    const now = performance.now();
-    if (guide.isPlaying && now - lastFollowRef.current > 120) {
-      lastFollowRef.current = now;
-      map.easeTo({ center: guide.position.coordinate, duration: 120, essential: true });
+    if (pendingRecenterRef.current || (guide.isPlaying && followingRef.current)) {
+      pendingRecenterRef.current = false;
+      // Playback already interpolates the coordinate at ~30 fps. Moving the
+      // camera to that exact point avoids overlapping easeTo animations.
+      // Follow both location and travel heading.
+      followCamera(map, guide.position, is3D);
     }
-  }, [guide, activeFloor, mapLoaded]);
+  }, [guide, activeFloor, mapLoaded, following, is3D]);
 
   // --- The part of the route you have already walked slowly fades (Play guide) ---
   useEffect(() => {
@@ -714,20 +845,34 @@ export default function RouteMapPanel({
     map.flyTo({ center: focus.coordinate, zoom: 20, duration: 500, essential: true });
   }, [focus, mapLoaded]);
 
+  const recenterGuide = () => {
+    const map = mapRef.current;
+    const position = guide?.position;
+    if (!map || !mapLoaded || !position?.coordinate || !position.floor) return;
+    setFollowMode(true);
+    if (position.floor !== activeFloor) {
+      pendingRecenterRef.current = true;
+      onFloorChange(position.floor);
+    } else {
+      pendingRecenterRef.current = false;
+      followCamera(map, position, is3D, true);
+    }
+  };
   const resetView = () => {
     const map = mapRef.current;
     if (!map || !mapLoaded) return;
-    if (is3D) { resetCameraRef.current = true; setIs3D(false); }
     map.stop();
-    fitFloorOverview(map, dataRef.current, activeFloor);
+    map.setPadding({top:0,bottom:0,left:0,right:0});
+    if (guide?.engaged) setFollowMode(false);
+    fitFloorOverview(map, dataRef.current, activeFloor, { pitch: map.getPitch(), bearing: map.getBearing() });
   };
   const zoom = (dir) => () => (dir > 0 ? mapRef.current?.zoomIn({ duration: 250 }) : mapRef.current?.zoomOut({ duration: 250 }));
   const btn = 'w-8 h-8 rounded-md bg-[#E5EEF7] text-[#0B2545] flex items-center justify-center shadow-sm active:scale-95 transition hover:bg-[#D5E2EE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2545]';
 
   return (
-    <section aria-label="Route" className="rounded-xl bg-[#E5EBF5] p-2 pt-2.5">
+    <section aria-label={previewLocation ? 'Location map' : 'Route'} className="rounded-xl bg-[#E5EBF5] p-2 pt-2.5">
       <div className="flex items-center gap-2 px-1 pb-2">
-        <h3 className="text-sm font-black text-[#0B2545]">Route</h3>
+        <h3 className="text-sm font-black text-[#0B2545]">{previewLocation ? 'Location' : 'Route'}</h3>
         <div className="flex-1 min-w-0">
           <FloorTabs activeFloor={activeFloor} routeFloors={route?.floors || []} onChange={onFloorChange} />
         </div>
@@ -738,7 +883,7 @@ export default function RouteMapPanel({
 
         {mapError && (
           <div className="absolute inset-0 flex items-center justify-center p-4 text-center text-xs font-medium text-[#607289]">
-            The map is unavailable (missing Mapbox token or WebGL). Your step-by-step directions still work below.
+            {previewLocation ? 'The location map is unavailable. You can still view details or choose Directions.' : 'The map is unavailable (missing Mapbox token or WebGL). Your step-by-step directions still work below.'}
           </div>
         )}
 
@@ -747,10 +892,15 @@ export default function RouteMapPanel({
             <button type="button" onClick={zoom(1)} aria-label="Zoom in" className={btn}><Plus className="w-4 h-4 stroke-[2.5]" /></button>
             <button type="button" onClick={zoom(-1)} aria-label="Zoom out" className={btn}><Minus className="w-4 h-4 stroke-[2.5]" /></button>
             <button type="button" onClick={() => setIs3D((v) => !v)} aria-label={is3D ? 'Switch to 2D view' : 'Switch to 3D view'} aria-pressed={is3D} title={is3D ? 'Switch to 2D view' : 'Switch to 3D view'} className={`${btn} text-xs font-bold`}>{is3D ? '2D' : '3D'}</button>
-            <button type="button" onClick={resetView} aria-label="Center map and reset to top view" title="Center map / top view" className={btn}><Compass className="w-4 h-4 stroke-[2.2]" /></button>
+            <button type="button" onClick={resetView} aria-label="Center map" title="Center map" className={btn}><Compass className="w-4 h-4 stroke-[2.2]" /></button>
           </div>
         )}
 
+        {!mapError && mapLoaded && guide?.engaged && guide.position?.coordinate && !following && (
+          <button type="button" onClick={recenterGuide} aria-label="Recenter on navigation position" className="absolute z-20 bottom-3 right-3 flex items-center gap-2 rounded-full bg-[#0B2545] px-3 py-2 text-xs font-bold text-white shadow-md active:scale-95 transition focus-visible:ring-2 focus-visible:ring-[#C4A12D]">
+            <LocateFixed className="w-4 h-4" /> Recenter
+          </button>
+        )}
         {route && status === 'success' && <RouteSummaryChip route={route} />}
 
         {status === 'loading' && (
@@ -780,7 +930,7 @@ export default function RouteMapPanel({
             )}
           </div>
         )}
-        {status === 'idle' && !hasRequest && (
+        {status === 'idle' && !hasRequest && !previewLocation && (
           <div className="absolute inset-x-0 bottom-0 z-20 p-2 text-center text-[11px] font-medium text-[#607289] bg-white/80">
             Choose a start and destination, then press Start Navigation.
           </div>
