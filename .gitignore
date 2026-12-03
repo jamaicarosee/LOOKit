@@ -44,3 +44,25 @@ __pycache__/
 *.pyc
 data/supabase_graph_cache.json
 .venv-old/
+
+# Deployment secrets and local artifacts
+*.mp3
+*.wav
+*.prof
+*.log
+
+# Loki development-only assets
+/ml/loki_ai/datasets/
+/ml/loki_ai/artifacts/
+/ml/loki_ai/phase41/
+/ml/loki_ai/reports/
+/ml/loki_ai/training/
+/ml/loki_ai/**/results/
+/ml/loki_ai/phase43/human_questions.csv
+
+# Preserve only the active Phase 4.2 model
+/ml/loki_ai/phase42/*
+!/ml/loki_ai/phase42/candidate/
+/ml/loki_ai/phase42/candidate/*
+!/ml/loki_ai/phase42/candidate/intent_pipeline.joblib
+!/ml/loki_ai/phase42/candidate/model_metadata.json

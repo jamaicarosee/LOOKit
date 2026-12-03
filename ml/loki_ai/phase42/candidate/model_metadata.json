@@ -1,0 +1,32 @@
+{
+  "model_version": "1.0.0-phase42-candidate",
+  "candidate": "Flat SVM C=0.5",
+  "sha256": "bdf9d4197b9cc8a7e2a8c5da180316a1ddcd2635b0fa386673e32f07fa0a2fc7",
+  "sklearn_version": "1.8.0",
+  "classes": [
+    "floor_view",
+    "location_building",
+    "location_directions",
+    "location_floor",
+    "location_identification",
+    "location_list",
+    "location_search",
+    "location_where",
+    "map_return",
+    "navigation_cancel",
+    "navigation_set_origin",
+    "navigation_start",
+    "out_of_scope",
+    "staff_department",
+    "staff_directory_open",
+    "staff_list",
+    "staff_position",
+    "staff_search",
+    "staff_where",
+    "staff_who",
+    "unsupported"
+  ],
+  "training_count": 6334,
+  "python_version": "3.12.15",
+  "production_approved": false
+}

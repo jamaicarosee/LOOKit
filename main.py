@@ -4,7 +4,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 # Import modular routers
-from routers import ai_search, audit, auth, navigation, staff, users
+from routers import loki_voice, loki_command, ai_search, audit, auth, navigation, staff, users
 # Import graph service to initialize it on startup
 from services.graph_service import campus_graph_service
 
@@ -72,6 +72,8 @@ app.include_router(staff.router)
 app.include_router(users.router)
 app.include_router(audit.router)
 app.include_router(ai_search.router)
+app.include_router(loki_command.router)
+app.include_router(loki_voice.router)
 
 
 @app.get("/")

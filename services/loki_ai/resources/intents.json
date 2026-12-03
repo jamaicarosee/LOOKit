@@ -1,0 +1,86 @@
+{
+  "location_where": {
+    "entity_type": "LOCATION_NAME",
+    "description": "Find the physical location of a named place"
+  },
+  "location_floor": {
+    "entity_type": "LOCATION_NAME",
+    "description": "Identify the floor of a place"
+  },
+  "location_building": {
+    "entity_type": "LOCATION_NAME",
+    "description": "Identify the building containing a place"
+  },
+  "location_list": {
+    "entity_type": "FLOOR_NUMBER",
+    "description": "List places satisfying a floor constraint"
+  },
+  "location_identification": {
+    "entity_type": "ROOM_CODE",
+    "description": "Identify a room by its code"
+  },
+  "location_directions": {
+    "entity_type": "LOCATION_NAME",
+    "description": "Request navigation to a destination"
+  },
+  "location_search": {
+    "entity_type": "LOCATION_NAME",
+    "description": "Search for a place without a specific factual question"
+  },
+  "staff_who": {
+    "entity_type": "STAFF_POSITION",
+    "description": "Identify a person by an institutional role"
+  },
+  "staff_where": {
+    "entity_type": "STAFF_NAME",
+    "description": "Find the assigned office of a staff member"
+  },
+  "staff_position": {
+    "entity_type": "STAFF_NAME",
+    "description": "Identify a staff member's job title"
+  },
+  "staff_department": {
+    "entity_type": "STAFF_NAME",
+    "description": "Identify a staff member's department"
+  },
+  "staff_list": {
+    "entity_type": "DEPARTMENT_NAME",
+    "description": "List staff assigned to a department or office"
+  },
+  "staff_search": {
+    "entity_type": "STAFF_NAME",
+    "description": "Search for a staff member by name"
+  },
+  "unsupported": {
+    "entity_type": "LOCATION_NAME",
+    "description": "Campus-related question requiring unavailable schedule or policy data"
+  },
+  "out_of_scope": {
+    "entity_type": "NONE",
+    "description": "Unrelated non-campus question"
+  },
+  "navigation_cancel": {
+    "entity_type": "NONE",
+    "description": "Cancel navigation"
+  },
+  "navigation_set_origin": {
+    "entity_type": "LOCATION_NAME",
+    "description": "Set origin"
+  },
+  "floor_view": {
+    "entity_type": "FLOOR_NUMBER",
+    "description": "Show floor"
+  },
+  "map_return": {
+    "entity_type": "NONE",
+    "description": "Return to map"
+  },
+  "staff_directory_open": {
+    "entity_type": "NONE",
+    "description": "Open staff directory"
+  },
+  "navigation_start": {
+    "entity_type": "NONE",
+    "description": "Start navigation"
+  }
+}

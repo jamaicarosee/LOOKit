@@ -1,0 +1,52 @@
+{
+  "status": "candidate aliases; review before production",
+  "source": "existing services/ai_search_service.py _SYNONYMS plus proposed multilingual equivalents",
+  "aliases": [
+    {
+      "canonical": "comfort room",
+      "variants": [
+        "cr",
+        "restroom",
+        "toilet",
+        "bathroom",
+        "banyo",
+        "palikuran"
+      ]
+    },
+    {
+      "canonical": "canteen",
+      "variants": [
+        "cafeteria",
+        "kantina"
+      ]
+    },
+    {
+      "canonical": "computer laboratory",
+      "variants": [
+        "computer lab",
+        "comp lab",
+        "comlab"
+      ]
+    },
+    {
+      "canonical": "registrar's office",
+      "variants": [
+        "registrar office",
+        "opisina ng registrar"
+      ]
+    },
+    {
+      "canonical": "faculty room",
+      "variants": [
+        "faculty office room",
+        "silid ng mga guro"
+      ]
+    }
+  ],
+  "notes": [
+    "Do not equate ground floor with first floor without graph-specific verification.",
+    "Do not equate staff roles with different official titles.",
+    "Aliases are not evidence that a particular location exists; resolve against the authorized catalog.",
+    "Do not expand short acronyms inside other words."
+  ]
+}

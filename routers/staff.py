@@ -30,6 +30,9 @@ def invalidate_staff_cache() -> None:
         _staff_cache["at"] = 0.0
         _staff_cache["full"] = []
         _staff_cache["public"] = []
+    # Notify Loki snapshot caches without activating its model or changing this endpoint.
+    from services.loki_ai.integration.invalidation import invalidate_catalogs
+    invalidate_catalogs()
 
 
 # --- Pydantic Models for Admin Forms ---
