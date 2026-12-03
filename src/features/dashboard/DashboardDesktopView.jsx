@@ -18,6 +18,7 @@ export default function DashboardDesktopView({
   onSelectDestination,
   onLoginClick,
   onMapReady,
+  lokiFloor,
 }) {
   const {
     searchQuery,
@@ -74,7 +75,7 @@ export default function DashboardDesktopView({
 
       {/* 4. Full-Height Map Workspace */}
       <div className="relative flex-1 min-h-0 w-full overflow-hidden flex flex-col">
-        <CampusFloorExplorer activeFilter={activeFilter} onMapReady={handleMapReady} />
+        <CampusFloorExplorer lokiFloor={lokiFloor} activeFilter={activeFilter} onMapReady={handleMapReady} />
 
         <SkeletonFadeOverlay visible={loading} className="z-40">
           <DesktopMapSkeleton />

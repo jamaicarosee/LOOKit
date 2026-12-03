@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useLayoutEffect } from 'react';
 import SearchMobileView from '../search/SearchMobileView';
 import DirectionsMobileView from '../directions/DirectionsMobileView';
 import useRouteInputs, { saveRecent } from '../search/hooks/useRouteInputs';
@@ -12,6 +12,7 @@ export default function NavigationFlow({
   initialTo = null,
   isAuthenticated = false,
   requireLogin = () => false,
+  lokiNavigation,
 }) {
   const inputs = useRouteInputs({ initialFrom, initialTo });
   const [screen, setScreen] = useState('search');
@@ -51,7 +52,9 @@ export default function NavigationFlow({
     setScreen('directions');
   };
 
-  const start = async () => {
+  const start = async (guard = null) => {
+    if (typeof guard !== "function") guard = null;
+    if (guard && !guard()) return false;
     if (!inputs.canNavigate) return;
 
     if (!isAuthenticated) {
@@ -61,7 +64,7 @@ export default function NavigationFlow({
 
     const resolved = await inputs.resolvePending();
 
-    if (!resolved || (!inputs.emergency && resolved.from.id === resolved.to.id)) {
+    if ((guard && !guard()) || !resolved || (!inputs.emergency && resolved.from.id === resolved.to.id)) {
       return;
     }
 
@@ -71,6 +74,7 @@ export default function NavigationFlow({
     }
 
     run(resolved.from, resolved.to);
+    return true;
   };
 
   const pickDestination = (room) => {
@@ -98,6 +102,18 @@ export default function NavigationFlow({
       });
     }
   };
+
+  useLayoutEffect(()=>{
+    if(!lokiNavigation)return;
+    const api={emergency:inputs.emergency,setInput:(loc,origin)=>{
+      if(!isAuthenticated||inputs.emergency||screen!=='search')return {ok:false,message:'Use the route setup screen outside emergency mode.'};
+      (origin?inputs.selectFrom:inputs.selectTo)(loc);return {ok:true,message:`${origin?'Starting point':'Destination'} set to ${loc.name}.`};
+    },start:async current=>{
+      if(!isAuthenticated||inputs.emergency||screen!=='search'||!inputs.from||!inputs.to||inputs.from.id===inputs.to.id)return {ok:false,message:'Select distinct starting point and destination in normal route setup first.'};
+      const ok=await start(()=>current()&&lokiNavigation.current===api);return {ok:!!ok,message:ok?'Opened directions. Check the route on the map.':'Navigation could not be started.'};
+    }};
+    lokiNavigation.current=api;return ()=>{if(lokiNavigation.current===api)lokiNavigation.current=null;};
+  });
 
   if (screen === 'directions') {
     return (

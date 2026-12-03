@@ -43,7 +43,8 @@ export default defineConfig({
               url.pathname.startsWith('/api/users') ||
               url.pathname.startsWith('/api/audit') ||
               url.pathname.startsWith('/api/staff') ||
-              url.pathname.startsWith('/api/ai-search'),
+              url.pathname.startsWith('/api/ai-search') ||
+              url.pathname.startsWith('/api/loki-ai'),
             handler: 'NetworkOnly',
           },
           // 2. Public Read-Only Campus Locations

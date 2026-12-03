@@ -37,7 +37,8 @@ async function refreshAccessToken() {
 apiClient.interceptors.request.use(
   async (config) => {
     config.headers = config.headers || {};
-    if (!config.headers.Authorization) {
+    // AI search binds credentials to the current UI scope; other calls retain auto-auth.
+    if (!config.skipSessionAuth && !config.headers.Authorization) {
       const { data } = await supabase.auth.getSession();
       const token = data?.session?.access_token;
       if (token) {
@@ -58,7 +59,7 @@ apiClient.interceptors.response.use(
     const detail = error.response?.data?.detail;
 
     // 1. Retry once on 401 if a fresh session token can be obtained
-    if (status === 401 && originalRequest && !originalRequest._retry) {
+    if (status === 401 && originalRequest && !originalRequest._retry && !originalRequest.skipSessionAuth) {
       originalRequest._retry = true;
       const nextToken = await refreshAccessToken();
 
@@ -71,6 +72,7 @@ apiClient.interceptors.response.use(
 
     // 2. Force immediate local sign-out if the server reports a deactivated account
     if (
+      !originalRequest?.skipSessionAuth &&
       status === 403 &&
       typeof detail === "string" &&
       detail.toLowerCase().includes("deactivated") &&

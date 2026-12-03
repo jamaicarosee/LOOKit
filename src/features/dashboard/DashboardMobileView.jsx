@@ -18,6 +18,7 @@ export default function DashboardMobileView({
   onSelectDestination,
   onLoginClick,
   onMapReady,
+  lokiFloor,
 }) {
   const {
     searchQuery,
@@ -66,7 +67,7 @@ export default function DashboardMobileView({
 
       {/* 4. Live Vector Mapbox Canvas */}
       <div className="relative flex-1 min-h-0 flex flex-col">
-        <CampusFloorExplorer activeFilter={activeFilter} onMapReady={handleMapReady} />
+        <CampusFloorExplorer lokiFloor={lokiFloor} activeFilter={activeFilter} onMapReady={handleMapReady} />
         <SkeletonFadeOverlay visible={loading} className="z-40">
           <MobileMapSkeleton />
         </SkeletonFadeOverlay>
