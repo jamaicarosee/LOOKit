@@ -29,13 +29,14 @@ function explorerFeatures(data, selected) {
   }) };
 }
 
-export default function CampusFloorExplorer({ activeFilter = "all", onMapReady }) {
+export default function CampusFloorExplorer({ activeFilter = "all", onMapReady, lokiFloor }) {
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const dataRef = useRef(null);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState('');
   const [floor, setFloor] = useState("all");
+  useEffect(()=>{if(FLOORS.includes(lokiFloor?.floor))setFloor(lokiFloor.floor);},[lokiFloor]);
   const [floorOpen, setFloorOpen] = useState(false);
   const [is3D, setIs3D] = useState(true);
   const readyCallback = useRef(onMapReady);

@@ -6,6 +6,8 @@ import MobileTopBar from '../dashboard/components/MobileTopBar';
 import MobileBottomSheet from '../dashboard/components/MobileBottomSheet';
 import StaffSearchBar from './components/StaffSearchBar';
 import AiSearchResults from '../aiSearch/components/AiSearchResults';
+import { loadLocations } from '../navigation/services/locationService';
+import { verifiedStaffRoom } from '../aiSearch/state/searchController';
 import useAiSearch from '../aiSearch/hooks/useAiSearch';
 import StaffMapPanel from './components/StaffMapPanel';
 import StaffDirectoryDesktop from './StaffDirectoryDesktop';
@@ -20,30 +22,48 @@ import { StaffSearchSkeleton, StaffDirectorySkeleton } from '../loading/componen
  *  - Mobile:  list. Clicking a person opens the map full-screen with a card at the bottom.
  * "Show path" hands the office to the existing Directions flow through `onShowPath`.
  */
-export default function StaffScreen({ onBackToMap, onProfileClick, onShowPath }) {
+export default function StaffScreen({ onBackToMap, onProfileClick, onShowPath, lokiStaff }) {
   const { isDesktop } = useViewport(1024);
   const [searchQuery, setSearchQuery] = useState('');
-  const [selected, setSelected] = useState(null);
-  const location = useStaffLocation(selected);
+  const [selection, setSelection] = useState(null);
+  const [verifiedLocation, setVerifiedLocation] = useState(null);
   const { staff, status } = useStaffData(); // Supabase, falls back to the built-in list
   // Skeleton until the staff request finishes (at least 600ms, so it never just flashes by)
   const loading = useMinLoading(status === 'loading');
   const ai = useAiSearch(); // plain-language search; runs only on the Smart search button / Enter
 
+  const selected = selection?.scope === ai.scope ? selection.staff : null;
+  const strict = Boolean(selected && selection.strict);
+  const regularLocation = useStaffLocation(strict ? null : selected);
+  const location = strict ? verifiedLocation || {status:'loading',result:null} : regularLocation;
+  const setSelected = staff => { ai.reset(); setVerifiedLocation(null); setSelection(staff ? {staff,scope:ai.scope,strict:false} : null); };
   const closeSelection = () => setSelected(null);
+  useEffect(() => { setSelection(null); setVerifiedLocation(null); }, [ai.scope]);
 
+  useEffect(()=>{if(lokiStaff?.scope===ai.scope){if(!lokiStaff.staff){setSelection(null);setVerifiedLocation(null);return;}setSelection({staff:lokiStaff.staff,scope:ai.scope,strict:true});setVerifiedLocation({status:'ready',result:{loc:lokiStaff.loc,exact:!!lokiStaff.loc,kind:'office'}});}},[lokiStaff,ai.scope]);
   // A staff result opens the same map card as the list; a place result goes to the Directions flow
-  const pickAiMatch = (match) => {
+  const pickAiMatch = async (match) => {
+    if (ai.answerStatus === 'clarification') return;
+    if (ai.provider === 'loki' && match.category === 'staff') {
+      const current = ai.selectionGuard();
+      let loc = null;
+      try { if (match.item.room_code) loc = verifiedStaffRoom(match.item,(await loadLocations(true)).list); } catch { /* No unverified fallback. */ }
+      if (!current()) return;
+      setSelection({staff:match.item,scope:ai.scope,strict:true});
+      setVerifiedLocation({status:'ready',result:{loc,exact:!!loc,kind:'office'}});
+      ai.reset();
+      return;
+    }
     if (match.category === 'staff') {
       setSelected(staff.find((s) => String(s.id) === String(match.item.id)) || match.item);
     } else {
       onShowPath(match.item);
     }
-    ai.close();
+    ai.reset();
   };
   const searchBarProps = {
     value: searchQuery,
-    onChange: setSearchQuery,
+    onChange: value => { ai.close(); setSearchQuery(value); },
     onAiSearch: ai.submit,
     aiLoading: ai.status === 'loading',
     onAiClose: ai.close,
@@ -53,7 +73,7 @@ export default function StaffScreen({ onBackToMap, onProfileClick, onShowPath })
   useEffect(() => {
     if (!selected) return undefined;
     const onKey = (e) => {
-      if (e.key === 'Escape') setSelected(null);
+      if (e.key === 'Escape') { setSelection(null); setVerifiedLocation(null); }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);

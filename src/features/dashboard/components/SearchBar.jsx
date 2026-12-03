@@ -1,6 +1,10 @@
 
-import React, { useEffect, useId, useState } from 'react';
-import { MapPin, RefreshCw, Search, Sparkles } from 'lucide-react';
+import React, { useEffect, useId, useRef, useState } from 'react';
+import AnimatedSearchAction from '../../aiSearch/components/AnimatedSearchAction';
+import VoiceAssistantButton from '../../aiSearch/components/VoiceAssistantButton';
+import { MapPin } from 'lucide-react';
+import { preferSmartSearch, verifiedStaffRoom } from '../../aiSearch/state/searchController';
+import { loadLocations } from '../../navigation/services/locationService';
 import useAiSearch from '../../aiSearch/hooks/useAiSearch';
 import AiSearchResults from '../../aiSearch/components/AiSearchResults';
 import { resolveStaffLocation } from '../../staff/data/staffLocations';
@@ -15,6 +19,8 @@ export default function SearchBar({
   onSelectDestination,
 }) {
   const ai = useAiSearch();
+  const inputRef = useRef(null);
+  const [focused, setFocused] = useState(false);
 
   const [navigatingMatch, setNavigatingMatch] = useState(false);
   const [showSuggestions, setShowSuggestions] = useState(false);
@@ -24,7 +30,7 @@ export default function SearchBar({
   const loading = ai.status === 'loading';
 
   const query = value?.trim() || '';
-  const open = showSuggestions && !!query && !loading;
+  const open = showSuggestions && !!query && !loading && !preferSmartSearch(query, ai);
 
   const {
     results,
@@ -46,25 +52,15 @@ export default function SearchBar({
 
   const handlePickLocation = (loc) => {
     setShowSuggestions(false);
-    ai.close();
+    ai.reset();
     onChange(loc.name);
     onSelectDestination?.(loc);
   };
 
-  const handleOpenSearch = () => {
-    setShowSuggestions(false);
-    ai.close();
-    onOpenSearch?.();
-  };
-
   const runSmartSearch = (e) => {
     e?.preventDefault();
+    if (loading || navigatingMatch || !query) return;
     setShowSuggestions(false);
-
-    if (!query) {
-      onOpenSearch?.();
-      return;
-    }
 
     ai.submit(value);
   };
@@ -86,6 +82,7 @@ export default function SearchBar({
 
     if (e.key === 'Enter') {
       e.preventDefault();
+      if (loading || navigatingMatch || e.nativeEvent?.isComposing) return;
 
       if (open && !searching && results[highlight]) {
         handlePickLocation(results[highlight]);
@@ -114,7 +111,8 @@ export default function SearchBar({
   };
 
   const handlePickAiMatch = async (match) => {
-    if (navigatingMatch) return;
+    if (navigatingMatch || ai.answerStatus === 'clarification') return;
+    const stillCurrent = ai.selectionGuard();
 
     setNavigatingMatch(true);
     setShowSuggestions(false);
@@ -124,18 +122,21 @@ export default function SearchBar({
 
       if (match.category === 'staff') {
         try {
-          loc = (await resolveStaffLocation(match.item)).loc;
+          loc = ai.provider === 'loki'
+            ? verifiedStaffRoom(match.item, (await loadLocations(true)).list)
+            : (await resolveStaffLocation(match.item)).loc;
         } catch {
           loc = null;
         }
       }
 
+      if (!stillCurrent()) return;
       if (!loc) {
         ai.showNotice('That office is not on the map yet.');
         return;
       }
 
-      ai.close();
+      ai.reset();
       onSelectDestination?.(loc);
     } finally {
       setNavigatingMatch(false);
@@ -148,10 +149,11 @@ export default function SearchBar({
       onBlurCapture={handleBlur}
     >
       <div className="relative">
-        <div className="flex items-center gap-1.5 pl-4 pr-2 py-1.5 rounded-full bg-[#E5EEF7] text-[#4A5568] shadow-inner transition-colors focus-within:bg-[#DBE7F3]">
+        <div className="flex items-center gap-1.5 pl-4 pr-2 py-1.5 rounded-full bg-[#E5EEF7] text-[#4A5568] shadow-inner transition-colors focus-within:bg-[#DBE7F3]" onFocusCapture={(e) => { if (e.target === inputRef.current) setFocused(true); }} onBlurCapture={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false); }}>
           <MapPin className="w-4 h-4 text-[#4A5568] shrink-0 stroke-[2.2]" />
 
           <input
+            ref={inputRef}
             type="text"
             value={value}
             maxLength={AI_QUERY_MAX}
@@ -163,7 +165,7 @@ export default function SearchBar({
               }
             }}
             onKeyDown={handleKeyDown}
-            placeholder="Search or ask in plain words"
+            placeholder="Search or ask Loki plain words"
             aria-label="Search or ask in plain words"
             role="combobox"
             aria-autocomplete="list"
@@ -178,30 +180,9 @@ export default function SearchBar({
             className="w-full min-w-0 bg-transparent text-xs font-medium text-gray-800 placeholder-[#607289] focus:outline-none"
           />
 
-          <button
-            type="button"
-            aria-label="Run smart search"
-            onClick={runSmartSearch}
-            disabled={loading || navigatingMatch || !query}
-            title="Smart search: describe a place or person"
-            className="text-[#B48200] hover:text-[#8F6500] hover:bg-[#0B2545]/5 disabled:opacity-40 disabled:cursor-not-allowed rounded-full transition p-2 shrink-0"
-          >
-            {loading ? (
-              <RefreshCw className="w-5 h-5 animate-spin stroke-[2]" />
-            ) : (
-              <Sparkles className="w-5 h-5 stroke-[2]" />
-            )}
-          </button>
-
-          <button
-            type="button"
-            aria-label="Open route search"
-            onClick={handleOpenSearch}
-            title="Open route search"
-            className="text-[#475569] hover:text-[#0B2545] hover:bg-[#0B2545]/5 rounded-full transition p-2 shrink-0"
-          >
-            <Search className="w-5 h-5 stroke-[2]" />
-          </button>
+          <VoiceAssistantButton />
+          <AnimatedSearchAction active={focused} query={query} loading={loading} busy={navigatingMatch}
+            onActivate={() => inputRef.current?.focus()} onSubmit={runSmartSearch} />
         </div>
 
         {open && (

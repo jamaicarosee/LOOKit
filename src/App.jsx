@@ -1,4 +1,7 @@
-import React, { Component, lazy, Suspense, useEffect, useState } from 'react';
+import VoiceAssistant from './features/loki/voice/VoiceAssistant';
+import { loadLocations } from './features/navigation/services/locationService';
+import { authScope } from './features/aiSearch/state/searchController';
+import React, { Component, lazy, Suspense, useEffect, useRef, useState } from 'react';
 import DashboardMobileView from './features/dashboard/DashboardMobileView';
 import DashboardDesktopView from './features/dashboard/DashboardDesktopView';
 import NavigationFlow from './features/navigation/NavigationFlow';
@@ -28,6 +31,7 @@ function AppContent() {
   const { isDesktop } = useViewport(1024);
   const {
     user,
+    session,
     profile,
     isAuthenticated,
     isAdmin,
@@ -53,6 +57,13 @@ function AppContent() {
   const [previewLocation, setPreviewLocation] = useState(null);
   const [navOrigin, setNavOrigin] = useState('dashboard');
   const [dashboardRefreshKey, setDashboardRefreshKey] = useState(0);
+
+  const [lokiFloor,setLokiFloor]=useState(null);
+  const [lokiStaff,setLokiStaff]=useState(null);
+  const lokiNavigation=useRef(null);
+  const scope=authScope({user,session,profile,authLoading,isAuthenticated});
+  useEffect(()=>{setLokiStaff(null);},[scope]);
+  useEffect(()=>{if(screen!=='staff')setLokiStaff(null);},[screen]);
 
   // Reset Password Modal states
   const [showResetModal, setShowResetModal] = useState(false);
@@ -212,6 +223,30 @@ function AppContent() {
     }
   };
 
+  // Commands reuse existing screen and navigation entry points, never arbitrary code.
+  const fail=message=>({ok:false,message});
+  const done=message=>({ok:true,message});
+  const verifiedLocation=async(id,current)=>{const loc=(await loadLocations(true)).byId.get(id);return current()&&loc&&String(loc.id)===id&&['room','building','gate','parking'].includes(loc.type)?loc:null;};
+  const setRouteInput=async(p,current,origin)=>{
+    const loc=await verifiedLocation(p.location_id,current);
+    if(!loc||!isAuthenticated) return fail('Verified navigation location unavailable.');
+    if(screen==='navigation') return lokiNavigation.current?.setInput(loc,origin) || fail('Route inputs unavailable.');
+    setNavFrom(origin?loc:null);setNavTarget(origin?null:loc);setNavOrigin('dashboard');setScreen('navigation');
+    return done(`${origin?'Starting point':'Destination'} set to ${loc.name}.`);
+  };
+  const rawCommandHandlers={
+    SHOW_LOCATION:async(p,current)=>{const loc=await verifiedLocation(p.location_id,current);if(!loc)return fail('Location unavailable.');selectDestination(loc);return done(`Opened ${loc.name} location preview.`);},
+    SET_ORIGIN:(p,current)=>setRouteInput(p,current,true),
+    SET_DESTINATION:(p,current)=>setRouteInput(p,current,false),
+    START_NAVIGATION:(_p,current)=>lokiNavigation.current?.start(current)||fail('Select a starting point and destination first.'),
+    SHOW_FLOOR:({floor})=>{setLokiFloor({floor});setScreen('dashboard');return done(`Requested floor ${floor} on the campus map.`);},
+    RETURN_TO_MAP:()=>{closeSearch();return done('Returned to the campus map.');},
+    OPEN_STAFF_DIRECTORY:()=>{if(!isAuthenticated)return fail('Please sign in first.');setLokiStaff({staff:null,scope});openStaff();return done('Opened Staff Directory.');},
+    OPEN_STAFF_PROFILE:async({staff},current)=>{if(!isAuthenticated)return fail('Please sign in first.');let loc=null;try{if(staff.room_code)loc=await verifiedLocation(String(staff.room_code),current);}catch{/* Profile remains available, no guessed office. */}if(!current())return fail('Command expired.');setLokiStaff({staff,scope,loc:loc?.type==='room'?loc:null});setScreen('staff');return done('Opened staff profile.');},
+  };
+
+  const commandHandlers=Object.fromEntries(Object.entries(rawCommandHandlers).map(([type,handler])=>[type,(payload,current)=>{if(lokiNavigation.current?.emergency)return fail('Commands are unavailable during emergency routing.');return handler(payload,()=>current()&&!lokiNavigation.current?.emergency);} ]));
+
   const mainClass = `w-screen h-[100dvh] overflow-hidden ${
     isDesktop
       ? 'bg-[#F8F9F9]'
@@ -258,6 +293,7 @@ function AppContent() {
             onProfileClick={openLogin}
             isAuthenticated={isAuthenticated}
             requireLogin={requireLogin}
+            lokiNavigation={lokiNavigation}
           />
         </main>
       )}
@@ -268,6 +304,7 @@ function AppContent() {
             onBackToMap={closeSearch}
             onProfileClick={openLogin}
             onShowPath={openRouteTo}
+            lokiStaff={lokiStaff}
           />
         </main>
       )}
@@ -302,6 +339,7 @@ function AppContent() {
                 onSelectDestination={selectDestination}
                 onLoginClick={openLogin}
                 onMapReady={markMapLoaded}
+                lokiFloor={lokiFloor}
               />
             </main>
           ) : (
@@ -312,6 +350,7 @@ function AppContent() {
                 onSelectDestination={selectDestination}
                 onLoginClick={openLogin}
                 onMapReady={markMapLoaded}
+                lokiFloor={lokiFloor}
               />
             </main>
           )}
@@ -362,6 +401,8 @@ function AppContent() {
         </div>
       )}
 
+
+      <VoiceAssistant handlers={commandHandlers} screen={screen} enabled={import.meta.env.VITE_LOKI_VOICE==='true' && import.meta.env.VITE_LOKI_COMMANDS==='true' && ['dashboard','navigation','location-preview','staff'].includes(screen) && launchPhase==='done' && !showLoginModal && !showResetModal && !resetError} />
       {/* Launch splash -> skeleton -> map reveal */}
       <LaunchOverlay phase={launchPhase} isDesktop={isDesktop} isAdmin={isAdmin} />
 

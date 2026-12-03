@@ -1,0 +1,12 @@
+.loki-search-action { position: relative; display: inline-grid; place-items: center; width: 36px; height: 36px; }
+.loki-action-icon { grid-area: 1 / 1; width: 20px; height: 20px; stroke-width: 2; opacity: 0; transform: scale(.55) rotate(35deg); transition: opacity 220ms ease, transform 220ms ease; pointer-events: none; }
+.loki-action-search { transform: scale(.55) rotate(-35deg); }
+.loki-search-action[data-mode="search"] .loki-action-search,
+.loki-search-action[data-mode="send"] .loki-action-send,
+.loki-search-action[data-mode="loading"] .loki-action-loading { opacity: 1; transform: scale(1) rotate(0); }
+.loki-search-action[data-mode="loading"] .loki-action-loading { animation: loki-search-spin 900ms linear infinite; }
+@keyframes loki-search-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .loki-action-icon { transition: none; }
+  .loki-search-action[data-mode="loading"] .loki-action-loading { animation: none; }
+}
