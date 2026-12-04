@@ -14,7 +14,7 @@ export default function StaffDirectoryDesktop({ searchQuery, onSelectStaff, sele
           Pasig Campus
         </p>
         <h1 className="mb-8 text-2xl lg:text-3xl font-black text-[#0B2545] tracking-tight uppercase">
-          Staff Directory
+          Employee Directory
         </h1>
 
         <StaffList
