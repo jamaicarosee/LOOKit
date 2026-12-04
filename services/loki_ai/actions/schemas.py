@@ -51,7 +51,7 @@ class CommandResponse(BaseModel):
 
     @model_validator(mode='after')
     def validate_status(self):
-        if self.requires_confirmation != (self.action.type=='START_NAVIGATION'):
+        if self.requires_confirmation and self.action.type!='START_NAVIGATION':
             raise ValueError('Invalid confirmation state')
         if self.status!='interpreted' and self.action.type not in {'NO_ACTION','REQUEST_CLARIFICATION'}:
             raise ValueError('Invalid executable status')

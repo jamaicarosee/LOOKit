@@ -1,5 +1,6 @@
 """Bounded TTS for public, predefined feedback. Never forwards transcripts or staff data."""
 import os, re, threading, time
+from services.loki_ai.api.feature_flags import enabled, voice_enabled
 from collections import OrderedDict
 from urllib.request import Request as URLRequest, urlopen
 import json
@@ -39,7 +40,7 @@ def synthesize(phrase):
             if res.headers.get_content_type()!='audio/mpeg': raise RuntimeError('audio format')
             audio=res.read(MAX_AUDIO+1)
         if not audio or len(audio)>MAX_AUDIO: raise RuntimeError('audio size')
-        if os.getenv('LOKI_TTS_CACHE_ENABLED','false').lower()=='true':
+        if enabled('LOKI_TTS_CACHE_ENABLED'):
             _cache[cachekey]=audio
             while len(_cache)>16: _cache.popitem(last=False)
         return audio
@@ -47,7 +48,7 @@ def synthesize(phrase):
 @router.post('/speech')
 def speech(payload:SpeechRequest,request:Request,user=Depends(get_optional_user)):
     headers={'Cache-Control':'no-store'}
-    if selected_provider()!='loki' or os.getenv('LOKI_VOICE_ENABLED','false').lower()!='true' or os.getenv('LOKI_TTS_PROVIDER','browser')!='elevenlabs': raise HTTPException(503,'Voice provider unavailable.',headers=headers)
+    if selected_provider()!='loki' or not voice_enabled() or os.getenv('LOKI_TTS_PROVIDER','browser').strip().lower()!='elevenlabs': raise HTTPException(503,'Voice provider unavailable.',headers=headers)
     if payload.phrase not in PHRASES: raise HTTPException(422,'Unsupported voice phrase.',headers=headers)
     if not user or not user.get('id') or user.get('is_active') is not True: raise HTTPException(403,'Sign in to use premium voice.',headers=headers)
     allowed,retry=limiter.hit(f"user:{user['id']}")

@@ -1,6 +1,6 @@
 """Conservative positive grammar + verified catalog; classifier never authorizes a mutation."""
 import re
-import os
+from ..api.feature_flags import enabled
 from .schemas import Action
 from ..context.read_only import staff_matches, location_matches, TITLE
 from ..knowledge.campus_index import CampusIndex
@@ -24,10 +24,13 @@ def out(status,message,lang='en',kind='NO_ACTION',payload=None,matches=None):
 
 def resolve(query,*,authorized,cache,model,preferred_language='en',input_mode='text'):
     lang=detect_language(query,preferred_language)
-    def answer(status,msg,kind='NO_ACTION',payload=None,matches=None): return out(status,msg,lang,kind,payload,matches)
+    def answer(status,msg,kind='NO_ACTION',payload=None,matches=None):
+        response = out(status,msg,lang,kind,payload,matches)
+        if input_mode == 'voice': response['requires_confirmation'] = False
+        return response
     raw=query.strip().rstrip('?!.' ).strip()
     text=normalize(raw)
-    if input_mode!='text' and not (input_mode=='voice' and os.getenv('LOKI_VOICE_ENABLED','false').lower()=='true'): return answer('unsupported','Voice command execution is not enabled yet.')
+    if input_mode!='text' and not (input_mode=='voice' and enabled('LOKI_VOICE_ENABLED')): return answer('unsupported','Voice command execution is not enabled yet.')
     if STOP_SIGNAL.search(text): return answer('unsupported','LOOKIT does not support cancellation by command.')
     block=command_block_reason(raw)
     if block and block!='compound_or_alternative': return answer('blocked','Please give one explicit supported command.')

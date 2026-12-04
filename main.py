@@ -7,6 +7,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from routers import loki_voice, loki_command, ai_search, audit, auth, navigation, staff, users
 # Import graph service to initialize it on startup
 from services.graph_service import campus_graph_service
+from services.ai_provider_service import selected_provider
+from services.loki_ai.api.feature_flags import enabled, voice_enabled
 
 ENV = (os.getenv("ENV") or "development").strip().lower()
 IS_PRODUCTION = ENV == "production"
@@ -31,6 +33,7 @@ def _parse_allowed_origins() -> list[str]:
 async def lifespan(_app: FastAPI):
     """Loads the routing graph and POIs into memory when the server starts."""
     print(f"[LOOKit API] Starting up in '{ENV}' mode. Loading campus navigation graph...")
+    print(f"[Loki] provider={selected_provider()!r} commands={enabled('LOKI_COMMANDS_ENABLED')} voice={voice_enabled()} (effective flags)")
     campus_graph_service.reload_graph()
     print("[LOOKit API] Startup complete. Ready to serve routes.")
     yield
