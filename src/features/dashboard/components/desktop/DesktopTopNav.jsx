@@ -10,7 +10,7 @@ import useNavLoading from '../../../loading/hooks/useNavLoading';
 
 const NAV_ITEMS = [
   { id: 'map', label: 'Map', icon: MapPin },
-  { id: 'staff', label: 'Staff', icon: Users },
+  { id: 'staff', label: 'Employee', icon: Users },
   { id: 'about', label: 'About', icon: Info },
 ];
 
