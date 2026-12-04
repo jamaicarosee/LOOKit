@@ -1,3 +1,4 @@
+import AudioDiagnostic from './features/loki/voice/audio/AudioDiagnostic';
 import VoiceAssistant from './features/loki/voice/VoiceAssistant';
 import { loadLocations } from './features/navigation/services/locationService';
 import { authScope } from './features/aiSearch/state/searchController';
@@ -455,6 +456,7 @@ class AppErrorBoundary extends Component {
 }
 
 export default function App() {
+  if (new URLSearchParams(window.location.search).get("lokiAudioDiagnostic") === "1") return <AudioDiagnostic />;
   return (
     <AppErrorBoundary>
       <AuthProvider>
