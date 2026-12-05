@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import mapboxgl from 'mapbox-gl';
 import { Plus, Minus, Compass, Layers } from 'lucide-react';
-import { fetchCampusData } from '../../navigation/services/dataService';
+import { fetchRendererData } from '../../navigation/services/rendererDataService';
 import { MAPBOX_TOKEN, RTU_PASIG_CENTER } from '../../navigation/constants';
 import { floorFeatures, fitFloorOverview } from '../../directions/components/RouteMapPanel';
 
@@ -22,8 +22,10 @@ function explorerFeatures(data, selected) {
     });
     const structures = f.detailedStructures.features.map((feature) => {
       const p = feature.properties || {};
+      const calibrated = data?.rendererVersion === '12G.3.1';
       const h = Number(p.grounded_height ?? p.height ?? 0.1);
-      return { type: 'Feature', geometry: feature.geometry, properties: { ...p, explorerBase: base, explorerTop: base + Math.max(0.05, Number.isFinite(h) ? h : 0.1), explorerLabel: stack ? '' : (p.label || '') } };
+      const top = calibrated && stack ? Number(p.height) : base + Math.max(0.05, Number.isFinite(h) ? h : 0.1);
+      return { type: 'Feature', geometry: feature.geometry, properties: { ...p, explorerBase: base, explorerTop: top, explorerLabel: stack ? '' : (p.label || '') } };
     });
     return [...rooms, ...structures];
   }) };
@@ -55,7 +57,7 @@ export default function CampusFloorExplorer({ activeFilter = "all", onMapReady, 
     observer.observe(containerRef.current);
     map.on('load', async () => {
       try {
-        const data = await fetchCampusData();
+        const data = await fetchRendererData();
         if (disposed) return;
         dataRef.current = data;
         const site = { type: 'FeatureCollection', features: (data.site?.features || []).filter(f => ['parking', 'gate'].includes(f.properties?.category)) };

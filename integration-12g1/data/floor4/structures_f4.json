@@ -1,0 +1,454 @@
+[
+  {
+    "id": "STAIRS-F4-BFMU-CENTRAL",
+    "type": "stairs_flat",
+    "layout": "flat",
+    "name": "Central BFMU Downstairs",
+    "full_name": "Main Lobby Central BFMU Downstairs Exit Transit (in front of Student Council Office)",
+    "building": "Javier Building",
+    "floor_level": 4,
+    "label": "DOWNSTAIRS",
+    "height": 0.1,
+    "base_height": 0.0,
+    "color": "#E5E8E8",
+    "outline_color": "#BDC3C7",
+    "bounds": [
+      121.09945119381453,
+      14.57308678395814,
+      121.09954070749852,
+      14.573153846203676
+    ],
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            121.099525944576,
+            14.57308678395814
+          ],
+          [
+            121.09954070749852,
+            14.573130704454147
+          ],
+          [
+            121.09946595673706,
+            14.573153846203676
+          ],
+          [
+            121.09945119381453,
+            14.573109925707668
+          ],
+          [
+            121.099525944576,
+            14.57308678395814
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "STAIRS-F4-JAVIER-WEST",
+    "type": "stairs_flat",
+    "layout": "flat",
+    "name": "Javier West Wing Downstairs",
+    "full_name": "Javier Building West Wing Downstairs Exit Transit (Floor 4)",
+    "building": "Javier Building",
+    "floor_level": 4,
+    "label": "DOWNSTAIRS",
+    "height": 0.1,
+    "base_height": 0.0,
+    "color": "#E5E8E8",
+    "outline_color": "#BDC3C7",
+    "bounds": [
+      121.09994638278512,
+      14.573035019871307,
+      121.10004456966547,
+      14.573120796815875
+    ],
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            121.10002379294028,
+            14.573035019871307
+          ],
+          [
+            121.10004456966547,
+            14.573096831756702
+          ],
+          [
+            121.0999671595103,
+            14.573120796815875
+          ],
+          [
+            121.09994638278512,
+            14.57305898493048
+          ],
+          [
+            121.10002379294028,
+            14.573035019871307
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "STAIRS-F4-JAVIER-EAST",
+    "type": "stairs_flat",
+    "layout": "flat",
+    "name": "Javier East Wing Downstairs",
+    "full_name": "Javier Building East Wing Downstairs Exit Transit (Floor 4)",
+    "building": "Javier Building",
+    "floor_level": 4,
+    "label": "DOWNSTAIRS",
+    "height": 0.1,
+    "base_height": 0.0,
+    "color": "#E5E8E8",
+    "outline_color": "#BDC3C7",
+    "bounds": [
+      121.09901567346178,
+      14.573323153953444,
+      121.09911386034213,
+      14.573408930898012
+    ],
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            121.09909308361695,
+            14.573323153953444
+          ],
+          [
+            121.09911386034213,
+            14.573384965838839
+          ],
+          [
+            121.09903645018696,
+            14.573408930898012
+          ],
+          [
+            121.09901567346178,
+            14.573347119012617
+          ],
+          [
+            121.09909308361695,
+            14.573323153953444
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "STAIRS-F4-CAS",
+    "type": "stairs_flat",
+    "layout": "flat",
+    "name": "CAS Top Downstairs",
+    "full_name": "CAS Building Top Downstairs Exit Transit (Floor 4, facing Male CR)",
+    "building": "CAS Building",
+    "floor_level": 4,
+    "label": "DOWNSTAIRS",
+    "height": 0.1,
+    "base_height": 0.0,
+    "color": "#E5E8E8",
+    "outline_color": "#BDC3C7",
+    "bounds": [
+      121.09887051052017,
+      14.572939723687458,
+      121.0989085142009,
+      14.572984674485998
+    ],
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            121.09889567571354,
+            14.572939723687458
+          ],
+          [
+            121.0989085142009,
+            14.572976601604555
+          ],
+          [
+            121.09888334900752,
+            14.572984674485998
+          ],
+          [
+            121.09887051052017,
+            14.5729477965689
+          ],
+          [
+            121.09889567571354,
+            14.572939723687458
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "STAIRS-F4-CED",
+    "type": "stairs",
+    "layout": "u_turn",
+    "name": "CED Staircase",
+    "full_name": "CED Building U-Shaped Staircase (Floor 4)",
+    "building": "CED Building",
+    "floor_level": 4,
+    "steps": 13,
+    "direction": "east",
+    "step_increment": 0.2,
+    "start_height": 0.0,
+    "target_height": 3.5,
+    "bounds": [
+      121.09909159911363,
+      14.572945021869879,
+      121.0991340136391,
+      14.57297618823751
+    ],
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            121.09912680639452,
+            14.572945021869879
+          ],
+          [
+            121.0991340136391,
+            14.572966355343551
+          ],
+          [
+            121.09909880635823,
+            14.57297618823751
+          ],
+          [
+            121.09909159911363,
+            14.572954854763838
+          ],
+          [
+            121.09912680639452,
+            14.572945021869879
+          ]
+        ]
+      ]
+    },
+    "flights": [
+      {
+        "kind": "steps",
+        "bounds": [
+          121.09909520164292,
+          14.572958144236585,
+          121.09912520952136,
+          14.57297618823751
+        ],
+        "steps": 6,
+        "direction": "east",
+        "start_step": 1,
+        "start_height": 0.0,
+        "target_height": 1.75
+      },
+      {
+        "kind": "landing",
+        "bounds": [
+          121.09911800227677,
+          14.572945021869879,
+          121.0991340136391,
+          14.572968814208707
+        ],
+        "step_number": 7,
+        "height": 1.75
+      },
+      {
+        "kind": "steps",
+        "bounds": [
+          121.09909159911363,
+          14.572947480735035,
+          121.09912160480607,
+          14.572965518265388
+        ],
+        "steps": 6,
+        "direction": "west",
+        "start_step": 8,
+        "start_height": 1.75,
+        "target_height": 3.5
+      }
+    ]
+  },
+  {
+    "id": "STAIRS-F4-MAE-WEST",
+    "type": "stairs",
+    "layout": "u_turn",
+    "name": "MAE West Staircase",
+    "full_name": "M.A.E Building West Turn-Around Staircase (Floor 4)",
+    "building": "M.A.E Building",
+    "floor_level": 4,
+    "steps": 17,
+    "direction": "south",
+    "step_increment": 0.2,
+    "start_height": 0.0,
+    "target_height": 3.5,
+    "bounds": [
+      121.09978818290537,
+      14.572611798437315,
+      121.09986083476029,
+      14.57267988566157
+    ],
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            121.09984284717649,
+            14.572611798437315
+          ],
+          [
+            121.09986083476029,
+            14.572661732549365
+          ],
+          [
+            121.09980617048917,
+            14.57267988566157
+          ],
+          [
+            121.09978818290537,
+            14.57262995154952
+          ],
+          [
+            121.09984284717649,
+            14.572611798437315
+          ]
+        ]
+      ]
+    },
+    "flights": [
+      {
+        "kind": "steps",
+        "bounds": [
+          121.09981841230605,
+          14.57261985335745,
+          121.09986083476029,
+          14.572670810543226
+        ],
+        "steps": 8,
+        "direction": "south",
+        "start_step": 1,
+        "start_height": 0.0,
+        "target_height": 1.75
+      },
+      {
+        "kind": "landing",
+        "bounds": [
+          121.09978818290537,
+          14.572611798437315,
+          121.0998457487711,
+          14.572638006469656
+        ],
+        "step_number": 9,
+        "height": 1.75
+      },
+      {
+        "kind": "steps",
+        "bounds": [
+          121.0997910845,
+          14.57262893135131,
+          121.09983349829523,
+          14.57267988566157
+        ],
+        "steps": 8,
+        "direction": "north",
+        "start_step": 10,
+        "start_height": 1.75,
+        "target_height": 3.5
+      }
+    ]
+  },
+  {
+    "id": "STAIRS-F4-MAE-EAST",
+    "type": "stairs",
+    "layout": "u_turn",
+    "name": "MAE East Staircase",
+    "full_name": "M.A.E Building East Turn-Around Staircase (Floor 4)",
+    "building": "M.A.E Building",
+    "floor_level": 4,
+    "steps": 17,
+    "direction": "south",
+    "step_increment": 0.2,
+    "start_height": 0.0,
+    "target_height": 3.5,
+    "bounds": [
+      121.09913220299298,
+      14.572829638659282,
+      121.0992048548479,
+      14.57289772588354
+    ],
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            121.0991868672641,
+            14.572829638659282
+          ],
+          [
+            121.0992048548479,
+            14.572879572771335
+          ],
+          [
+            121.09915019057678,
+            14.57289772588354
+          ],
+          [
+            121.09913220299298,
+            14.572847791771487
+          ],
+          [
+            121.0991868672641,
+            14.572829638659282
+          ]
+        ]
+      ]
+    },
+    "flights": [
+      {
+        "kind": "steps",
+        "bounds": [
+          121.0991351045876,
+          14.572846768697763,
+          121.09917752704185,
+          14.57289772588354
+        ],
+        "steps": 8,
+        "direction": "south",
+        "start_step": 1,
+        "start_height": 0.0,
+        "target_height": 1.75
+      },
+      {
+        "kind": "landing",
+        "bounds": [
+          121.09913220299298,
+          14.572829638659282,
+          121.09918976885871,
+          14.572855846691624
+        ],
+        "step_number": 9,
+        "height": 1.75
+      },
+      {
+        "kind": "steps",
+        "bounds": [
+          121.09916244105266,
+          14.57283769357942,
+          121.0992048548479,
+          14.572888647889679
+        ],
+        "steps": 8,
+        "direction": "north",
+        "start_step": 10,
+        "start_height": 1.75,
+        "target_height": 3.5
+      }
+    ]
+  }
+]

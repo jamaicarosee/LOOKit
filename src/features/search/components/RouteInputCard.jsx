@@ -1,8 +1,8 @@
 import React from 'react';
-import { ArrowUpDown, MapPin, X } from 'lucide-react';
+import { ArrowUpDown, MapPin, X, LocateFixed } from 'lucide-react';
 import { COLORS } from '../../navigation/constants';
 
-function Field({ value, onChange, onFocus, onKeyDown, placeholder, label, disabled, onClear, listId, activeId, expanded }) {
+function Field({ value, onChange, onFocus, onKeyDown, placeholder, label, disabled, onClear, listId, activeId, expanded, onLocate, locating }) {
   return (
     <div className="relative">
       <input
@@ -20,15 +20,16 @@ function Field({ value, onChange, onFocus, onKeyDown, placeholder, label, disabl
         aria-activedescendant={activeId}
         aria-autocomplete="list"
         autoComplete="off"
-        className="w-full h-10 pl-3.5 pr-9 rounded-xl bg-[#E5EEF7] text-xs font-medium text-gray-800 placeholder-[#607289] focus:bg-[#DBE7F3] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2545] disabled:opacity-70 disabled:cursor-not-allowed transition-colors"
+        className={`${onLocate ? 'pr-20' : 'pr-9'} w-full h-10 pl-3.5 rounded-xl bg-[#E5EEF7] text-xs font-medium text-gray-800 placeholder-[#607289] focus:bg-[#DBE7F3] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2545] disabled:opacity-70 disabled:cursor-not-allowed transition-colors`}
       />
+      {onLocate && <button type="button" title="Use my current location" aria-label="Use my current location" aria-expanded={!!locating} onClick={onLocate} className="absolute right-1 top-1 w-8 h-8 rounded-full flex items-center justify-center text-[#0B2545] focus-visible:ring-2"><LocateFixed size={18}/></button>}
       {value && !disabled && (
         <button
           type="button"
           onMouseDown={(e) => e.preventDefault()}
           onClick={onClear}
           aria-label={`Clear ${label.toLowerCase()}`}
-          className="absolute right-1 top-1 w-8 h-8 rounded-full flex items-center justify-center text-[#4A5568] active:scale-95 transition"
+          className={`${onLocate ? 'right-10' : 'right-1'} absolute top-1 w-8 h-8 rounded-full flex items-center justify-center text-[#4A5568] active:scale-95 transition`}
         >
           <X className="w-4 h-4 stroke-[2.2]" />
         </button>
@@ -38,7 +39,7 @@ function Field({ value, onChange, onFocus, onKeyDown, placeholder, label, disabl
 }
 
 // From / To inputs with the gold dot -> dotted line -> pin connector and the swap button
-export default function RouteInputCard({ inputs, activeField, setActiveField, onKeyDown, highlightedId, listboxId, listOpen }) {
+export default function RouteInputCard({ inputs, activeField, setActiveField, onKeyDown, highlightedId, listboxId, listOpen, onLocate, locating }) {
   const { fromText, toText, setFromText, setToText, emergency, selectFrom, selectTo, swap } = inputs;
   const toValue = emergency ? 'Nearest emergency exit (automatic)' : toText;
 
@@ -53,6 +54,8 @@ export default function RouteInputCard({ inputs, activeField, setActiveField, on
 
       <div className="flex-1 flex flex-col gap-2 min-w-0">
         <Field
+          onLocate={onLocate}
+          locating={locating}
           value={fromText}
           onChange={setFromText}
           onFocus={() => setActiveField('from')}

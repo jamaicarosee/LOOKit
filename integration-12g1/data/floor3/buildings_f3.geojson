@@ -1,0 +1,2161 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 1,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-MAE-E301",
+        "label": "E301",
+        "name": "E301",
+        "full_name": "Room E301 Lecture Hall",
+        "building": "M.A.E Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#E67E22",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09978818290537,
+              14.57262995154952
+            ],
+            [
+              121.09980617048917,
+              14.57267988566157
+            ],
+            [
+              121.09974507258057,
+              14.572700175279772
+            ],
+            [
+              121.09972708499677,
+              14.572650241167722
+            ],
+            [
+              121.09978818290537,
+              14.57262995154952
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 2,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-MAE-E302",
+        "label": "E302",
+        "name": "E302",
+        "full_name": "Room E302 Lecture Hall",
+        "building": "M.A.E Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#E67E22",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09972708499677,
+              14.572650241167722
+            ],
+            [
+              121.09974507258057,
+              14.572700175279772
+            ],
+            [
+              121.09968397467198,
+              14.572720464897975
+            ],
+            [
+              121.09966598708817,
+              14.572670530785924
+            ],
+            [
+              121.09972708499677,
+              14.572650241167722
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 3,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-MAE-E303",
+        "label": "E303",
+        "name": "E303",
+        "full_name": "Room E303 Lecture Hall",
+        "building": "M.A.E Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#E67E22",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09966598708817,
+              14.572670530785924
+            ],
+            [
+              121.09968397467198,
+              14.572720464897975
+            ],
+            [
+              121.09962288542238,
+              14.572740751640666
+            ],
+            [
+              121.09960489783857,
+              14.572690817528615
+            ],
+            [
+              121.09966598708817,
+              14.572670530785924
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-MAE-E304",
+        "label": "E304",
+        "name": "E304",
+        "full_name": "Room E304 Lecture Hall",
+        "building": "M.A.E Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#E67E22",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09960489783857,
+              14.572690817528615
+            ],
+            [
+              121.09962288542238,
+              14.572740751640666
+            ],
+            [
+              121.09956178751378,
+              14.572761041258868
+            ],
+            [
+              121.09954379992998,
+              14.572711107146818
+            ],
+            [
+              121.09960489783857,
+              14.572690817528615
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 5,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-MAE-E305",
+        "label": "E305",
+        "name": "E305",
+        "full_name": "Room E305 Lecture Hall",
+        "building": "M.A.E Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#E67E22",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09954379992998,
+              14.572711107146818
+            ],
+            [
+              121.09956178751378,
+              14.572761041258868
+            ],
+            [
+              121.09950068960518,
+              14.57278133087707
+            ],
+            [
+              121.09948270202138,
+              14.57273139676502
+            ],
+            [
+              121.09954379992998,
+              14.572711107146818
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 6,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-MAE-E306",
+        "label": "E306",
+        "name": "E306",
+        "full_name": "Room E306 Lecture Hall",
+        "building": "M.A.E Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#E67E22",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09948270202138,
+              14.57273139676502
+            ],
+            [
+              121.09950068960518,
+              14.57278133087707
+            ],
+            [
+              121.09943959169657,
+              14.572801620495277
+            ],
+            [
+              121.09942160411276,
+              14.572751686383226
+            ],
+            [
+              121.09948270202138,
+              14.57273139676502
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-MAE-ICSFAC",
+        "label": "ICS FACULTY ROOM",
+        "name": "ICS FACULTY ROOM",
+        "full_name": "Institute of Computer Studies Faculty Room",
+        "building": "M.A.E Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#E67E22",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09942160411276,
+              14.572751686383226
+            ],
+            [
+              121.09943959169657,
+              14.572801620495277
+            ],
+            [
+              121.09929810362593,
+              14.572848606374162
+            ],
+            [
+              121.09928011604212,
+              14.572798672262111
+            ],
+            [
+              121.09942160411276,
+              14.572751686383226
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 8,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-MAE-FACCR1",
+        "label": "FACULTY CR 1",
+        "name": "FACULTY CR 1",
+        "full_name": "MAE Faculty Restroom 1",
+        "building": "M.A.E Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#E67E22",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09928011604212,
+              14.572798672262111
+            ],
+            [
+              121.09929810362593,
+              14.572848606374162
+            ],
+            [
+              121.09927559888322,
+              14.572856079831887
+            ],
+            [
+              121.09925761129942,
+              14.572806145719836
+            ],
+            [
+              121.09928011604212,
+              14.572798672262111
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 9,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-MAE-FACCR2",
+        "label": "FACULTY CR 2",
+        "name": "FACULTY CR 2",
+        "full_name": "MAE Faculty Restroom 2",
+        "building": "M.A.E Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#E67E22",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09925761129942,
+              14.572806145719836
+            ],
+            [
+              121.09927559888322,
+              14.572856079831887
+            ],
+            [
+              121.09925308548154,
+              14.572863556165126
+            ],
+            [
+              121.09923509789773,
+              14.572813622053076
+            ],
+            [
+              121.09925761129942,
+              14.572806145719836
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 10,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-MAE-MCR",
+        "label": "MALE CR",
+        "name": "MALE CR",
+        "full_name": "MAE Male Restroom",
+        "building": "M.A.E Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#E67E22",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09923509789773,
+              14.572813622053076
+            ],
+            [
+              121.09925308548154,
+              14.572863556165126
+            ],
+            [
+              121.09922897016472,
+              14.572871564468228
+            ],
+            [
+              121.09921098258091,
+              14.572821630356177
+            ],
+            [
+              121.09923509789773,
+              14.572813622053076
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 11,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-MAE-FCR",
+        "label": "MAE FEMALE CR",
+        "name": "MAE FEMALE CR",
+        "full_name": "MAE Female Restroom",
+        "building": "M.A.E Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#E67E22",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09921098258091,
+              14.572821630356177
+            ],
+            [
+              121.09922897016472,
+              14.572871564468228
+            ],
+            [
+              121.0992048548479,
+              14.572879572771335
+            ],
+            [
+              121.0991868672641,
+              14.572829638659282
+            ],
+            [
+              121.09921098258091,
+              14.572821630356177
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 12,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-JAV-301",
+        "label": "301",
+        "name": "301",
+        "full_name": "Room 301 Lecture Hall",
+        "building": "Javier Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#F1C40F",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.10000057087613,
+              14.572965932969717
+            ],
+            [
+              121.10002379294028,
+              14.573035019871307
+            ],
+            [
+              121.09994638278512,
+              14.57305898493048
+            ],
+            [
+              121.09992316072096,
+              14.57298989802889
+            ],
+            [
+              121.10000057087613,
+              14.572965932969717
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 13,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-JAV-302",
+        "label": "302",
+        "name": "302",
+        "full_name": "Room 302 Lecture Hall",
+        "building": "Javier Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#F1C40F",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09997735097599,
+              14.572896852506194
+            ],
+            [
+              121.10000057087613,
+              14.572965932969717
+            ],
+            [
+              121.09992316072096,
+              14.57298989802889
+            ],
+            [
+              121.09989994082082,
+              14.572920817565366
+            ],
+            [
+              121.09997735097599,
+              14.572896852506194
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-JAV-303",
+        "label": "303",
+        "name": "303",
+        "full_name": "Room 303 Lecture Hall",
+        "building": "Javier Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#F1C40F",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09996146276472,
+              14.572849584215122
+            ],
+            [
+              121.09997735097599,
+              14.572896852506194
+            ],
+            [
+              121.09987918883058,
+              14.572927242079993
+            ],
+            [
+              121.09986330061932,
+              14.572879973788922
+            ],
+            [
+              121.09996146276472,
+              14.572849584215122
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 15,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-JAV-304",
+        "label": "304",
+        "name": "304",
+        "full_name": "Room 304 Lecture Hall",
+        "building": "Javier Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#F1C40F",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.0998609289633,
+              14.572880708019163
+            ],
+            [
+              121.09987681717456,
+              14.572927976310234
+            ],
+            [
+              121.0998288608946,
+              14.572942822877645
+            ],
+            [
+              121.09981297268334,
+              14.572895554586573
+            ],
+            [
+              121.0998609289633,
+              14.572880708019163
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 16,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-JAV-305",
+        "label": "305",
+        "name": "305",
+        "full_name": "Room 305 Lecture Hall",
+        "building": "Javier Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#F1C40F",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09981297268334,
+              14.572895554586573
+            ],
+            [
+              121.0998288608946,
+              14.572942822877645
+            ],
+            [
+              121.0997577809684,
+              14.572964828189917
+            ],
+            [
+              121.09974189275714,
+              14.572917559898846
+            ],
+            [
+              121.09981297268334,
+              14.572895554586573
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 17,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-JAV-306",
+        "label": "306",
+        "name": "306",
+        "full_name": "Room 306 Lecture Hall",
+        "building": "Javier Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#F1C40F",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09974189275714,
+              14.572917559898846
+            ],
+            [
+              121.0997577809684,
+              14.572964828189917
+            ],
+            [
+              121.09968670104219,
+              14.572986833502192
+            ],
+            [
+              121.09967081283094,
+              14.57293956521112
+            ],
+            [
+              121.09974189275714,
+              14.572917559898846
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-JAV-307",
+        "label": "307",
+        "name": "307",
+        "full_name": "Room 307 Lecture Hall",
+        "building": "Javier Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#F1C40F",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09967081283094,
+              14.57293956521112
+            ],
+            [
+              121.09968670104219,
+              14.572986833502192
+            ],
+            [
+              121.09961562111597,
+              14.57300883881447
+            ],
+            [
+              121.09959973290471,
+              14.572961570523399
+            ],
+            [
+              121.09967081283094,
+              14.57293956521112
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-JAV-308",
+        "label": "308",
+        "name": "308",
+        "full_name": "Room 308 Lecture Hall",
+        "building": "Javier Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#F1C40F",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09959973290471,
+              14.572961570523399
+            ],
+            [
+              121.09961562111597,
+              14.57300883881447
+            ],
+            [
+              121.09954454990908,
+              14.57303084142737
+            ],
+            [
+              121.09952866169782,
+              14.572983573136298
+            ],
+            [
+              121.09959973290471,
+              14.572961570523399
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-JAV-309",
+        "label": "309",
+        "name": "309",
+        "full_name": "Room 309 Central Lecture Hall",
+        "building": "Javier Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#F1C40F",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09952866169782,
+              14.572983573136298
+            ],
+            [
+              121.09954454990908,
+              14.57303084142737
+            ],
+            [
+              121.09943722375455,
+              14.57306406804523
+            ],
+            [
+              121.09942133554328,
+              14.573016799754159
+            ],
+            [
+              121.09952866169782,
+              14.572983573136298
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-JAV-310",
+        "label": "310",
+        "name": "310",
+        "full_name": "Room 310 Lecture Hall",
+        "building": "Javier Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#F1C40F",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09942133554328,
+              14.573016799754159
+            ],
+            [
+              121.09943722375455,
+              14.57306406804523
+            ],
+            [
+              121.09937212528435,
+              14.573084221585642
+            ],
+            [
+              121.09935623707308,
+              14.57303695329457
+            ],
+            [
+              121.09942133554328,
+              14.573016799754159
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 22,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-JAV-311",
+        "label": "311",
+        "name": "311",
+        "full_name": "Room 311 Lecture Hall",
+        "building": "Javier Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#F1C40F",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09935623707308,
+              14.57303695329457
+            ],
+            [
+              121.09937212528435,
+              14.573084221585642
+            ],
+            [
+              121.09930702681415,
+              14.573104375126054
+            ],
+            [
+              121.09929113860288,
+              14.573057106834982
+            ],
+            [
+              121.09935623707308,
+              14.57303695329457
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 23,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-JAV-312",
+        "label": "312",
+        "name": "312",
+        "full_name": "Room 312 Lecture Hall",
+        "building": "Javier Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#F1C40F",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09929113860288,
+              14.573057106834982
+            ],
+            [
+              121.09930702681415,
+              14.573104375126054
+            ],
+            [
+              121.09924193706327,
+              14.57312452596709
+            ],
+            [
+              121.099226048852,
+              14.573077257676019
+            ],
+            [
+              121.09929113860288,
+              14.573057106834982
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 24,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-JAV-313",
+        "label": "313",
+        "name": "313",
+        "full_name": "Room 313 Lecture Hall",
+        "building": "Javier Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#F1C40F",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.099226048852,
+              14.573077257676019
+            ],
+            [
+              121.09924193706327,
+              14.57312452596709
+            ],
+            [
+              121.09917683859307,
+              14.573144679507504
+            ],
+            [
+              121.0991609503818,
+              14.573097411216432
+            ],
+            [
+              121.099226048852,
+              14.573077257676019
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 25,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-JAV-314",
+        "label": "314",
+        "name": "314",
+        "full_name": "Room 314 Lecture Hall",
+        "building": "Javier Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#F1C40F",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.0991609503818,
+              14.573097411216432
+            ],
+            [
+              121.09917683859307,
+              14.573144679507504
+            ],
+            [
+              121.09911174012285,
+              14.573164833047919
+            ],
+            [
+              121.0990958519116,
+              14.573117564756847
+            ],
+            [
+              121.0991609503818,
+              14.573097411216432
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 26,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-JAV-315",
+        "label": "315",
+        "name": "315",
+        "full_name": "Room 315 Lecture Hall",
+        "building": "Javier Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#F1C40F",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.0990958519116,
+              14.573117564756847
+            ],
+            [
+              121.09911174012285,
+              14.573164833047919
+            ],
+            [
+              121.09906976529892,
+              14.573177827843462
+            ],
+            [
+              121.09905387708766,
+              14.573130559552391
+            ],
+            [
+              121.0990958519116,
+              14.573117564756847
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 27,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-JAV-316",
+        "label": "316",
+        "name": "316",
+        "full_name": "Room 316 Lecture Hall",
+        "building": "Javier Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#F1C40F",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09905150543162,
+              14.573131293782637
+            ],
+            [
+              121.09906739364288,
+              14.573178562073709
+            ],
+            [
+              121.09896923149749,
+              14.573208951647503
+            ],
+            [
+              121.09895334328623,
+              14.573161683356432
+            ],
+            [
+              121.09905150543162,
+              14.573131293782637
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 28,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-JAV-317",
+        "label": "317",
+        "name": "317",
+        "full_name": "Room 317 Lecture Hall",
+        "building": "Javier Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#F1C40F",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09904664165265,
+              14.57318498658833
+            ],
+            [
+              121.09906986155279,
+              14.573254067051854
+            ],
+            [
+              121.09899245139762,
+              14.573278032111027
+            ],
+            [
+              121.09896923149749,
+              14.573208951647503
+            ],
+            [
+              121.09904664165265,
+              14.57318498658833
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 29,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-JAV-318",
+        "label": "318",
+        "name": "318",
+        "full_name": "Room 318 Lecture Hall",
+        "building": "Javier Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#F1C40F",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09906986155279,
+              14.573254067051854
+            ],
+            [
+              121.09909308361695,
+              14.573323153953444
+            ],
+            [
+              121.09901567346178,
+              14.573347119012617
+            ],
+            [
+              121.09899245139762,
+              14.573278032111027
+            ],
+            [
+              121.09906986155279,
+              14.573254067051854
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 30,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-JAV-ELEC-RM",
+        "label": "ELEC.",
+        "name": "ELECTRICAL ROOM",
+        "full_name": "Javier Electrical Room (West Core)",
+        "building": "Javier Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#F1C40F",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch",
+        "label_rotate": -90
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09956837280475,
+              14.573073648795049
+            ],
+            [
+              121.09958094790632,
+              14.573111060404885
+            ],
+            [
+              121.09956881932716,
+              14.57311481523675
+            ],
+            [
+              121.0995562442256,
+              14.573077403626913
+            ],
+            [
+              121.09956837280475,
+              14.573073648795049
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 31,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-JAV-FR",
+        "label": "FEMALE C.R.",
+        "name": "JAVIER FEMALE RESTROOM",
+        "full_name": "Female Restroom (Central Core)",
+        "building": "Javier Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#F1C40F",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch",
+        "label_rotate": -90
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09955423006184,
+              14.573078027182744
+            ],
+            [
+              121.0995668051634,
+              14.57311543879258
+            ],
+            [
+              121.09955467658423,
+              14.573119193624448
+            ],
+            [
+              121.09954210148267,
+              14.573081782014613
+            ],
+            [
+              121.09955423006184,
+              14.573078027182744
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 32,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-JAV-STOCK1",
+        "label": "STOCK 1",
+        "name": "STOCKROOM 1",
+        "full_name": "Stockroom (West Central Core)",
+        "building": "Javier Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#F1C40F",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch",
+        "label_rotate": -90
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09954008731891,
+              14.573082405570444
+            ],
+            [
+              121.09955266242046,
+              14.57311981718028
+            ],
+            [
+              121.0995405338413,
+              14.573123572012145
+            ],
+            [
+              121.09952795873976,
+              14.573086160402308
+            ],
+            [
+              121.09954008731891,
+              14.573082405570444
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 33,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-JAV-STOCK2",
+        "label": "STOCK 2",
+        "name": "STOCKROOM 2",
+        "full_name": "Stockroom (East Central Core)",
+        "building": "Javier Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#F1C40F",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch",
+        "label_rotate": -90
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09944917093145,
+              14.573110551962873
+            ],
+            [
+              121.09946174603301,
+              14.573147963572708
+            ],
+            [
+              121.09944961745384,
+              14.573151718404578
+            ],
+            [
+              121.09943704235228,
+              14.573114306794741
+            ],
+            [
+              121.09944917093145,
+              14.573110551962873
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 34,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-JAV-MR",
+        "label": "MALE C.R.",
+        "name": "MALE RESTROOM",
+        "full_name": "Male Restroom (Central Core)",
+        "building": "Javier Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#F1C40F",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch",
+        "label_rotate": -90
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09943502818852,
+              14.573114930350572
+            ],
+            [
+              121.09944760329009,
+              14.573152341960409
+            ],
+            [
+              121.09943547471092,
+              14.573156096792273
+            ],
+            [
+              121.09942289960937,
+              14.573118685182436
+            ],
+            [
+              121.09943502818852,
+              14.573114930350572
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 35,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-JAV-ELEC-OFF",
+        "label": "ELEC. OFF.",
+        "name": "ELECTRICAL OFFICE",
+        "full_name": "Electrical Office (East Core)",
+        "building": "Javier Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#F1C40F",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch",
+        "label_rotate": -90
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09942088544561,
+              14.573119308738267
+            ],
+            [
+              121.09943346054716,
+              14.573156720348104
+            ],
+            [
+              121.09942133196799,
+              14.573160475179971
+            ],
+            [
+              121.09940875686644,
+              14.573123063570135
+            ],
+            [
+              121.09942088544561,
+              14.573119308738267
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 36,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-CED-301",
+        "label": "PCED 301",
+        "name": "PCED 301",
+        "full_name": "PCED Room 301 Instructional Hall",
+        "building": "CED Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#2980B9",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09912891817024,
+              14.57285148568923
+            ],
+            [
+              121.09914679965665,
+              14.572904414962702
+            ],
+            [
+              121.09908078715377,
+              14.572922851318046
+            ],
+            [
+              121.09906290566735,
+              14.572869922044573
+            ],
+            [
+              121.09912891817024,
+              14.57285148568923
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 37,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-CED-302",
+        "label": "PCED 302",
+        "name": "PCED 302",
+        "full_name": "PCED Room 302 Instructional Hall",
+        "building": "CED Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#2980B9",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09906290566735,
+              14.572869922044573
+            ],
+            [
+              121.09908078715377,
+              14.572922851318046
+            ],
+            [
+              121.09901478384097,
+              14.572941285106724
+            ],
+            [
+              121.09899690235456,
+              14.572888355833252
+            ],
+            [
+              121.09906290566735,
+              14.572869922044573
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 38,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-CED-303",
+        "label": "PCED 303",
+        "name": "PCED 303",
+        "full_name": "PCED Room 303 Instructional Hall",
+        "building": "CED Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#2980B9",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09899690235456,
+              14.572888355833252
+            ],
+            [
+              121.09901478384097,
+              14.572941285106724
+            ],
+            [
+              121.09894877133807,
+              14.572959721462068
+            ],
+            [
+              121.09893088985167,
+              14.572906792188595
+            ],
+            [
+              121.09899690235456,
+              14.572888355833252
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 39,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-CED-FREST",
+        "label": "FEMALE RESTROOM",
+        "name": "CED FEMALE RESTROOM",
+        "full_name": "CED Female Restroom",
+        "building": "CED Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#2980B9",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09915761161653,
+              14.572936418408496
+            ],
+            [
+              121.09916481886111,
+              14.572957751882168
+            ],
+            [
+              121.0991340136391,
+              14.572966355343551
+            ],
+            [
+              121.09912680639452,
+              14.572945021869879
+            ],
+            [
+              121.09915761161653,
+              14.572936418408496
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 40,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-CAS-FCR",
+        "label": "CAS FEMALE CR",
+        "name": "CAS FEMALE CR",
+        "full_name": "CAS Female Restroom",
+        "building": "CAS Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#27AE60",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09887051052017,
+              14.5729477965689
+            ],
+            [
+              121.09888334900752,
+              14.572984674485998
+            ],
+            [
+              121.09885818381414,
+              14.57299274736744
+            ],
+            [
+              121.0988453453268,
+              14.572955869450343
+            ],
+            [
+              121.09887051052017,
+              14.5729477965689
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 41,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-CAS-301",
+        "label": "PCASMAB 301",
+        "name": "PCASMAB 301",
+        "full_name": "PCASMAB Room 301 Instructional Room",
+        "building": "CAS Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#27AE60",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.0989085142009,
+              14.572976601604555
+            ],
+            [
+              121.09892382076906,
+              14.573020568961176
+            ],
+            [
+              121.09887349038232,
+              14.573036714724061
+            ],
+            [
+              121.09885818381414,
+              14.57299274736744
+            ],
+            [
+              121.0989085142009,
+              14.572976601604555
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 42,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-CAS-302",
+        "label": "PCASMAB 302",
+        "name": "PCASMAB 302",
+        "full_name": "PCASMAB Room 302 Instructional Room",
+        "building": "CAS Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#27AE60",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09892382076906,
+              14.573020568961176
+            ],
+            [
+              121.0989391295708,
+              14.573064542733581
+            ],
+            [
+              121.09888879918404,
+              14.573080688496466
+            ],
+            [
+              121.09887349038232,
+              14.573036714724061
+            ],
+            [
+              121.09892382076906,
+              14.573020568961176
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 43,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 3,
+        "level": "3",
+        "type": "room",
+        "code": "F3-CAS-303",
+        "label": "PCASMAB 303",
+        "name": "PCASMAB 303",
+        "full_name": "PCASMAB Room 303 Instructional Room",
+        "building": "CAS Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#27AE60",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.0989391295708,
+              14.573064542733581
+            ],
+            [
+              121.09895492975512,
+              14.573109927978107
+            ],
+            [
+              121.09890459936837,
+              14.573126073740994
+            ],
+            [
+              121.09888879918404,
+              14.573080688496466
+            ],
+            [
+              121.0989391295708,
+              14.573064542733581
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

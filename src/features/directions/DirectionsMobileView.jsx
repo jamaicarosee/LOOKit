@@ -18,6 +18,7 @@ export default function DirectionsMobileView({
   onBack,
   onStart,
   onPickDestination,
+  onGps,
   onNavSelect,
   onProfileClick,
   isAuthenticated = false,
@@ -114,6 +115,7 @@ export default function DirectionsMobileView({
       inputs={inputs}
       onBack={onBack}
       onStart={onStart}
+      onGps={onGps}
       isLoading={status === 'loading'}
     />
   );

@@ -7,6 +7,11 @@
 //   4. Javier Building fallback
 
 import { getAll } from '../../navigation/services/locationService';
+import { CALIBRATED_12G2_PREVIEW } from '../../navigation/services/dataService';
+import {
+  buildLocationIdentityIndex,
+  resolveLocationIdentity
+} from '../../navigation/services/locationIdentity.mjs';
 
 export const OFFICE_ROOMS = {
   'Office of the Chancellor': 'F2-JAV-OFCHAN',
@@ -80,8 +85,87 @@ export function getLocationRef(staff) {
   return { kind: 'building', building: FALLBACK_BUILDING };
 }
 
+// 12G.4.5C.1: verified staff office resolution.
+export function resolveVerifiedStaffOffice(staff, locations) {
+  const unavailable = reason => ({
+    loc: null,
+    kind: 'office',
+    exact: false,
+    filterId: undefined,
+    reason
+  });
+
+  if (!staff || typeof staff !== 'object') {
+    return unavailable('invalid_staff');
+  }
+
+  const identifiers = [
+    staff.officeLocationId,
+    staff.office_location_id,
+    staff.room_code
+  ].filter(value =>
+    value !== null &&
+    value !== undefined &&
+    value !== ''
+  );
+
+  if (!identifiers.length) {
+    return unavailable('unassigned_office');
+  }
+
+  // Do not use an unverified or mismatched location index.
+  if (
+    !Array.isArray(locations) ||
+    !locations.length ||
+    !locations.every(loc =>
+      Array.isArray(loc.aliases) &&
+      Object.hasOwn(loc, 'dbId')
+    )
+  ) {
+    return unavailable('unverified_location_index');
+  }
+
+  const index = buildLocationIdentityIndex(locations);
+
+  const resolved = identifiers.map(value =>
+    resolveLocationIdentity(value, index)
+  );
+
+  if (resolved.some(loc => !loc)) {
+    return unavailable('unknown_office_identity');
+  }
+
+  const loc = resolved[0];
+
+  if (resolved.some(hit => hit.id !== loc.id)) {
+    return unavailable('conflicting_office_identity');
+  }
+
+  if (loc.type !== 'room') {
+    return unavailable('invalid_office_type');
+  }
+
+  if (
+    !Number.isSafeInteger(loc.dbId) ||
+    loc.dbId <= 0
+  ) {
+    return unavailable('unassigned_database_identity');
+  }
+
+  return {
+    loc,
+    kind: 'office',
+    exact: true,
+    filterId: BUILDING_FILTER[loc.building]
+  };
+}
+
 export async function resolveStaffLocation(staff) {
   const all = await getAll();
+
+  if (CALIBRATED_12G2_PREVIEW) {
+    return resolveVerifiedStaffOffice(staff, all);
+  }
   const ref = getLocationRef(staff);
 
   let kind = ref.kind;

@@ -2,7 +2,7 @@
 
 import { apiClient } from '../../../services/apiClient';
 import { USE_REMOTE_ROUTING } from '../constants';
-import { fetchCampusData } from './dataService';
+import { fetchCampusData, CALIBRATED_12G2_PREVIEW } from './dataService';
 import {
   buildGraph,
   shortestPath,
@@ -41,6 +41,12 @@ function inferBuildingName(s) {
 function getBuildingPwdRamps(graph, building) {
   if (!building) return [];
   const norm = inferBuildingName(building) || building;
+  // Match the actual calibrated M.A.E ramp spans, not legacy approach names.
+  if (graph.calibrated12g2 && norm === 'M.A.E Building') {
+    return graph.edges.filter(e => e.kind === 'ramp' && e.floor === 1 &&
+      (!e.floorTo || e.floorTo === 1) && !e.virtual &&
+      e.building === norm && e.pwdAllowed === true && e.a !== e.b);
+  }
   return graph.edges.filter((e) => {
     if (!isPwdRampEdge(e) || (e.floor || 1) !== 1 || e.floorTo || e.virtual) return false;
     const eb = inferBuildingName(e.building) || e.building || inferBuildingName(e.name);
@@ -71,6 +77,10 @@ export function preloadRoutingGraph() {
 
 function resolveNodes(graph, loc) {
   const floor = loc.floor || 1;
+  if (graph.calibrated12g2 && ['gate:Gate 1', 'gate:Gate 1 Exit'].includes(loc.id)) {
+    const pin = graph.tags.get(`anchor:${loc.id}`);
+    return { ids: pin === undefined ? [] : [pin], exact: pin !== undefined };
+  }
   if (loc.type === 'building' || loc.type === 'parking') {
     const pin = graph.tags.get(`anchor:${loc.id}`);
     if (pin !== undefined) return { ids: [pin], exact: true };
@@ -78,6 +88,7 @@ function resolveNodes(graph, loc) {
   if (loc.type === 'room') {
     const own = graph.tags.get(`room:${loc.id}`) ?? (loc.code ? graph.tags.get(`room:${loc.code}`) : undefined);
     if (own !== undefined) return { ids: [own], exact: true };
+    if (graph.calibrated12g2) return { ids: [], exact: false };
     const coord = loc.coordinates || loc.coordinate;
     if (Array.isArray(coord)) {
       const snap = attachPoint(graph, coord, { floor, maxSnapM: 25 });
@@ -105,6 +116,10 @@ const JAVIER_AREA = new Set([JAVIER_BUILDING, 'Gymnasium', 'Garden']);
 const inJavier = (loc) => JAVIER_AREA.has(loc?.building);
 
 function findPath(graph, from, to, emergency, sources, targets, mode) {
+  // V4: use the eligible authored network, never force a ramp by building name.
+  if (graph.calibrated12g2 && (mode.avoidStairs || mode.preferRamps)) {
+    return shortestPath(graph, sources, targets, mode);
+  }
   const lobby = graph.tags.get(JAVIER_LOBBY_TAG);
   const sameBuildingAndFloor =
     from?.building &&
@@ -204,10 +219,20 @@ function pwdStayRoute({ graph, buildingAt, raw, from, to, srcIds, warnings }) {
 }
 
 async function getLocalRoute(from, to, options) {
-  const base = await getGraph();
+  return calculateLocalRoute(await getGraph(), from, to, options);
+}
+
+// Pure route calculation shared by the app and offline compatibility validator.
+export function calculateLocalRoute(base, from, to, options, includeAlternatives = true) {
   const { buildingAt, raw } = base;
   const { graph } = base;
   const { emergency = false, pwd = false } = options;
+  if (graph.calibrated12g2) {
+    from = graph.calibratedLocations.get(from?.id);
+    to = emergency ? null : graph.calibratedLocations.get(to?.id);
+    if (!from || (!emergency && !to)) return null;
+    if (pwd && ((from.floor || 1) !== 1 || (to && (to.floor || 1) !== 1))) return null;
+  }
   const warnings = [];
 
   const src = resolveNodes(graph, from);
@@ -219,6 +244,7 @@ async function getLocalRoute(from, to, options) {
   if (emergency) {
     exits = EMERGENCY_EXITS.map((name) => {
       const f = (raw.site?.features || []).find((x) => x.properties.name === name);
+      if (graph.calibrated12g2 && name === 'Gate 1') return { name: 'Gate 1 Exit', ids: [graph.tags.get('anchor:gate:Gate 1 Exit')] };
       return { name, ids: f ? nodesNearGeometry(graph, f.geometry, { slack: 0.5 }) : [] };
     });
     targets = exits.flatMap((e) => e.ids);
@@ -386,7 +412,7 @@ async function getLocalRoute(from, to, options) {
   }
 
   const named = new Map([...graph.tags].filter(([t]) => t.startsWith('node:')).map(([t, id]) => [id, t.slice(5)]));
-  const alternatives = !pwd && !emergency && to ? alternativePaths(path, (excludedEdge) => {
+  const alternatives = includeAlternatives && !pwd && !emergency && to ? alternativePaths(path, (excludedEdge) => {
     const restricted = { ...mode, excludedEdge };
     const lobby = graph.tags.get(JAVIER_LOBBY_TAG);
     const start = [path.nodeIds[0]], end = [path.target];
@@ -441,13 +467,13 @@ export async function getRoute(fromLocation, toLocation, options = {}) {
 
   // Option A: Offline serves previously cached routes only; block brand-new route searches
   if (isOffline) {
-    const cached = getCachedRoute(fromLocation, toLocation, options);
+    const cached = getCachedRoute(fromLocation, toLocation, options, CALIBRATED_12G2_PREVIEW);
     if (cached) return cached;
     throw new OfflineRouteError();
   }
 
   let route = null;
-  if (!USE_REMOTE_ROUTING) {
+  if (CALIBRATED_12G2_PREVIEW || !USE_REMOTE_ROUTING) {
     route = await getLocalRoute(fromLocation, toLocation, options);
   } else {
     try {
@@ -459,7 +485,7 @@ export async function getRoute(fromLocation, toLocation, options = {}) {
   }
 
   if (route) {
-    saveCachedRoute(fromLocation, toLocation, options, route);
+    saveCachedRoute(fromLocation, toLocation, options, route, CALIBRATED_12G2_PREVIEW);
   }
 
   return route;

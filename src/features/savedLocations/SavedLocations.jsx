@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Bookmark, MapPin, Trash2 } from 'lucide-react';
 import ScreenShell from '../navigation/ScreenShell';
 import { useViewport } from '../dashboard/hooks/useViewport';
-import { getAll } from '../navigation/services/locationService';
+import { loadLocations } from '../navigation/services/locationService';
 import { listSaved, removeSaved } from './savedLocationsService';
 
 export default function SavedLocations({ userId, onBack, onExplore, onSelect, onProfileClick }) {
@@ -20,7 +20,7 @@ export default function SavedLocations({ userId, onBack, onExplore, onSelect, on
   useEffect(() => {
     let active = true;
     listSaved(userId).then(data => { if(active) setRows(data); }).catch(() => { if(active) setError('Could not load saved locations.'); }).finally(() => { if(active) setLoading(false); });
-    getAll().then(data => { if(active) setLocations(new Map(data.map(l => [String(l.id || l.code), l]))); }).catch(() => { if(active) setLookupError(true); });
+    loadLocations(true).then(data => { if(active) setLocations(data.identityIndex); }).catch(() => { if(active) setLookupError(true); });
     return () => { active = false; };
   }, [userId, refresh]);
   const remove = async id => {
@@ -38,7 +38,7 @@ export default function SavedLocations({ userId, onBack, onExplore, onSelect, on
         <p className="text-sm text-[#607289] mt-1 mb-5">Your bookmarked campus places.</p>
         {(error || lookupError) && <div role="alert" className="rounded-xl bg-white p-3 mb-3 text-sm text-red-700">{error || 'Location details are unavailable. Your bookmarks are retained.'} <button disabled={busy !== null} className="underline font-bold" onClick={() => {setError('');setLookupError(false);setLoading(true);setRefresh(x=>x+1);}}>Retry</button></div>}
         {loading ? <p role="status">Loading saved locations…</p> : !rows.length && !error ? <div className="rounded-2xl bg-white p-6 text-center"><Bookmark className="mx-auto mb-3 text-[#C9A227]"/><h2 className="font-bold">No saved locations yet</h2><p className="text-sm text-[#607289] mt-2">Search for a campus location and tap Save to find it here.</p><button onClick={onExplore} className="mt-4 rounded-xl bg-[#0B2545] px-4 py-3 text-white font-bold">Explore campus</button></div> : <div className="space-y-3">
-          {rows.map(row => { const location = locations?.get(row.location_id); return <div key={row.location_id} className="flex items-center gap-3 rounded-2xl bg-white p-3 shadow-sm">
+          {rows.map(row => { const location = locations?.get(String(row.location_id)); return <div key={row.location_id} className="flex items-center gap-3 rounded-2xl bg-white p-3 shadow-sm">
             <button type="button" disabled={!location || busy !== null} onClick={() => onSelect(location)} className="flex flex-1 min-w-0 items-center gap-3 text-left rounded-lg p-2 hover:bg-[#E5EEF7] disabled:cursor-default"><MapPin className="shrink-0 text-[#C9A227]"/><span className="min-w-0"><span className="block font-bold break-words">{location?.name || row.location_id}</span><span className="block text-xs text-[#607289]">{location ? [location.building, location.floor ? `${location.floor}F` : null, location.code].filter(Boolean).join(' · ') : locations || lookupError ? 'Location currently unavailable' : 'Loading details…'}</span></span></button>
             <button type="button" disabled={busy !== null} aria-label={`Remove ${location?.name || row.location_id}`} onClick={() => remove(row.location_id)} className="p-3 rounded-xl hover:bg-[#E5EEF7] disabled:opacity-50"><Trash2 size={18}/></button>
           </div>; })}

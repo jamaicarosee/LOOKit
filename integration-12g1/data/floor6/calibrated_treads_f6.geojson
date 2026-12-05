@@ -1,0 +1,103 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 13000,
+      "properties": {
+        "feature_type": "stairs_flat",
+        "indoor": "staircase_transit",
+        "floor_level": 6,
+        "level": "6",
+        "type": "stairs_flat",
+        "code": "STAIRS-F6-MAE-WEST",
+        "staircase_id": "STAIRS-F6-MAE-WEST",
+        "label": "DOWNSTAIRS",
+        "name": "MAE West Downstairs",
+        "full_name": "M.A.E Building West Downstairs Exit Transit (Floor 6)",
+        "building": "M.A.E Building",
+        "height": 17.6,
+        "grounded_height": 0.1,
+        "color": "#E5E8E8",
+        "outline_color": "#BDC3C7",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09984284717649,
+              14.572611798437315
+            ],
+            [
+              121.09986083476029,
+              14.572661732549365
+            ],
+            [
+              121.09980617048917,
+              14.57267988566157
+            ],
+            [
+              121.09978818290537,
+              14.57262995154952
+            ],
+            [
+              121.09984284717649,
+              14.572611798437315
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 13100,
+      "properties": {
+        "feature_type": "stairs_flat",
+        "indoor": "staircase_transit",
+        "floor_level": 6,
+        "level": "6",
+        "type": "stairs_flat",
+        "code": "STAIRS-F6-MAE-EAST",
+        "staircase_id": "STAIRS-F6-MAE-EAST",
+        "label": "DOWNSTAIRS",
+        "name": "MAE East Downstairs",
+        "full_name": "M.A.E Building East Downstairs Exit Transit (Floor 6)",
+        "building": "M.A.E Building",
+        "height": 17.6,
+        "grounded_height": 0.1,
+        "color": "#E5E8E8",
+        "outline_color": "#BDC3C7",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.0991868672641,
+              14.572829638659282
+            ],
+            [
+              121.0992048548479,
+              14.572879572771335
+            ],
+            [
+              121.09915019057678,
+              14.57289772588354
+            ],
+            [
+              121.09913220299298,
+              14.572847791771487
+            ],
+            [
+              121.0991868672641,
+              14.572829638659282
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,22 +1,13 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import { calibratedBuildAssets } from './scripts/calibrated-build-assets.mjs';
 
 // https://vite.dev/config/
 export default defineConfig({
-  build: {
-    rollupOptions: {
-      output: {
-        manualChunks(id) {
-          if (id.includes('/src/features/admin/')) {
-            return 'admin-chunk';
-          }
-        },
-      },
-    },
-  },
   plugins: [
     react(),
+    calibratedBuildAssets(),
     VitePWA({
       registerType: 'prompt',
       manifest: false,
@@ -30,8 +21,8 @@ export default defineConfig({
         // Mapbox GL bundle & GeoJSON datasets exceed Workbox's default 2MB cap
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         globPatterns: ['**/*.{js,css,html,svg,png,ico,geojson,json}'],
-        // Never precache lazy-loaded admin code for guest/student visitors
-        globIgnores: ['**/admin-chunk-*.js'],
+        // Exclude the lazy admin screen entry, not shared startup dependencies.
+        globIgnores: ['**/AdminScreen-*.js'],
         navigateFallback: '/index.html',
         cleanupOutdatedCaches: true,
         runtimeCaching: [

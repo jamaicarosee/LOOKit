@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
-import { search, getById } from '../../navigation/services/locationService';
+import { search, getById, resolveLocation } from '../../navigation/services/locationService';
+import { CALIBRATED_12G2_PREVIEW } from '../../navigation/services/dataService';
 
 const RECENT_KEY = 'lookit.recentRoutes';
 
@@ -76,6 +77,11 @@ export default function useRouteInputs({ initialFrom = null, initialTo = null } 
   const resolvePending = useCallback(async () => {
     const pick = async (loc, text) => {
       if (loc) {
+        // 12G.4.5B.3: never guess an explicit preview identity.
+        if (CALIBRATED_12G2_PREVIEW) {
+          return resolveLocation(loc).catch(() => null);
+        }
+
         if (loc.type && (loc.building || loc.geometry || loc.coordinates)) return loc;
         const hydrated = (loc.id ? await getById(loc.id).catch(() => null) : null)
           || (loc.name ? (await search(loc.name, { limit: 1 }).catch(() => []))[0] : null);

@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import mapboxgl from 'mapbox-gl';
 import { Plus, Minus, WifiOff, Compass, LocateFixed } from 'lucide-react';
-import { fetchCampusData } from '../../navigation/services/dataService';
+import { fetchRendererData } from '../../navigation/services/rendererDataService';
 import { coordsBounds, polygonCentroid, pointAlong } from '../../navigation/services/geo';
 import { MAPBOX_TOKEN, RTU_PASIG_CENTER, COLORS } from '../../navigation/constants';
 import RouteSummaryChip from './RouteSummaryChip';
 import FloorTabs from './FloorTabs';
+import GpsPreviewPanel from './GpsPreviewPanel';
 
 // Smooth shortest-angle heading updates; keep the marker below center.
 function followCamera(map, position, is3D, immediate = false) {
@@ -79,6 +80,32 @@ function dot(color, size = 16) {
   return el;
 }
 
+// 12G.3.3: right-pointing chevron image, aligned to the original directed line.
+function directionImage(color) {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 32;
+  const ctx = canvas.getContext('2d');
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(9, 6); ctx.lineTo(22, 16); ctx.lineTo(9, 26);
+  ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 10; ctx.stroke();
+  ctx.strokeStyle = color; ctx.lineWidth = 5; ctx.stroke();
+  return ctx.getImageData(0, 0, 32, 32);
+}
+function directedRouteLines(legs, floor) {
+  return { type: 'FeatureCollection', features: (legs || []).filter(l => l.floor === floor &&
+    Array.isArray(l.coords) && l.coords.length >= 2 && l.coords.every(c => Array.isArray(c) && c.length === 2 && c.every(Number.isFinite)) &&
+    l.coords.some(c => c[0] !== l.coords[0][0] || c[1] !== l.coords[0][1]))
+    .map(l => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: l.coords } })) };
+}
+function selectedDestinationPin(name) {
+  const el = pin();
+  el.firstElementChild?.firstElementChild?.setAttribute('fill', COLORS.gold);
+  const label = badge(name || 'Selected destination');
+  label.style.cssText += 'max-width:220px;white-space:normal;text-align:center;margin-bottom:3px;';
+  el.prepend(label);
+  el.style.cssText += 'display:flex;flex-direction:column;align-items:center;';
+  return el;
+}
 function pin() {
   const el = document.createElement('div');
   el.style.cssText = 'pointer-events:none;';
@@ -329,6 +356,16 @@ export function floorFeatures(data, floor) {
         }))
       : [];
 
+  // 12G.3.2: use identical approved polygons in 2D and 3D; never reslice calibrated stairs.
+  if (data?.rendererVersion === '12G.3.1') {
+    const detailedStructures = fd.calibratedTreads;
+    return {
+      rooms: normalizeCollection(fd.rooms), paths: normalizeCollection(fd.paths), detailedStructures,
+      structures: { type: 'FeatureCollection', features: detailedStructures.features.map(feature => ({
+        ...feature, properties: { ...feature.properties, type: feature.properties.type === 'pwd_ramp' ? 'ramp' : feature.properties.type },
+      })) },
+    };
+  }
   return {
     rooms: normalizeCollection(fd.rooms),
     paths: normalizeCollection(fd.paths),
@@ -381,6 +418,13 @@ export default function RouteMapPanel({
   focus,
   hasRequest,
   emptyMessage,
+  locationAssist = null,
+  locationAssistFloors = null,
+  locationAssistConfirmedFloor = 0,
+  locationAssistSimulate = null,
+  gpsMode = false,
+  gpsInitialDestination = null,
+  gpsInitialPwd = false,
   previewLocation = null,
   routeChoices = NO_CHOICES,
   selectedRouteIndex = 0,
@@ -390,6 +434,7 @@ export default function RouteMapPanel({
 }) {
   const containerRef = useRef(null);
   const mapRef = useRef(null);
+  const assistCleanupRef = useRef(null);
   const dataRef = useRef(null);
   const markersRef = useRef({ start: null, end: null, guide: null, stairs: [], gates: [], eta: [] });
   const lastFitRef = useRef('');
@@ -403,7 +448,19 @@ export default function RouteMapPanel({
     setFollowing(value);
   };
   const [is3D, setIs3D] = useState(true);
+  useEffect(()=>{if(locationAssistConfirmedFloor>0)setIs3D(false);},[locationAssistConfirmedFloor]);
   const [mapLoaded, setMapLoaded] = useState(false);
+  const simulateEnabled=!!locationAssistSimulate && import.meta.env.DEV && import.meta.env.VITE_LOOKIT_GPS_DIAGNOSTICS==='1';
+  const simulateRef=useRef(null);
+  simulateRef.current=simulateEnabled?locationAssistSimulate:null;
+  useEffect(()=>{if(simulateEnabled)setIs3D(false);},[simulateEnabled]);
+  useEffect(()=>{
+    const map=mapRef.current;
+    if(!map||!mapLoaded||!simulateEnabled)return;
+    const click=e=>{if(e.lngLat)simulateRef.current?.([e.lngLat.lng,e.lngLat.lat]);};
+    map.on('click',click);
+    return()=>{if(mapRef.current===map)map.off('click',click);};
+  },[mapLoaded,simulateEnabled]);
   const [mapError, setMapError] = useState(!MAPBOX_TOKEN);
 
   // --- Map lifecycle ---
@@ -462,7 +519,7 @@ export default function RouteMapPanel({
     map.on('load', async () => {
       try {
         map.resize();
-        const data = await fetchCampusData();
+        const data = await fetchRendererData();
         if (disposed) return;
         dataRef.current = data;
         const initialFloor = activeFloor || 1;
@@ -565,6 +622,21 @@ export default function RouteMapPanel({
           },
         });
 
+        // Only the calibrated preview receives new direction layers. Static arrows
+        // are drawn from approved one-way features, never inferred from route choices.
+        if (data.rendererVersion === '12G.3.1') {
+          map.addImage('lookit-oneway-chevron', directionImage('#475569'), { pixelRatio: 2 });
+          map.addImage('lookit-route-chevron', directionImage(COLORS.navy), { pixelRatio: 2 });
+          map.addSource('lookit-approved-directions', { type: 'geojson', data: initialFloor === 1 ? data.approvedDirectionArrows : EMPTY });
+          map.addSource('lookit-selected-directions', { type: 'geojson', data: EMPTY });
+          const layout = (image, placement) => ({ 'symbol-placement': placement, 'icon-image': image,
+            'icon-rotation-alignment': 'map', 'icon-pitch-alignment': 'map', 'icon-keep-upright': false,
+            'icon-allow-overlap': true, 'icon-ignore-placement': true, 'symbol-spacing': 48 });
+          map.addLayer({ id: 'lookit-approved-direction-arrows', type: 'symbol', source: 'lookit-approved-directions',
+            minzoom: 18, layout: { ...layout('lookit-oneway-chevron', 'line-center'), visibility: 'none' } }, 'route-casing');
+          map.addLayer({ id: 'lookit-selected-direction-arrows', type: 'symbol', source: 'lookit-selected-directions',
+            minzoom: 18, layout: layout('lookit-route-chevron', 'line') });
+        }
         setMapLoaded(true);
         map.triggerRepaint();
       } catch {
@@ -586,8 +658,9 @@ export default function RouteMapPanel({
       map.off('zoomstart', detachOnGesture);
       map.off('rotatestart', detachOnGesture);
       map.off('pitchstart', detachOnGesture);
-      map.remove();
+      assistCleanupRef.current?.();
       mapRef.current = null;
+      map.remove();
       setMapLoaded(false);
     };
   }, []);
@@ -602,6 +675,7 @@ export default function RouteMapPanel({
     map.getSource('structures')?.setData(f.structures);
     map.getSource('lookit-detailed-structures')?.setData(f.detailedStructures);
     map.getSource('site')?.setData(activeFloor === 1 && dataRef.current?.site ? dataRef.current.site : EMPTY);
+    map.getSource('lookit-approved-directions')?.setData(activeFloor === 1 ? dataRef.current.approvedDirectionArrows : EMPTY);
     markersRef.current.gates.forEach((g) => {
       g.getElement().style.display = activeFloor === 1 ? '' : 'none';
     });
@@ -631,8 +705,34 @@ export default function RouteMapPanel({
     const campusName = dest?.id?.startsWith('building:') ? dest.id.slice(9) : name;
     const facilityCodes = { 'Basketball Court': 'FAC-BASKETBALL', Gymnasium: 'FAC-GYM-COURT', Garden: 'FAC-GARDEN' };
     let match = null;
-    if (dest?.type === 'room' && dest.floor === activeFloor && dest.code) {
-      match = ['==', ['get', 'code'], dest.code];
+    if (dest?.type === 'room' && Number(dest.floor) === Number(activeFloor) && dest.code) {
+      // 12G.4.5C.4: Never highlight every room sharing a base code.
+      const rooms = floorFeatures(
+        dataRef.current,
+        activeFloor
+      ).rooms.features;
+
+      const candidates = rooms.filter(
+        f => f.properties?.code === dest.code
+      );
+
+      if (candidates.length === 1) {
+        match = ['==', ['get', 'code'], dest.code];
+      } else if (candidates.length > 1) {
+        const exact = candidates.filter(
+          f => f.properties?.name === dest.name
+        );
+
+        const sameName = rooms.filter(
+          f => f.properties?.name === dest.name
+        );
+
+        if (exact.length === 1 && sameName.length === 1) {
+          match = ['==', ['get', 'name'], dest.name];
+        }
+
+        // Ambiguous destinations must not highlight multiple rooms.
+      }
     } else if (dest?.type === 'building' && activeFloor === 1) {
       match = facilityCodes[campusName] ? ['==', ['get', 'code'], facilityCodes[campusName]] : ['==', ['get', 'building'], campusName === 'Canteen' ? 'Canteen Wing' : campusName];
     }
@@ -724,14 +824,39 @@ export default function RouteMapPanel({
       type: 'FeatureCollection',
       features: legs.map((l) => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: l.coords } })),
     });
+    map.getSource('lookit-selected-directions')?.setData(directedRouteLines(route?.legs, activeFloor));
     if (!route) {
+      if (locationAssist) return;
       if (previewLocation && Number(previewLocation.floor || 1) === activeFloor) {
-        // Use the actual feature centroid rather than a routing entrance anchor.
-        const feature = floorFeatures(dataRef.current, activeFloor).rooms.features.find(
-          (f) => previewLocation.type === 'room' && previewLocation.code && f.properties?.code === previewLocation.code);
-        const geometry = feature?.geometry || previewLocation.geometry;
-        const center = geometry && ['Polygon', 'MultiPolygon', 'Point'].includes(geometry.type)
-          ? polygonCentroid(geometry) : previewLocation.coordinates;
+        // 12G.4.5C.4: Preserve exact calibrated room identity.
+        // Duplicate base codes must never select the first room.
+        const calibratedRoom =
+          dataRef.current?.rendererVersion === '12G.3.1' &&
+          previewLocation.type === 'room';
+
+        const matches = floorFeatures(
+          dataRef.current,
+          activeFloor
+        ).rooms.features.filter(
+          f =>
+            previewLocation.type === 'room' &&
+            previewLocation.code &&
+            f.properties?.code === previewLocation.code
+        );
+
+        const feature = matches.length === 1
+          ? matches[0]
+          : null;
+
+        const geometry =
+          feature?.geometry || previewLocation.geometry;
+
+        const center = calibratedRoom
+          ? previewLocation.coordinates
+          : geometry &&
+            ['Polygon', 'MultiPolygon', 'Point'].includes(geometry.type)
+              ? polygonCentroid(geometry)
+              : previewLocation.coordinates;
         if (Array.isArray(center) && center.length === 2 && center.every(Number.isFinite)) {
           const element = pin();
           element.firstElementChild?.firstElementChild?.setAttribute('fill', COLORS.gold);
@@ -751,7 +876,10 @@ export default function RouteMapPanel({
     if (route.start.floor === activeFloor) {
       m.start = new mapboxgl.Marker({ element: dot(COLORS.gold), anchor: 'center' }).setLngLat(route.start.coordinate).addTo(map);
     }
-    if (route.end.floor === activeFloor) m.end = new mapboxgl.Marker({ element: pin(), anchor: 'bottom' }).setLngLat(route.end.coordinate).addTo(map);
+    if (route.end.floor === activeFloor) {
+      const element = dataRef.current?.rendererVersion === '12G.3.1' ? selectedDestinationPin(route.to?.name) : pin();
+      m.end = new mapboxgl.Marker({ element, anchor: 'bottom' }).setLngLat(route.end.coordinate).addTo(map);
+    }
     const stairs = route.stairMarkers.filter((s) => s.floor === activeFloor);
     stairs.forEach((s) => {
       const text = `${s.toFloor > s.floor ? '▲' : '▼'} Stairs to ${s.toFloor}F`;
@@ -778,7 +906,42 @@ export default function RouteMapPanel({
         fitFloorOverview(map, dataRef.current, activeFloor, { pitch: map.getPitch(), bearing: map.getBearing() });
       }
     }
-  }, [route, activeFloor, mapLoaded, previewLocation, routeChoices, selectedRouteIndex]);
+  }, [route, activeFloor, mapLoaded, previewLocation, routeChoices, selectedRouteIndex, !!locationAssist]);
+
+  // Location assistant: actual calibrated Mapbox renderer, separate temporary overlays.
+  useEffect(() => {
+    const map=mapRef.current;
+    if(!map||!mapLoaded||!locationAssist||dataRef.current?.rendererVersion!=='12G.3.1')return;
+    const {coordinate,radius,rooms,building,confirmed}=locationAssist;
+    const fc=(gs)=>({type:'FeatureCollection',features:gs.map(geometry=>({type:'Feature',properties:{},geometry}))});
+    const layers=['lookit-assist-building','lookit-assist-rooms','lookit-assist-radius-fill','lookit-assist-radius-line'];
+    const sources=['lookit-assist-building-data','lookit-assist-room-data','lookit-assist-radius-data'];
+    const put=(id,gs)=>{if(map.getSource(id))map.getSource(id).setData(fc(gs));else map.addSource(id,{type:'geojson',data:fc(gs)});};
+    put(sources[0],!confirmed&&building?[building]:[]);put(sources[1],rooms);put(sources[2],radius?[radius]:[]);
+    const add=(id,type,source,paint)=>{if(!map.getLayer(id))map.addLayer({id,type,source,paint});};
+    add(layers[0],'line',sources[0],{'line-color':'#2563EB','line-width':3});
+    add(layers[1],'fill',sources[1],{'fill-color':'#16A34A','fill-opacity':0.55});
+    add(layers[2],'fill',sources[2],{'fill-color':'#2563EB','fill-opacity':0.12});
+    add(layers[3],'line',sources[2],{'line-color':'#2563EB','line-width':2,'line-dasharray':[2,2]});
+    const el=dot(simulateEnabled?'#7C3AED':'#2563EB');if(simulateEnabled){el.style.pointerEvents='auto';el.style.cursor='grab';}const marker=new mapboxgl.Marker({element:el,anchor:'center',draggable:simulateEnabled}).setLngLat(coordinate).addTo(map);
+    const dragEnd=()=>{const p=marker.getLngLat();simulateRef.current?.([p.lng,p.lat]);};
+    if(simulateEnabled)marker.on('dragend',dragEnd);
+    map.flyTo({center:coordinate,zoom:confirmed?21:20,pitch:is3D?45:0,bearing:is3D?-15:0,duration:500});
+    let cleaned=false;
+    const cleanup=()=>{
+      if(cleaned)return;
+      cleaned=true;
+      if(assistCleanupRef.current===cleanup)assistCleanupRef.current=null;
+      if(simulateEnabled)marker.off('dragend',dragEnd);
+      marker.remove();
+      // Map lifecycle cleanup can run before this effect cleanup.
+      if(mapRef.current!==map)return;
+      for(const id of [...layers].reverse())if(map.getLayer(id))map.removeLayer(id);
+      for(const id of sources)if(map.getSource(id))map.removeSource(id);
+    };
+    assistCleanupRef.current=cleanup;
+    return cleanup;
+  }, [mapLoaded,activeFloor,is3D,locationAssist?.coordinate,locationAssist?.confirmed,locationAssist?.accuracy,locationAssist?.coverageRevision,simulateEnabled]);
 
   // --- Play-guide marker (follows the camera while playing) ---
   useEffect(() => {
@@ -872,12 +1035,13 @@ export default function RouteMapPanel({
   return (
     <section aria-label={previewLocation ? 'Location map' : 'Route'} className="rounded-xl bg-[#E5EBF5] p-2 pt-2.5">
       <div className="flex items-center gap-2 px-1 pb-2">
-        <h3 className="text-sm font-black text-[#0B2545]">{previewLocation ? 'Location' : 'Route'}</h3>
+        <h3 className="text-sm font-black text-[#0B2545]">{locationAssist ? 'Current location' : previewLocation ? 'Location' : 'Route'}</h3>
         <div className="flex-1 min-w-0">
-          <FloorTabs activeFloor={activeFloor} routeFloors={route?.floors || []} onChange={onFloorChange} />
+          {locationAssistFloors ? <div className="flex flex-wrap gap-1">{locationAssistFloors.map(f=><button type="button" key={f} aria-pressed={locationAssistConfirmedFloor===f} onClick={()=>onFloorChange(f)} className={'rounded-full px-3 py-2 text-xs font-bold '+(locationAssistConfirmedFloor===f?'bg-[#0B2545] text-white':'bg-white text-[#0B2545]')}>{f}F</button>)}</div> : <FloorTabs activeFloor={activeFloor} routeFloors={route?.floors || []} onChange={onFloorChange} />}
         </div>
       </div>
 
+      {gpsMode && (mapError ? <p role="alert" className="p-2 text-sm text-red-700">GPS preview unavailable: map failed to load.</p> : !mapLoaded ? <p role="status" className="p-2 text-sm">Loading calibrated GPS map…</p> : dataRef.current?.rendererVersion !== '12G.3.1' ? <p role="alert" className="p-2 text-sm text-red-700">Calibrated renderer required for GPS.</p> : <GpsPreviewPanel map={mapRef.current} data={dataRef.current} activeFloor={activeFloor} onFloorChange={onFloorChange} initialDestination={gpsInitialDestination} initialPwd={gpsInitialPwd} />)}
       <div className={`relative w-full ${mapClassName} rounded-lg overflow-hidden bg-[#F8F9F9]`}>
         {!mapError && <div ref={containerRef} className="absolute inset-0 w-full h-full" />}
 
@@ -891,7 +1055,7 @@ export default function RouteMapPanel({
           <div className="absolute z-20 top-2 right-2 flex flex-col gap-1.5">
             <button type="button" onClick={zoom(1)} aria-label="Zoom in" className={btn}><Plus className="w-4 h-4 stroke-[2.5]" /></button>
             <button type="button" onClick={zoom(-1)} aria-label="Zoom out" className={btn}><Minus className="w-4 h-4 stroke-[2.5]" /></button>
-            <button type="button" onClick={() => setIs3D((v) => !v)} aria-label={is3D ? 'Switch to 2D view' : 'Switch to 3D view'} aria-pressed={is3D} title={is3D ? 'Switch to 2D view' : 'Switch to 3D view'} className={`${btn} text-xs font-bold`}>{is3D ? '2D' : '3D'}</button>
+            <button type="button" disabled={simulateEnabled} onClick={() => setIs3D((v) => !v)} aria-label={is3D ? 'Switch to 2D view' : 'Switch to 3D view'} aria-pressed={is3D} title={is3D ? 'Switch to 2D view' : 'Switch to 3D view'} className={`${btn} text-xs font-bold`}>{is3D ? '2D' : '3D'}</button>
             <button type="button" onClick={resetView} aria-label="Center map" title="Center map" className={btn}><Compass className="w-4 h-4 stroke-[2.2]" /></button>
           </div>
         )}
@@ -930,7 +1094,7 @@ export default function RouteMapPanel({
             )}
           </div>
         )}
-        {status === 'idle' && !hasRequest && !previewLocation && (
+        {status === 'idle' && !hasRequest && !previewLocation && !gpsMode && !locationAssist && !simulateEnabled && (
           <div className="absolute inset-x-0 bottom-0 z-20 p-2 text-center text-[11px] font-medium text-[#607289] bg-white/80">
             Choose a start and destination, then press Start Navigation.
           </div>

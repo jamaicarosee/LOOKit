@@ -481,7 +481,36 @@ function campusGeometry(raw, name) {
 }
 
 // raw = { macroPaths, site, campus, floors: { [n]: { rooms, paths, structures } } }
+// Pinned, prevalidated graph shared with the backend integration preview.
+// No rebuilding / planarizing the direct parking connector: its endpoints are already graph junctions.
+function hydrateCalibrated12G2(raw) {
+  const s = raw.calibratedGraph;
+  if (s?.version !== '12G.2' || !Array.isArray(s.nodes) || !Array.isArray(s.edges) || !s.tags) throw new Error('Invalid 12G.2 graph');
+  const nodes = s.nodes.map((n, id) => {
+    if (n.id !== id || !FLOORS.includes(n.floor) || !n.coord?.every(Number.isFinite)) throw new Error('Invalid 12G.2 node');
+    return { ...n, coord: [...n.coord] };
+  });
+  const adj = nodes.map(() => []);
+  const edges = s.edges.map((original, id) => {
+    if (original.id !== id || !nodes[original.a] || !nodes[original.b] || !Number.isFinite(original.len) || original.len < 0) throw new Error('Invalid 12G.2 edge');
+    const e = { ...original, coords: original.coords.map(p => [...p]) };
+    // Frontend schema uses floorTo ONLY for cross-floor links.
+    if (e.floorTo === e.floor) delete e.floorTo;
+    else if (e.coordsTo) e.coordsTo = e.coordsTo.map(p => [...p]);
+    adj[e.a].push({ edge: e, to: e.b, forward: true });
+    if (!e.oneway) adj[e.b].push({ edge: e, to: e.a, forward: false });
+    return e;
+  });
+  const tags = new Map(Object.entries(s.tags));
+  const roomIds = assignRoomIds(raw);
+  for (const id of roomIds.values()) if (!tags.has(`room:${id}`)) throw new Error(`Missing 12G.2 room: ${id}`);
+  const anchorPos = new Map([...tags].filter(([tag]) => tag.startsWith('anchor:')).map(([tag,id]) => [tag.slice(7), nodes[id].coord]));
+  return { nodes, edges, adj, tags, roomIds, anchorPos, calibrated12g2: true,
+    calibratedLocations: new Map(s.locations.map(l => [l.id,l])) };
+}
+
 export function buildGraph(raw) {
+  if (raw.calibratedGraph !== undefined) return hydrateCalibrated12G2(raw);
   const nodes = [];
   const edges = [];
   const tags = new Map(); // tag -> global node id
@@ -737,6 +766,11 @@ class MinHeap {
 
 // Travel time (seconds) of one edge, or Infinity when the mode forbids it
 export function edgeCost(edge, mode = {}) {
+  if (edge.previewDisabled) return Infinity;
+  if (Object.hasOwn(edge, "pwdAllowed") && (mode.avoidStairs || mode.preferRamps)) {
+    if (!edge.pwdAllowed) return Infinity;
+    return edge.len / (edge.kind === "ramp" ? RAMP_SPEED_MPS : WALKING_SPEED_MPS);
+  }
   if ((mode.avoidStairs || mode.preferRamps) && (edge.kind === 'entrance-stairs' || isBlockedPwdFloor1StairSegment(edge))) return Infinity;
   if (edge.kind === 'stairs') {
     if (mode.avoidStairs && !(Array.isArray(mode.stairBuildings) && edge.building && mode.stairBuildings.includes(edge.building))) {
@@ -833,12 +867,14 @@ export function applyRoutePreferences(edges, prefs) {
 }
 
 export function edgeDistance(edge, mode = {}) {
+  if (edge.previewDisabled) return Infinity;
   const d = edgeDistanceBase(edge, mode);
   const f = edge.costFactor || 1;
   return f > 1 && Number.isFinite(d) && !mode.emergency ? d * f : d;
 }
 
 function edgeDistanceBase(edge, mode = {}) {
+  if (Object.hasOwn(edge, "pwdAllowed") && (mode.avoidStairs || mode.preferRamps)) return edge.pwdAllowed && Number.isFinite(edge.pwdBaseCost) ? edge.pwdBaseCost : Infinity;
   // Ramps are open to everyone: standard users may use them whenever they are the shortest way.
   // PWD mode only differs by forbidding stairs (see below).
   const pwdLike = mode.avoidStairs || mode.preferRamps;
@@ -960,7 +996,9 @@ export function shortestPathVia(graph, sources, via, targets, mode = {}) {
 export function shortestPathThroughRamp(graph, sources, rampEdges, targets, mode = {}) {
   let best = null;
   for (const r of rampEdges) {
+    if (graph.calibrated12g2 && !Number.isFinite(edgeDistance(r, mode))) continue;
     for (const [entry, exit] of [[r.a, r.b], [r.b, r.a]]) {
+      if (graph.calibrated12g2 && r.oneway && entry !== r.a) continue;
       const toEntry = shortestPath(graph, sources, [entry], mode);
       if (!toEntry) continue;
       const fromExit = shortestPath(graph, [exit], targets, mode);

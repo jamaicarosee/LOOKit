@@ -1,8 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import { STAFF_DATA } from '../data/staffData';
 import { apiClient } from '../../../services/apiClient';
+import { CALIBRATED_12G2_PREVIEW } from '../../navigation/services/dataService';
 
 export default function useStaffData({ fallback = true } = {}) {
+  // 12G.4.5C.3: do not substitute stale staff records in preview.
+  fallback = fallback && !CALIBRATED_12G2_PREVIEW;
+
   const initial = fallback ? STAFF_DATA : [];
   const [state, setState] = useState({ staff: initial, status: 'loading' });
   const [tick, setTick] = useState(0);

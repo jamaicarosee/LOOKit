@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import mapboxgl from 'mapbox-gl';
 import { Plus, Minus, Compass, Route } from 'lucide-react';
-import { fetchCampusData } from '../../navigation/services/dataService';
+import { fetchRendererData } from '../../navigation/services/rendererDataService';
 import { MAPBOX_TOKEN, RTU_PASIG_CENTER, COLORS } from '../../navigation/constants';
 import { floorFeatures, fitFloorOverview } from '../../directions/components/RouteMapPanel';
 import { MapCanvasSkeleton } from './AdminSkeletons';
@@ -78,7 +78,7 @@ export default function FloorPlanMap({ target, activeFloor }) {
 
     map.on('load', async () => {
       try {
-        const data = await fetchCampusData();
+        const data = await fetchRendererData();
         if (disposed) return;
         dataRef.current = data;
         const f1 = floorFeatures(data, 1);
@@ -149,18 +149,57 @@ export default function FloorPlanMap({ target, activeFloor }) {
   useEffect(() => {
     if (mapLoaded) mapRef.current?.setLayoutProperty('floor-paths-line', 'visibility', showPaths ? 'visible' : 'none');
   }, [mapLoaded, showPaths]);
-  // --- Highlight the chosen room (only on its own floor) ---
-  const highlightCode = target?.type === 'room' && target.floor === activeFloor ? target.code : null;
+  // --- Highlight exactly one selected room on its own floor ---
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapLoaded) return;
+
+    let match = null;
+
+    if (
+      target?.type === 'room' &&
+      Number(target.floor) === Number(activeFloor) &&
+      target.code
+    ) {
+      const rooms = floorFeatures(
+        dataRef.current,
+        activeFloor
+      ).rooms.features;
+
+      const candidates = rooms.filter(
+        f => f.properties?.code === target.code
+      );
+
+      if (candidates.length === 1) {
+        match = ['==', ['get', 'code'], target.code];
+      } else if (candidates.length > 1) {
+        const exact = candidates.filter(
+          f => f.properties?.name === target.name
+        );
+
+        if (exact.length === 1) {
+          match = [
+            'all',
+            ['==', ['get', 'code'], target.code],
+            ['==', ['get', 'name'], target.name]
+          ];
+        }
+      }
+    }
+
+    // Never highlight multiple rooms for an ambiguous target.
+    const tint = match
+      ? ['case', match, ROOM_HIGHLIGHT, ROOM_FILL]
+      : ROOM_FILL;
+
     map.setPaintProperty(
-      'rooms-fill',
-      'fill-color',
-      highlightCode ? ['case', ['==', ['get', 'code'], highlightCode], ROOM_HIGHLIGHT, ROOM_FILL] : ROOM_FILL,
+      'rooms-fill', 'fill-color', tint
     );
-    map.setPaintProperty('rooms-3d', 'fill-extrusion-color', highlightCode ? ['case', ['==', ['get', 'code'], highlightCode], ROOM_HIGHLIGHT, ROOM_FILL] : ROOM_FILL);
-  }, [highlightCode, mapLoaded, activeFloor]);
+
+    map.setPaintProperty(
+      'rooms-3d', 'fill-extrusion-color', tint
+    );
+  }, [target, mapLoaded, activeFloor]);
 
   // --- Pin ---
   const pinHere = target?.coordinates && (target.type !== 'room' || target.floor === activeFloor);

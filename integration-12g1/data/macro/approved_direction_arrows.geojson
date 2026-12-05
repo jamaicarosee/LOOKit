@@ -1,0 +1,97 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "f1_exit_road_10",
+        "name": "Exit road to Gate 1",
+        "type": "pedestrian_path",
+        "oneway": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09995535158458,
+            14.572707898302529
+          ],
+          [
+            121.09999297286754,
+            14.572694909776489
+          ],
+          [
+            121.10000732381395,
+            14.572689940953662
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "f1_exit_road_10",
+        "name": "Exit road to Gate 1",
+        "type": "pedestrian_path",
+        "oneway": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.10000732381395,
+            14.572689940953662
+          ],
+          [
+            121.10001615252693,
+            14.57268688413014
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "path_gate1_parking1",
+        "name": "Gate 1 - Parking 1",
+        "type": "pedestrian_path",
+        "oneway": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.10005652338128,
+            14.572696688194187
+          ],
+          [
+            121.10001554000927,
+            14.572691067724667
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "path_gate1_parking1",
+        "name": "Gate 1 - Parking 1",
+        "type": "pedestrian_path",
+        "oneway": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.10000732381395,
+            14.572689940953662
+          ],
+          [
+            121.10001554000927,
+            14.572691067724667
+          ]
+        ]
+      }
+    }
+  ]
+}

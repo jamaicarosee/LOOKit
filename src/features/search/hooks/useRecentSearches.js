@@ -11,6 +11,40 @@ function getStorageKey(userId) {
   return userId ? `lookit_recent_routes_${userId}` : null;
 }
 
+// 12G.4.5B.3 — Store only accepted navigation history.
+export function storeValidatedRecentRoute(userId, from, to) {
+  if (!userId || !from || !to) return;
+  if (isLegacyGps(from) || isLegacyGps(to)) return;
+
+  const key = getStorageKey(userId);
+
+  if (!key) return;
+
+  try {
+    const parsed = JSON.parse(localStorage.getItem(key) || '[]');
+    const previous = Array.isArray(parsed) ? parsed : [];
+
+    const route = {
+      id: `${from.id}>${to.id}`,
+      from,
+      to,
+      timestamp: Date.now()
+    };
+
+    const updated = [
+      route,
+      ...previous.filter(item =>
+        item?.from?.id !== from.id ||
+        item?.to?.id !== to.id
+      )
+    ].slice(0, MAX_RECENT);
+
+    localStorage.setItem(key, JSON.stringify(updated));
+  } catch {
+    // Local history must not prevent navigation.
+  }
+}
+
 export default function useRecentSearches() {
   const { user, isAuthenticated } = useAuth();
   const userId = user?.id || null;

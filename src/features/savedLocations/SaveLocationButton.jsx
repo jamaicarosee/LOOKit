@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Bookmark, BookmarkCheck, RefreshCw } from 'lucide-react';
-import { isSaved, saveLocation, removeSaved } from './savedLocationsService';
+import { isSaved, saveLocation, removeEquivalentSaved } from './savedLocationsService';
 
 export default function SaveLocationButton({ userId, locationId, onRequireLogin, disabled, action }) {
   const [saved, setSaved] = useState(false);
@@ -27,7 +27,7 @@ export default function SaveLocationButton({ userId, locationId, onRequireLogin,
     if (lock.current || busy || !locationId) return;
     lock.current = true; setBusy(true); setNotice(''); setError('');
     try {
-      await (saved ? removeSaved(userId, locationId) : saveLocation(userId, locationId));
+      await (saved ? removeEquivalentSaved(userId, locationId) : saveLocation(userId, locationId));
       if (mounted.current) { setSaved(!saved); setNotice(saved ? 'Removed from Saved Locations.' : 'Added to Saved Locations.'); }
     } catch { if (mounted.current) setError('Could not update bookmark. Check your connection and retry.'); }
     finally { lock.current = false; if (mounted.current) setBusy(false); }

@@ -1,0 +1,109 @@
+{
+  "_note": "Where a building / parking lot is pinned and where routes start or end. mode \"node\" = nearest existing walkway node within 6 m; mode \"link\" = new point joined to the nearest walkway (or to the given \"links\"). Edit the lon/lat here to move a pin.",
+  "buildings": {
+    "M.A.E Building": {
+      "mode": "node",
+      "point": [
+        121.0995205449912,
+        14.572781708665191
+      ],
+      "why": "middle of the M.A.E corridor"
+    },
+    "CED Building": {
+      "mode": "node",
+      "point": [
+        121.09904051786656,
+        14.572934133363994
+      ],
+      "why": "middle of the PCED Activity Hall walkway"
+    },
+    "CAS Building": {
+      "mode": "link",
+      "point": [
+        121.09890591673594,
+        14.573046696601333
+      ],
+      "why": "middle of the building, linked to the nearest walkway"
+    },
+    "Javier Building": {
+      "mode": "node",
+      "point": [
+        121.09947195708895,
+        14.573039639287638
+      ],
+      "why": "middle of the Javier lobby walkway"
+    },
+    "Gymnasium": {
+      "mode": "link",
+      "point": [
+        121.09979723383715,
+        14.573080148111323
+      ],
+      "why": "middle of the building, linked to the nearest walkway"
+    },
+    "Garden": {
+      "mode": "link",
+      "point": [
+        121.09930765655714,
+        14.573233810302701
+      ],
+      "why": "middle of the building, linked to the nearest walkway"
+    },
+    "Canteen": {
+      "mode": "link",
+      "point": [
+        121.09901262722343,
+        14.573506734953213
+      ],
+      "why": "middle of the building, linked to the nearest walkway"
+    },
+    "Basketball Court": {
+      "mode": "link",
+      "point": [
+        121.09915530520684,
+        14.573053522048266
+      ],
+      "links": [
+        [
+          121.09916116526789,
+          14.573069970598713
+        ]
+      ],
+      "why": "Court centre connected to existing Court Cross Path, not closed southern walkway"
+    }
+  },
+  "parking": {
+    "Parking 1": {
+      "mode": "link",
+      "point": [
+        121.09991844812885,
+        14.572625413809526
+      ],
+      "why": "middle of the parking lot",
+      "links": [
+        [
+          121.09990224596943,
+          14.572678563943096
+        ]
+      ]
+    },
+    "Parking 2": {
+      "mode": "link",
+      "point": [
+        121.10010656157579,
+        14.573019194020725
+      ],
+      "why": "middle of the parking lot",
+      "links": [
+        [
+          121.09999710077784,
+          14.572863945396154
+        ],
+        [
+          121.10007102235512,
+          14.573069154075815
+        ]
+      ]
+    }
+  }
+}

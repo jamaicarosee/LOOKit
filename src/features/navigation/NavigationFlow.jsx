@@ -1,8 +1,15 @@
-import React, { useState, useLayoutEffect } from 'react';
+import React, { useState, useLayoutEffect, useRef } from 'react';
+import GpsNavigationView from '../directions/GpsNavigationView';
+import { CALIBRATED_12G2_PREVIEW, CURRENT_LOCATION_ENABLED } from './services/dataService';
 import SearchMobileView from '../search/SearchMobileView';
 import DirectionsMobileView from '../directions/DirectionsMobileView';
 import useRouteInputs, { saveRecent } from '../search/hooks/useRouteInputs';
-import { apiClient } from '../../services/apiClient'; // 1. Import apiClient
+import { apiClient } from '../../services/apiClient';
+import { useAuth } from '../login/context/AuthContext';
+import { resolveLocation } from './services/locationService';
+import {
+  storeValidatedRecentRoute
+} from '../search/hooks/useRecentSearches';
 
 export default function NavigationFlow({
   onBackToMap,
@@ -15,12 +22,14 @@ export default function NavigationFlow({
   lokiNavigation,
 }) {
   const inputs = useRouteInputs({ initialFrom, initialTo });
+  const { user } = useAuth();
+  const startLock = useRef(false);
   const [screen, setScreen] = useState('search');
   const [request, setRequest] = useState(null);
 
   const saveToRecentSearchesDatabase = async (destination) => {
     if (!destination) return;
-    if (typeof navigator !== 'undefined' && !navigator.online) return;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
     try {
       
       const isString = typeof destination === 'string';
@@ -53,6 +62,17 @@ export default function NavigationFlow({
   };
 
   const start = async (guard = null) => {
+    if (startLock.current) return false;
+    startLock.current = true;
+
+    try {
+      return await startValidated(guard);
+    } finally {
+      startLock.current = false;
+    }
+  };
+
+  const startValidated = async (guard = null) => {
     if (typeof guard !== "function") guard = null;
     if (guard && !guard()) return false;
     if (!inputs.canNavigate) return;
@@ -69,15 +89,27 @@ export default function NavigationFlow({
     }
 
     if (!inputs.emergency) {
-      saveRecent(resolved.from, resolved.to); // Keeps existing local storage logic if needed
-      saveToRecentSearchesDatabase(resolved.to); // 3. Wire into the start button flow
+      saveRecent(resolved.from, resolved.to);
+
+      storeValidatedRecentRoute(
+        user?.id,
+        resolved.from,
+        resolved.to
+      );
+
+      saveToRecentSearchesDatabase(resolved.to);
     }
 
     run(resolved.from, resolved.to);
     return true;
   };
 
-  const pickDestination = (room) => {
+  const pickDestination = async (room) => {
+    if (CALIBRATED_12G2_PREVIEW) {
+      room = await resolveLocation(room).catch(() => null);
+      if (!room) return;
+    }
+
     inputs.selectTo(room);
 
     if (inputs.emergency) {
@@ -90,10 +122,16 @@ export default function NavigationFlow({
         return;
       }
 
-      saveToRecentSearchesDatabase(room); // 4. Wire into the quick-pick destination flow
+      const origin = CALIBRATED_12G2_PREVIEW
+        ? await resolveLocation(inputs.from).catch(() => null)
+        : inputs.from;
+
+      if (!origin || origin.id === room.id) return;
+
+      saveToRecentSearchesDatabase(room);
 
       setRequest({
-        from: inputs.from,
+        from: origin,
         to: room,
         options: {
           emergency: false,
@@ -115,6 +153,18 @@ export default function NavigationFlow({
     lokiNavigation.current=api;return ()=>{if(lokiNavigation.current===api)lokiNavigation.current=null;};
   });
 
+  const openGps = CURRENT_LOCATION_ENABLED ? () => {
+    if (!isAuthenticated) { requireLogin(); return; }
+    if (inputs.emergency) return;
+    setRequest(null);
+    setScreen('gps');
+  } : undefined;
+
+  if (screen === 'gps' && CURRENT_LOCATION_ENABLED && isAuthenticated) {
+    return <GpsNavigationView initialDestination={inputs.to} initialPwd={inputs.pwd}
+      onBack={() => setScreen('search')} onNavSelect={onNavSelect} onProfileClick={onProfileClick} />;
+  }
+
   if (screen === 'directions') {
     return (
       <DirectionsMobileView
@@ -122,6 +172,7 @@ export default function NavigationFlow({
         request={request}
         onBack={() => setScreen('search')}
         onStart={start}
+        onGps={openGps}
         onPickDestination={pickDestination}
         onNavSelect={onNavSelect}
         onProfileClick={onProfileClick}
@@ -135,6 +186,7 @@ export default function NavigationFlow({
     <SearchMobileView
       inputs={inputs}
       onBack={onBackToMap}
+      onGps={openGps}
       onStart={start}
       onNavSelect={onNavSelect}
       onProfileClick={onProfileClick}

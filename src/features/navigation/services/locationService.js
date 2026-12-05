@@ -1,5 +1,9 @@
 // 100% Live Backend-backed Searchable Locations Service
 import { apiClient } from '../../../services/apiClient';
+import {
+  buildLocationIdentityIndex,
+  resolveLocationIdentity
+} from './locationIdentity.mjs';
 import { polygonCentroid, pointInPolygon, haversine } from './geo';
 
 let locationsPromise = null;
@@ -18,7 +22,8 @@ export async function loadLocations(forceRefresh = false) {
       .then((res) => {
         const list = res.data?.locations || [];
         const byId = new Map(list.map((l) => [String(l.id || l.code), l]));
-        return { list, byId };
+        const identityIndex = buildLocationIdentityIndex(list);
+        return { list, byId, identityIndex };
       })
       .catch((err) => {
         locationsPromise = null;
@@ -63,7 +68,13 @@ export async function getAll() {
 }
 
 export async function getById(id) {
-  return (await loadLocations()).byId.get(String(id)) || null;
+  const { identityIndex } = await loadLocations();
+  return resolveLocationIdentity(id, identityIndex);
+}
+
+export async function resolveLocation(value) {
+  const { identityIndex } = await loadLocations();
+  return resolveLocationIdentity(value, identityIndex);
 }
 
 export async function getBuildingDirectory(buildingName) {

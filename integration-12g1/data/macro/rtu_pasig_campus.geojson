@@ -1,0 +1,408 @@
+{
+  "type": "FeatureCollection",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "bbox": [
+    121.09924638,
+    14.57244665,
+    121.10074638,
+    14.57374665
+  ],
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "M.A.E Building",
+        "label": "M.A.E Building",
+        "floors": 6,
+        "height": 21,
+        "amenity": "university",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "category": "building"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09984370844346,
+              14.57261418934218
+            ],
+            [
+              121.0998652907806,
+              14.572674102605289
+            ],
+            [
+              121.09915534205867,
+              14.572912026563177
+            ],
+            [
+              121.09913306425995,
+              14.572850182676353
+            ],
+            [
+              121.09984370844346,
+              14.57261418934218
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "CED Building",
+        "label": "CED Building",
+        "floors": 5,
+        "height": 17.5,
+        "amenity": "university",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "category": "building"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.0991194472917,
+              14.572869624196851
+            ],
+            [
+              121.09914522024094,
+              14.572945912232822
+            ],
+            [
+              121.09907586018159,
+              14.572971706062116
+            ],
+            [
+              121.09906603688061,
+              14.572950904945339
+            ],
+            [
+              121.09896666430735,
+              14.57297865829496
+            ],
+            [
+              121.098946177108,
+              14.572918016100465
+            ],
+            [
+              121.0991194472917,
+              14.572869624196851
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "CAS Building",
+        "label": "CAS Building",
+        "floors": 4,
+        "height": 14,
+        "amenity": "university",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "category": "building"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09889861460691,
+              14.572940257289213
+            ],
+            [
+              121.09895871293314,
+              14.5731128867456
+            ],
+            [
+              121.09890571482734,
+              14.573129888300821
+            ],
+            [
+              121.09884320078156,
+              14.572958033796453
+            ],
+            [
+              121.09889861460691,
+              14.572940257289213
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Javier Building",
+        "label": "Javier Building",
+        "floors": 4,
+        "height": 14,
+        "amenity": "university",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "category": "building"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09996802406363,
+              14.57286910443557
+            ],
+            [
+              121.10004456966547,
+              14.573096831756702
+            ],
+            [
+              121.09996478785426,
+              14.573121531046121
+            ],
+            [
+              121.09989825711222,
+              14.572931531711427
+            ],
+            [
+              121.09905453176141,
+              14.573192736819658
+            ],
+            [
+              121.09911380802617,
+              14.573384982035096
+            ],
+            [
+              121.09903645018696,
+              14.573408930898012
+            ],
+            [
+              121.09896297553486,
+              14.57318240658419
+            ],
+            [
+              121.09996802406363,
+              14.57286910443557
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Gymnasium",
+        "label": "Gymnasium",
+        "floors": 1,
+        "height": 8,
+        "amenity": "gym",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "category": "amenity"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09987228363599,
+              14.572970859449416
+            ],
+            [
+              121.09992658720964,
+              14.573121607919044
+            ],
+            [
+              121.09966009780557,
+              14.573210104700479
+            ],
+            [
+              121.09960579423193,
+              14.573059356230852
+            ],
+            [
+              121.09987228363599,
+              14.572970859449416
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Garden",
+        "label": "Garden",
+        "floors": 0,
+        "height": 0.2,
+        "amenity": "park",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "category": "amenity"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09938704289866,
+              14.5731239978709
+            ],
+            [
+              121.09943929694629,
+              14.57327758832434
+            ],
+            [
+              121.09916401584582,
+              14.573363812736698
+            ],
+            [
+              121.0991117617982,
+              14.573210222283256
+            ],
+            [
+              121.09938704289866,
+              14.5731239978709
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Canteen",
+        "label": "Canteen",
+        "floors": 1,
+        "height": 4,
+        "amenity": "canteen",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "category": "amenity"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09894708596576,
+              14.573400981516299
+            ],
+            [
+              121.09898549729266,
+              14.573388225741587
+            ],
+            [
+              121.09902479444744,
+              14.573489860958945
+            ],
+            [
+              121.09934890950086,
+              14.57338222763993
+            ],
+            [
+              121.09936105602026,
+              14.573408491818872
+            ],
+            [
+              121.09899442801516,
+              14.573532404570393
+            ],
+            [
+              121.09894708596576,
+              14.573400981516299
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Walkway / Overpass",
+        "label": "Walkway / Overpass",
+        "floors": 1,
+        "height": 4,
+        "amenity": "walkway",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "category": "outdoor_structure"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.0999617836538,
+              14.572848394737509
+            ],
+            [
+              121.0999657525372,
+              14.572860060486475
+            ],
+            [
+              121.09950211708467,
+              14.573005281841576
+            ],
+            [
+              121.09951250476992,
+              14.57305150753188
+            ],
+            [
+              121.09944247391289,
+              14.573073442817241
+            ],
+            [
+              121.09942087998043,
+              14.573017818287832
+            ],
+            [
+              121.0999617836538,
+              14.572848394737509
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Basketball Court",
+        "label": "Basketball Court",
+        "floors": 0,
+        "height": 0.2,
+        "amenity": "gym",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "category": "outdoor_structure"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09925567712064,
+              14.57296212575841
+            ],
+            [
+              121.09901837482514,
+              14.573034235470232
+            ],
+            [
+              121.09905637117706,
+              14.573149271614882
+            ],
+            [
+              121.09929367347256,
+              14.573077161903061
+            ],
+            [
+              121.09925567712064,
+              14.57296212575841
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

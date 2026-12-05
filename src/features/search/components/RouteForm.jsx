@@ -1,3 +1,5 @@
+import LocationAssistant from './LocationAssistant';
+import { CURRENT_LOCATION_ENABLED } from '../../navigation/services/dataService';
 import React, { useEffect, useId, useState } from 'react';
 import BackTitleRow from './BackTitleRow';
 import RouteInputCard from './RouteInputCard';
@@ -7,7 +9,8 @@ import StartNavigationButton from './StartNavigationButton';
 import useLocationSearch from '../hooks/useLocationSearch';
 
 // Title row + From/To card + route toggles + suggestions + Start Navigation (shared by both screens)
-export default function RouteForm({ inputs, onBack, onStart, isLoading = false }) {
+export default function RouteForm({ inputs, onBack, onStart, isLoading = false, onGps }) {
+  const [assistantOpen,setAssistantOpen] = useState(false);
   const [activeField, setActiveField] = useState(null);
   const [highlight, setHighlight] = useState(0);
   const listboxId = useId();
@@ -63,6 +66,8 @@ export default function RouteForm({ inputs, onBack, onStart, isLoading = false }
           highlightedId={`${listboxId}-opt-${highlight}`}
           listboxId={listboxId}
           listOpen={open}
+          onLocate={CURRENT_LOCATION_ENABLED && onGps && !inputs.emergency ? () => { setActiveField(null); setAssistantOpen(v=>!v); } : undefined}
+          locating={assistantOpen}
         />
         {open && (
           <LocationSuggestions
@@ -78,6 +83,8 @@ export default function RouteForm({ inputs, onBack, onStart, isLoading = false }
           />
         )}
       </div>
+
+      {CURRENT_LOCATION_ENABLED && assistantOpen && onGps && !inputs.emergency && <LocationAssistant pwd={inputs.pwd} onClose={()=>setAssistantOpen(false)} onPick={loc=>{inputs.selectFrom(loc);setAssistantOpen(false);}}/>}
 
       {inputs.error && (
         <p role="alert" className="mt-2 px-1 text-[11px] font-semibold text-red-600">

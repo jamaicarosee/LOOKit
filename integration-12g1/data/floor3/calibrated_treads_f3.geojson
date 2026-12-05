@@ -1,0 +1,5655 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 7001,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-BFMU-CENTRAL-T01",
+        "staircase_id": "STAIRS-F3-BFMU-CENTRAL",
+        "step_number": 1,
+        "label": "",
+        "name": "Central BFMU 3rd-Floor Staircase Landing (Step 1)",
+        "full_name": "Main Lobby Central U-Shaped Staircase 3rd-Floor Landing Platform — Step 1",
+        "building": "Javier Building",
+        "height": 7.21,
+        "grounded_height": 0.21,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.099525944576,
+              14.57308678395814
+            ],
+            [
+              121.09952731223461,
+              14.573090852816755
+            ],
+            [
+              121.09950508667868,
+              14.573097733525909
+            ],
+            [
+              121.09950371902006,
+              14.573093664667292
+            ],
+            [
+              121.099525944576,
+              14.57308678395814
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7002,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-BFMU-CENTRAL-T02",
+        "staircase_id": "STAIRS-F3-BFMU-CENTRAL",
+        "step_number": 2,
+        "label": "",
+        "name": "Central BFMU 3rd-Floor Staircase Landing (Step 2)",
+        "full_name": "Main Lobby Central U-Shaped Staircase 3rd-Floor Landing Platform — Step 2",
+        "building": "Javier Building",
+        "height": 7.41,
+        "grounded_height": 0.41,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09952731223461,
+              14.573090852816755
+            ],
+            [
+              121.0995286777292,
+              14.573094915237304
+            ],
+            [
+              121.09950645217326,
+              14.573101795946457
+            ],
+            [
+              121.09950508667868,
+              14.573097733525909
+            ],
+            [
+              121.09952731223461,
+              14.573090852816755
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7003,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-BFMU-CENTRAL-T03",
+        "staircase_id": "STAIRS-F3-BFMU-CENTRAL",
+        "step_number": 3,
+        "label": "",
+        "name": "Central BFMU 3rd-Floor Staircase Landing (Step 3)",
+        "full_name": "Main Lobby Central U-Shaped Staircase 3rd-Floor Landing Platform — Step 3",
+        "building": "Javier Building",
+        "height": 7.62,
+        "grounded_height": 0.62,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.0995286777292,
+              14.573094915237304
+            ],
+            [
+              121.09953004538781,
+              14.57309898409592
+            ],
+            [
+              121.09950781983187,
+              14.573105864805074
+            ],
+            [
+              121.09950645217326,
+              14.573101795946457
+            ],
+            [
+              121.0995286777292,
+              14.573094915237304
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7004,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-BFMU-CENTRAL-T04",
+        "staircase_id": "STAIRS-F3-BFMU-CENTRAL",
+        "step_number": 4,
+        "label": "",
+        "name": "Central BFMU 3rd-Floor Staircase Landing (Step 4)",
+        "full_name": "Main Lobby Central U-Shaped Staircase 3rd-Floor Landing Platform — Step 4",
+        "building": "Javier Building",
+        "height": 7.82,
+        "grounded_height": 0.82,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09953004538781,
+              14.57309898409592
+            ],
+            [
+              121.09953141304642,
+              14.573103052954535
+            ],
+            [
+              121.09950918749048,
+              14.573109933663687
+            ],
+            [
+              121.09950781983187,
+              14.573105864805074
+            ],
+            [
+              121.09953004538781,
+              14.57309898409592
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7005,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-BFMU-CENTRAL-T05",
+        "staircase_id": "STAIRS-F3-BFMU-CENTRAL",
+        "step_number": 5,
+        "label": "",
+        "name": "Central BFMU 3rd-Floor Staircase Landing (Step 5)",
+        "full_name": "Main Lobby Central U-Shaped Staircase 3rd-Floor Landing Platform — Step 5",
+        "building": "Javier Building",
+        "height": 8.03,
+        "grounded_height": 1.03,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09953141304642,
+              14.573103052954535
+            ],
+            [
+              121.09953277854102,
+              14.573107115375084
+            ],
+            [
+              121.09951055298508,
+              14.573113996084237
+            ],
+            [
+              121.09950918749048,
+              14.573109933663687
+            ],
+            [
+              121.09953141304642,
+              14.573103052954535
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7006,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-BFMU-CENTRAL-T06",
+        "staircase_id": "STAIRS-F3-BFMU-CENTRAL",
+        "step_number": 6,
+        "label": "",
+        "name": "Central BFMU 3rd-Floor Staircase Landing (Step 6)",
+        "full_name": "Main Lobby Central U-Shaped Staircase 3rd-Floor Landing Platform — Step 6",
+        "building": "Javier Building",
+        "height": 8.24,
+        "grounded_height": 1.24,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09953277854102,
+              14.573107115375084
+            ],
+            [
+              121.09953414619963,
+              14.5731111842337
+            ],
+            [
+              121.09951192064369,
+              14.573118064942852
+            ],
+            [
+              121.09951055298508,
+              14.573113996084237
+            ],
+            [
+              121.09953277854102,
+              14.573107115375084
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7007,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-BFMU-CENTRAL-T07",
+        "staircase_id": "STAIRS-F3-BFMU-CENTRAL",
+        "step_number": 7,
+        "label": "",
+        "name": "Central BFMU 3rd-Floor Staircase Landing (Step 7)",
+        "full_name": "Main Lobby Central U-Shaped Staircase 3rd-Floor Landing Platform — Step 7",
+        "building": "Javier Building",
+        "height": 8.44,
+        "grounded_height": 1.44,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09953414619963,
+              14.5731111842337
+            ],
+            [
+              121.09953551169421,
+              14.573115246654247
+            ],
+            [
+              121.09951328613828,
+              14.573122127363401
+            ],
+            [
+              121.09951192064369,
+              14.573118064942852
+            ],
+            [
+              121.09953414619963,
+              14.5731111842337
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7008,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-BFMU-CENTRAL-T08",
+        "staircase_id": "STAIRS-F3-BFMU-CENTRAL",
+        "step_number": 8,
+        "label": "",
+        "name": "Central BFMU 3rd-Floor Staircase Landing (Step 8)",
+        "full_name": "Main Lobby Central U-Shaped Staircase 3rd-Floor Landing Platform — Step 8",
+        "building": "Javier Building",
+        "height": 8.65,
+        "grounded_height": 1.65,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09953551169421,
+              14.573115246654247
+            ],
+            [
+              121.09953687935283,
+              14.573119315512864
+            ],
+            [
+              121.09951465379689,
+              14.573126196222017
+            ],
+            [
+              121.09951328613828,
+              14.573122127363401
+            ],
+            [
+              121.09953551169421,
+              14.573115246654247
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7009,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-BFMU-CENTRAL-T09",
+        "staircase_id": "STAIRS-F3-BFMU-CENTRAL",
+        "step_number": 9,
+        "label": "",
+        "name": "Central BFMU 3rd-Floor Staircase Landing (Step 9)",
+        "full_name": "Main Lobby Central U-Shaped Staircase 3rd-Floor Landing Platform — Step 9",
+        "building": "Javier Building",
+        "height": 8.85,
+        "grounded_height": 1.85,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09953687935283,
+              14.573119315512864
+            ],
+            [
+              121.09954070749852,
+              14.573130704454147
+            ],
+            [
+              121.09946595673706,
+              14.573153846203676
+            ],
+            [
+              121.09946212859136,
+              14.573142457262392
+            ],
+            [
+              121.09953687935283,
+              14.573119315512864
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7010,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-BFMU-CENTRAL-T10",
+        "staircase_id": "STAIRS-F3-BFMU-CENTRAL",
+        "step_number": 10,
+        "label": "",
+        "name": "Central BFMU 3rd-Floor Staircase Landing (Step 10)",
+        "full_name": "Main Lobby Central U-Shaped Staircase 3rd-Floor Landing Platform — Step 10",
+        "building": "Javier Building",
+        "height": 9.06,
+        "grounded_height": 2.06,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09948298648868,
+              14.573131507694626
+            ],
+            [
+              121.0994843541473,
+              14.573135576553243
+            ],
+            [
+              121.09946212859136,
+              14.573142457262392
+            ],
+            [
+              121.09946076093276,
+              14.573138388403775
+            ],
+            [
+              121.09948298648868,
+              14.573131507694626
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7011,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-BFMU-CENTRAL-T11",
+        "staircase_id": "STAIRS-F3-BFMU-CENTRAL",
+        "step_number": 11,
+        "label": "",
+        "name": "Central BFMU 3rd-Floor Staircase Landing (Step 11)",
+        "full_name": "Main Lobby Central U-Shaped Staircase 3rd-Floor Landing Platform — Step 11",
+        "building": "Javier Building",
+        "height": 9.26,
+        "grounded_height": 2.26,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09948162099408,
+              14.573127445274078
+            ],
+            [
+              121.09948298648868,
+              14.573131507694626
+            ],
+            [
+              121.09946076093276,
+              14.573138388403775
+            ],
+            [
+              121.09945939543816,
+              14.573134325983228
+            ],
+            [
+              121.09948162099408,
+              14.573127445274078
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7012,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-BFMU-CENTRAL-T12",
+        "staircase_id": "STAIRS-F3-BFMU-CENTRAL",
+        "step_number": 12,
+        "label": "",
+        "name": "Central BFMU 3rd-Floor Staircase Landing (Step 12)",
+        "full_name": "Main Lobby Central U-Shaped Staircase 3rd-Floor Landing Platform — Step 12",
+        "building": "Javier Building",
+        "height": 9.47,
+        "grounded_height": 2.47,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09948025333547,
+              14.573123376415461
+            ],
+            [
+              121.09948162099408,
+              14.573127445274078
+            ],
+            [
+              121.09945939543816,
+              14.573134325983228
+            ],
+            [
+              121.09945802777955,
+              14.573130257124612
+            ],
+            [
+              121.09948025333547,
+              14.573123376415461
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7013,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-BFMU-CENTRAL-T13",
+        "staircase_id": "STAIRS-F3-BFMU-CENTRAL",
+        "step_number": 13,
+        "label": "",
+        "name": "Central BFMU 3rd-Floor Staircase Landing (Step 13)",
+        "full_name": "Main Lobby Central U-Shaped Staircase 3rd-Floor Landing Platform — Step 13",
+        "building": "Javier Building",
+        "height": 9.68,
+        "grounded_height": 2.68,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09947888784089,
+              14.573119313994914
+            ],
+            [
+              121.09948025333547,
+              14.573123376415461
+            ],
+            [
+              121.09945802777955,
+              14.573130257124612
+            ],
+            [
+              121.09945666228495,
+              14.573126194704063
+            ],
+            [
+              121.09947888784089,
+              14.573119313994914
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7014,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-BFMU-CENTRAL-T14",
+        "staircase_id": "STAIRS-F3-BFMU-CENTRAL",
+        "step_number": 14,
+        "label": "",
+        "name": "Central BFMU 3rd-Floor Staircase Landing (Step 14)",
+        "full_name": "Main Lobby Central U-Shaped Staircase 3rd-Floor Landing Platform — Step 14",
+        "building": "Javier Building",
+        "height": 9.88,
+        "grounded_height": 2.88,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09947752018228,
+              14.573115245136298
+            ],
+            [
+              121.09947888784089,
+              14.573119313994914
+            ],
+            [
+              121.09945666228495,
+              14.573126194704063
+            ],
+            [
+              121.09945529462635,
+              14.573122125845448
+            ],
+            [
+              121.09947752018228,
+              14.573115245136298
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7015,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-BFMU-CENTRAL-T15",
+        "staircase_id": "STAIRS-F3-BFMU-CENTRAL",
+        "step_number": 15,
+        "label": "",
+        "name": "Central BFMU 3rd-Floor Staircase Landing (Step 15)",
+        "full_name": "Main Lobby Central U-Shaped Staircase 3rd-Floor Landing Platform — Step 15",
+        "building": "Javier Building",
+        "height": 10.09,
+        "grounded_height": 3.09,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09947615252366,
+              14.573111176277683
+            ],
+            [
+              121.09947752018228,
+              14.573115245136298
+            ],
+            [
+              121.09945529462635,
+              14.573122125845448
+            ],
+            [
+              121.09945392696774,
+              14.573118056986832
+            ],
+            [
+              121.09947615252366,
+              14.573111176277683
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7016,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-BFMU-CENTRAL-T16",
+        "staircase_id": "STAIRS-F3-BFMU-CENTRAL",
+        "step_number": 16,
+        "label": "",
+        "name": "Central BFMU 3rd-Floor Staircase Landing (Step 16)",
+        "full_name": "Main Lobby Central U-Shaped Staircase 3rd-Floor Landing Platform — Step 16",
+        "building": "Javier Building",
+        "height": 10.29,
+        "grounded_height": 3.29,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09947478702907,
+              14.573107113857134
+            ],
+            [
+              121.09947615252366,
+              14.573111176277683
+            ],
+            [
+              121.09945392696774,
+              14.573118056986832
+            ],
+            [
+              121.09945256147314,
+              14.573113994566283
+            ],
+            [
+              121.09947478702907,
+              14.573107113857134
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7017,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-BFMU-CENTRAL-T17",
+        "staircase_id": "STAIRS-F3-BFMU-CENTRAL",
+        "step_number": 17,
+        "label": "",
+        "name": "Central BFMU 3rd-Floor Staircase Landing (Step 17)",
+        "full_name": "Main Lobby Central U-Shaped Staircase 3rd-Floor Landing Platform — Step 17",
+        "building": "Javier Building",
+        "height": 10.5,
+        "grounded_height": 3.5,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09947341937045,
+              14.573103044998518
+            ],
+            [
+              121.09947478702907,
+              14.573107113857134
+            ],
+            [
+              121.09945256147314,
+              14.573113994566283
+            ],
+            [
+              121.09945119381453,
+              14.573109925707668
+            ],
+            [
+              121.09947341937045,
+              14.573103044998518
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7101,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-MAE-WEST-T01",
+        "staircase_id": "STAIRS-F3-MAE-WEST",
+        "step_number": 1,
+        "label": "",
+        "name": "MAE West Staircase (Step 1)",
+        "full_name": "M.A.E Building West Turn-Around Staircase (Floor 3) — Step 1",
+        "building": "M.A.E Building",
+        "height": 7.21,
+        "grounded_height": 0.21,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09985894872379,
+              14.572656496851277
+            ],
+            [
+              121.09986083476029,
+              14.572661732549365
+            ],
+            [
+              121.09983349829523,
+              14.572670810543226
+            ],
+            [
+              121.09983161225873,
+              14.572665574845136
+            ],
+            [
+              121.09985894872379,
+              14.572656496851277
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7102,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-MAE-WEST-T02",
+        "staircase_id": "STAIRS-F3-MAE-WEST",
+        "step_number": 2,
+        "label": "",
+        "name": "MAE West Staircase (Step 2)",
+        "full_name": "M.A.E Building West Turn-Around Staircase (Floor 3) — Step 2",
+        "building": "M.A.E Building",
+        "height": 7.41,
+        "grounded_height": 0.41,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09985706268728,
+              14.572651261153188
+            ],
+            [
+              121.09985894872379,
+              14.572656496851277
+            ],
+            [
+              121.09983161225873,
+              14.572665574845136
+            ],
+            [
+              121.09982972622223,
+              14.572660339147047
+            ],
+            [
+              121.09985706268728,
+              14.572651261153188
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7103,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-MAE-WEST-T03",
+        "staircase_id": "STAIRS-F3-MAE-WEST",
+        "step_number": 3,
+        "label": "",
+        "name": "MAE West Staircase (Step 3)",
+        "full_name": "M.A.E Building West Turn-Around Staircase (Floor 3) — Step 3",
+        "building": "M.A.E Building",
+        "height": 7.62,
+        "grounded_height": 0.62,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09985517665078,
+              14.5726460254551
+            ],
+            [
+              121.09985706268728,
+              14.572651261153188
+            ],
+            [
+              121.09982972622223,
+              14.572660339147047
+            ],
+            [
+              121.09982784018571,
+              14.572655103448959
+            ],
+            [
+              121.09985517665078,
+              14.5726460254551
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7104,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-MAE-WEST-T04",
+        "staircase_id": "STAIRS-F3-MAE-WEST",
+        "step_number": 4,
+        "label": "",
+        "name": "MAE West Staircase (Step 4)",
+        "full_name": "M.A.E Building West Turn-Around Staircase (Floor 3) — Step 4",
+        "building": "M.A.E Building",
+        "height": 7.82,
+        "grounded_height": 0.82,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09985329061428,
+              14.572640789757012
+            ],
+            [
+              121.09985517665078,
+              14.5726460254551
+            ],
+            [
+              121.09982784018571,
+              14.572655103448959
+            ],
+            [
+              121.09982595414921,
+              14.57264986775087
+            ],
+            [
+              121.09985329061428,
+              14.572640789757012
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7105,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-MAE-WEST-T05",
+        "staircase_id": "STAIRS-F3-MAE-WEST",
+        "step_number": 5,
+        "label": "",
+        "name": "MAE West Staircase (Step 5)",
+        "full_name": "M.A.E Building West Turn-Around Staircase (Floor 3) — Step 5",
+        "building": "M.A.E Building",
+        "height": 8.03,
+        "grounded_height": 1.03,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09985140688062,
+              14.572635560451717
+            ],
+            [
+              121.09985329061428,
+              14.572640789757012
+            ],
+            [
+              121.09982595414921,
+              14.57264986775087
+            ],
+            [
+              121.09982407041556,
+              14.572644638445576
+            ],
+            [
+              121.09985140688062,
+              14.572635560451717
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7106,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-MAE-WEST-T06",
+        "staircase_id": "STAIRS-F3-MAE-WEST",
+        "step_number": 6,
+        "label": "",
+        "name": "MAE West Staircase (Step 6)",
+        "full_name": "M.A.E Building West Turn-Around Staircase (Floor 3) — Step 6",
+        "building": "M.A.E Building",
+        "height": 8.24,
+        "grounded_height": 1.24,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09984952084412,
+              14.572630324753627
+            ],
+            [
+              121.09985140688062,
+              14.572635560451717
+            ],
+            [
+              121.09982407041556,
+              14.572644638445576
+            ],
+            [
+              121.09982218437905,
+              14.572639402747487
+            ],
+            [
+              121.09984952084412,
+              14.572630324753627
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7107,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-MAE-WEST-T07",
+        "staircase_id": "STAIRS-F3-MAE-WEST",
+        "step_number": 7,
+        "label": "",
+        "name": "MAE West Staircase (Step 7)",
+        "full_name": "M.A.E Building West Turn-Around Staircase (Floor 3) — Step 7",
+        "building": "M.A.E Building",
+        "height": 8.44,
+        "grounded_height": 1.44,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09984763480762,
+              14.572625089055538
+            ],
+            [
+              121.09984952084412,
+              14.572630324753627
+            ],
+            [
+              121.09982218437905,
+              14.572639402747487
+            ],
+            [
+              121.09982029834255,
+              14.572634167049399
+            ],
+            [
+              121.09984763480762,
+              14.572625089055538
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7108,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-MAE-WEST-T08",
+        "staircase_id": "STAIRS-F3-MAE-WEST",
+        "step_number": 8,
+        "label": "",
+        "name": "MAE West Staircase (Step 8)",
+        "full_name": "M.A.E Building West Turn-Around Staircase (Floor 3) — Step 8",
+        "building": "M.A.E Building",
+        "height": 8.65,
+        "grounded_height": 1.65,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09984574877112,
+              14.57261985335745
+            ],
+            [
+              121.09984763480762,
+              14.572625089055538
+            ],
+            [
+              121.09982029834255,
+              14.572634167049399
+            ],
+            [
+              121.09981841230605,
+              14.57262893135131
+            ],
+            [
+              121.09984574877112,
+              14.57261985335745
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7109,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-MAE-WEST-T09",
+        "staircase_id": "STAIRS-F3-MAE-WEST",
+        "step_number": 9,
+        "label": "",
+        "name": "MAE West Staircase (Step 9)",
+        "full_name": "M.A.E Building West Turn-Around Staircase (Floor 3) — Step 9",
+        "building": "M.A.E Building",
+        "height": 8.85,
+        "grounded_height": 1.85,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09984284717649,
+              14.572611798437315
+            ],
+            [
+              121.09984574877112,
+              14.57261985335745
+            ],
+            [
+              121.0997910845,
+              14.572638006469655
+            ],
+            [
+              121.09978818290537,
+              14.57262995154952
+            ],
+            [
+              121.09984284717649,
+              14.572611798437315
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7110,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-MAE-WEST-T10",
+        "staircase_id": "STAIRS-F3-MAE-WEST",
+        "step_number": 10,
+        "label": "",
+        "name": "MAE West Staircase (Step 10)",
+        "full_name": "M.A.E Building West Turn-Around Staircase (Floor 3) — Step 10",
+        "building": "M.A.E Building",
+        "height": 9.06,
+        "grounded_height": 2.06,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09981841230605,
+              14.57262893135131
+            ],
+            [
+              121.09982029834255,
+              14.572634167049399
+            ],
+            [
+              121.0997929705365,
+              14.572643242167743
+            ],
+            [
+              121.0997910845,
+              14.572638006469655
+            ],
+            [
+              121.09981841230605,
+              14.57262893135131
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7111,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-MAE-WEST-T11",
+        "staircase_id": "STAIRS-F3-MAE-WEST",
+        "step_number": 11,
+        "label": "",
+        "name": "MAE West Staircase (Step 11)",
+        "full_name": "M.A.E Building West Turn-Around Staircase (Floor 3) — Step 11",
+        "building": "M.A.E Building",
+        "height": 9.26,
+        "grounded_height": 2.26,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09982029834255,
+              14.572634167049399
+            ],
+            [
+              121.09982218437905,
+              14.572639402747487
+            ],
+            [
+              121.099794856573,
+              14.572648477865831
+            ],
+            [
+              121.0997929705365,
+              14.572643242167743
+            ],
+            [
+              121.09982029834255,
+              14.572634167049399
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7112,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-MAE-WEST-T12",
+        "staircase_id": "STAIRS-F3-MAE-WEST",
+        "step_number": 12,
+        "label": "",
+        "name": "MAE West Staircase (Step 12)",
+        "full_name": "M.A.E Building West Turn-Around Staircase (Floor 3) — Step 12",
+        "building": "M.A.E Building",
+        "height": 9.47,
+        "grounded_height": 2.47,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09982218437905,
+              14.572639402747487
+            ],
+            [
+              121.09982407041556,
+              14.572644638445576
+            ],
+            [
+              121.0997967426095,
+              14.572653713563922
+            ],
+            [
+              121.099794856573,
+              14.572648477865831
+            ],
+            [
+              121.09982218437905,
+              14.572639402747487
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7113,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-MAE-WEST-T13",
+        "staircase_id": "STAIRS-F3-MAE-WEST",
+        "step_number": 13,
+        "label": "",
+        "name": "MAE West Staircase (Step 13)",
+        "full_name": "M.A.E Building West Turn-Around Staircase (Floor 3) — Step 13",
+        "building": "M.A.E Building",
+        "height": 9.68,
+        "grounded_height": 2.68,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09982407041556,
+              14.572644638445576
+            ],
+            [
+              121.09982595414921,
+              14.57264986775087
+            ],
+            [
+              121.09979862634316,
+              14.572658942869216
+            ],
+            [
+              121.0997967426095,
+              14.572653713563922
+            ],
+            [
+              121.09982407041556,
+              14.572644638445576
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7114,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-MAE-WEST-T14",
+        "staircase_id": "STAIRS-F3-MAE-WEST",
+        "step_number": 14,
+        "label": "",
+        "name": "MAE West Staircase (Step 14)",
+        "full_name": "M.A.E Building West Turn-Around Staircase (Floor 3) — Step 14",
+        "building": "M.A.E Building",
+        "height": 9.88,
+        "grounded_height": 2.88,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09982595414921,
+              14.57264986775087
+            ],
+            [
+              121.09982784018571,
+              14.572655103448959
+            ],
+            [
+              121.09980051237966,
+              14.572664178567305
+            ],
+            [
+              121.09979862634316,
+              14.572658942869216
+            ],
+            [
+              121.09982595414921,
+              14.57264986775087
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7115,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-MAE-WEST-T15",
+        "staircase_id": "STAIRS-F3-MAE-WEST",
+        "step_number": 15,
+        "label": "",
+        "name": "MAE West Staircase (Step 15)",
+        "full_name": "M.A.E Building West Turn-Around Staircase (Floor 3) — Step 15",
+        "building": "M.A.E Building",
+        "height": 10.09,
+        "grounded_height": 3.09,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09982784018571,
+              14.572655103448959
+            ],
+            [
+              121.09982972622223,
+              14.572660339147047
+            ],
+            [
+              121.09980239841616,
+              14.572669414265393
+            ],
+            [
+              121.09980051237966,
+              14.572664178567305
+            ],
+            [
+              121.09982784018571,
+              14.572655103448959
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7116,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-MAE-WEST-T16",
+        "staircase_id": "STAIRS-F3-MAE-WEST",
+        "step_number": 16,
+        "label": "",
+        "name": "MAE West Staircase (Step 16)",
+        "full_name": "M.A.E Building West Turn-Around Staircase (Floor 3) — Step 16",
+        "building": "M.A.E Building",
+        "height": 10.29,
+        "grounded_height": 3.29,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09982972622223,
+              14.572660339147047
+            ],
+            [
+              121.09983161225873,
+              14.572665574845136
+            ],
+            [
+              121.09980428445267,
+              14.572674649963481
+            ],
+            [
+              121.09980239841616,
+              14.572669414265393
+            ],
+            [
+              121.09982972622223,
+              14.572660339147047
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7117,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-MAE-WEST-T17",
+        "staircase_id": "STAIRS-F3-MAE-WEST",
+        "step_number": 17,
+        "label": "",
+        "name": "MAE West Staircase (Step 17)",
+        "full_name": "M.A.E Building West Turn-Around Staircase (Floor 3) — Step 17",
+        "building": "M.A.E Building",
+        "height": 10.5,
+        "grounded_height": 3.5,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09983161225873,
+              14.572665574845136
+            ],
+            [
+              121.09983349829523,
+              14.572670810543226
+            ],
+            [
+              121.09980617048917,
+              14.57267988566157
+            ],
+            [
+              121.09980428445267,
+              14.572674649963481
+            ],
+            [
+              121.09983161225873,
+              14.572665574845136
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7201,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-MAE-EAST-T01",
+        "staircase_id": "STAIRS-F3-MAE-EAST",
+        "step_number": 1,
+        "label": "",
+        "name": "MAE East Staircase (Step 1)",
+        "full_name": "M.A.E Building East Turn-Around Staircase (Floor 3) — Step 1",
+        "building": "M.A.E Building",
+        "height": 7.21,
+        "grounded_height": 0.21,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09917564100533,
+              14.57288341219159
+            ],
+            [
+              121.09917752704185,
+              14.572888647889679
+            ],
+            [
+              121.09915019057678,
+              14.57289772588354
+            ],
+            [
+              121.09914830454028,
+              14.57289249018545
+            ],
+            [
+              121.09917564100533,
+              14.57288341219159
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7202,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-MAE-EAST-T02",
+        "staircase_id": "STAIRS-F3-MAE-EAST",
+        "step_number": 2,
+        "label": "",
+        "name": "MAE East Staircase (Step 2)",
+        "full_name": "M.A.E Building East Turn-Around Staircase (Floor 3) — Step 2",
+        "building": "M.A.E Building",
+        "height": 7.41,
+        "grounded_height": 0.41,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09917375496883,
+              14.572878176493502
+            ],
+            [
+              121.09917564100533,
+              14.57288341219159
+            ],
+            [
+              121.09914830454028,
+              14.57289249018545
+            ],
+            [
+              121.09914641850376,
+              14.572887254487362
+            ],
+            [
+              121.09917375496883,
+              14.572878176493502
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7203,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-MAE-EAST-T03",
+        "staircase_id": "STAIRS-F3-MAE-EAST",
+        "step_number": 3,
+        "label": "",
+        "name": "MAE East Staircase (Step 3)",
+        "full_name": "M.A.E Building East Turn-Around Staircase (Floor 3) — Step 3",
+        "building": "M.A.E Building",
+        "height": 7.62,
+        "grounded_height": 0.62,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09917186893233,
+              14.572872940795413
+            ],
+            [
+              121.09917375496883,
+              14.572878176493502
+            ],
+            [
+              121.09914641850376,
+              14.572887254487362
+            ],
+            [
+              121.09914453246726,
+              14.572882018789272
+            ],
+            [
+              121.09917186893233,
+              14.572872940795413
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7204,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-MAE-EAST-T04",
+        "staircase_id": "STAIRS-F3-MAE-EAST",
+        "step_number": 4,
+        "label": "",
+        "name": "MAE East Staircase (Step 4)",
+        "full_name": "M.A.E Building East Turn-Around Staircase (Floor 3) — Step 4",
+        "building": "M.A.E Building",
+        "height": 7.82,
+        "grounded_height": 0.82,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09916998289583,
+              14.572867705097325
+            ],
+            [
+              121.09917186893233,
+              14.572872940795413
+            ],
+            [
+              121.09914453246726,
+              14.572882018789272
+            ],
+            [
+              121.09914264643076,
+              14.572876783091184
+            ],
+            [
+              121.09916998289583,
+              14.572867705097325
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7205,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-MAE-EAST-T05",
+        "staircase_id": "STAIRS-F3-MAE-EAST",
+        "step_number": 5,
+        "label": "",
+        "name": "MAE East Staircase (Step 5)",
+        "full_name": "M.A.E Building East Turn-Around Staircase (Floor 3) — Step 5",
+        "building": "M.A.E Building",
+        "height": 8.03,
+        "grounded_height": 1.03,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09916809916217,
+              14.57286247579203
+            ],
+            [
+              121.09916998289583,
+              14.572867705097325
+            ],
+            [
+              121.09914264643076,
+              14.572876783091184
+            ],
+            [
+              121.0991407626971,
+              14.57287155378589
+            ],
+            [
+              121.09916809916217,
+              14.57286247579203
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7206,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-MAE-EAST-T06",
+        "staircase_id": "STAIRS-F3-MAE-EAST",
+        "step_number": 6,
+        "label": "",
+        "name": "MAE East Staircase (Step 6)",
+        "full_name": "M.A.E Building East Turn-Around Staircase (Floor 3) — Step 6",
+        "building": "M.A.E Building",
+        "height": 8.24,
+        "grounded_height": 1.24,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09916621312567,
+              14.57285724009394
+            ],
+            [
+              121.09916809916217,
+              14.57286247579203
+            ],
+            [
+              121.0991407626971,
+              14.57287155378589
+            ],
+            [
+              121.0991388766606,
+              14.5728663180878
+            ],
+            [
+              121.09916621312567,
+              14.57285724009394
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7207,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-MAE-EAST-T07",
+        "staircase_id": "STAIRS-F3-MAE-EAST",
+        "step_number": 7,
+        "label": "",
+        "name": "MAE East Staircase (Step 7)",
+        "full_name": "M.A.E Building East Turn-Around Staircase (Floor 3) — Step 7",
+        "building": "M.A.E Building",
+        "height": 8.44,
+        "grounded_height": 1.44,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09916432708917,
+              14.572852004395852
+            ],
+            [
+              121.09916621312567,
+              14.57285724009394
+            ],
+            [
+              121.0991388766606,
+              14.5728663180878
+            ],
+            [
+              121.0991369906241,
+              14.57286108238971
+            ],
+            [
+              121.09916432708917,
+              14.572852004395852
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7208,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-MAE-EAST-T08",
+        "staircase_id": "STAIRS-F3-MAE-EAST",
+        "step_number": 8,
+        "label": "",
+        "name": "MAE East Staircase (Step 8)",
+        "full_name": "M.A.E Building East Turn-Around Staircase (Floor 3) — Step 8",
+        "building": "M.A.E Building",
+        "height": 8.65,
+        "grounded_height": 1.65,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09916244105266,
+              14.572846768697763
+            ],
+            [
+              121.09916432708917,
+              14.572852004395852
+            ],
+            [
+              121.0991369906241,
+              14.57286108238971
+            ],
+            [
+              121.0991351045876,
+              14.572855846691624
+            ],
+            [
+              121.09916244105266,
+              14.572846768697763
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7209,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-MAE-EAST-T09",
+        "staircase_id": "STAIRS-F3-MAE-EAST",
+        "step_number": 9,
+        "label": "",
+        "name": "MAE East Staircase (Step 9)",
+        "full_name": "M.A.E Building East Turn-Around Staircase (Floor 3) — Step 9",
+        "building": "M.A.E Building",
+        "height": 8.85,
+        "grounded_height": 1.85,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.0991868672641,
+              14.572829638659282
+            ],
+            [
+              121.09918976885872,
+              14.57283769357942
+            ],
+            [
+              121.0991351045876,
+              14.572855846691624
+            ],
+            [
+              121.09913220299298,
+              14.572847791771487
+            ],
+            [
+              121.0991868672641,
+              14.572829638659282
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7210,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-MAE-EAST-T10",
+        "staircase_id": "STAIRS-F3-MAE-EAST",
+        "step_number": 10,
+        "label": "",
+        "name": "MAE East Staircase (Step 10)",
+        "full_name": "M.A.E Building East Turn-Around Staircase (Floor 3) — Step 10",
+        "building": "M.A.E Building",
+        "height": 9.06,
+        "grounded_height": 2.06,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09918976885872,
+              14.57283769357942
+            ],
+            [
+              121.09919165489522,
+              14.572842929277506
+            ],
+            [
+              121.09916432708917,
+              14.572852004395852
+            ],
+            [
+              121.09916244105266,
+              14.572846768697763
+            ],
+            [
+              121.09918976885872,
+              14.57283769357942
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7211,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-MAE-EAST-T11",
+        "staircase_id": "STAIRS-F3-MAE-EAST",
+        "step_number": 11,
+        "label": "",
+        "name": "MAE East Staircase (Step 11)",
+        "full_name": "M.A.E Building East Turn-Around Staircase (Floor 3) — Step 11",
+        "building": "M.A.E Building",
+        "height": 9.26,
+        "grounded_height": 2.26,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09919165489522,
+              14.572842929277506
+            ],
+            [
+              121.09919354093172,
+              14.572848164975596
+            ],
+            [
+              121.09916621312567,
+              14.57285724009394
+            ],
+            [
+              121.09916432708917,
+              14.572852004395852
+            ],
+            [
+              121.09919165489522,
+              14.572842929277506
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7212,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-MAE-EAST-T12",
+        "staircase_id": "STAIRS-F3-MAE-EAST",
+        "step_number": 12,
+        "label": "",
+        "name": "MAE East Staircase (Step 12)",
+        "full_name": "M.A.E Building East Turn-Around Staircase (Floor 3) — Step 12",
+        "building": "M.A.E Building",
+        "height": 9.47,
+        "grounded_height": 2.47,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09919354093172,
+              14.572848164975596
+            ],
+            [
+              121.09919542696822,
+              14.572853400673685
+            ],
+            [
+              121.09916809916217,
+              14.57286247579203
+            ],
+            [
+              121.09916621312567,
+              14.57285724009394
+            ],
+            [
+              121.09919354093172,
+              14.572848164975596
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7213,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-MAE-EAST-T13",
+        "staircase_id": "STAIRS-F3-MAE-EAST",
+        "step_number": 13,
+        "label": "",
+        "name": "MAE East Staircase (Step 13)",
+        "full_name": "M.A.E Building East Turn-Around Staircase (Floor 3) — Step 13",
+        "building": "M.A.E Building",
+        "height": 9.68,
+        "grounded_height": 2.68,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09919542696822,
+              14.572853400673685
+            ],
+            [
+              121.09919731070188,
+              14.57285862997898
+            ],
+            [
+              121.09916998289583,
+              14.572867705097325
+            ],
+            [
+              121.09916809916217,
+              14.57286247579203
+            ],
+            [
+              121.09919542696822,
+              14.572853400673685
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7214,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-MAE-EAST-T14",
+        "staircase_id": "STAIRS-F3-MAE-EAST",
+        "step_number": 14,
+        "label": "",
+        "name": "MAE East Staircase (Step 14)",
+        "full_name": "M.A.E Building East Turn-Around Staircase (Floor 3) — Step 14",
+        "building": "M.A.E Building",
+        "height": 9.88,
+        "grounded_height": 2.88,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09919731070188,
+              14.57285862997898
+            ],
+            [
+              121.09919919673838,
+              14.572863865677068
+            ],
+            [
+              121.09917186893233,
+              14.572872940795413
+            ],
+            [
+              121.09916998289583,
+              14.572867705097325
+            ],
+            [
+              121.09919731070188,
+              14.57285862997898
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7215,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-MAE-EAST-T15",
+        "staircase_id": "STAIRS-F3-MAE-EAST",
+        "step_number": 15,
+        "label": "",
+        "name": "MAE East Staircase (Step 15)",
+        "full_name": "M.A.E Building East Turn-Around Staircase (Floor 3) — Step 15",
+        "building": "M.A.E Building",
+        "height": 10.09,
+        "grounded_height": 3.09,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09919919673838,
+              14.572863865677068
+            ],
+            [
+              121.09920108277488,
+              14.572869101375158
+            ],
+            [
+              121.09917375496883,
+              14.572878176493502
+            ],
+            [
+              121.09917186893233,
+              14.572872940795413
+            ],
+            [
+              121.09919919673838,
+              14.572863865677068
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7216,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-MAE-EAST-T16",
+        "staircase_id": "STAIRS-F3-MAE-EAST",
+        "step_number": 16,
+        "label": "",
+        "name": "MAE East Staircase (Step 16)",
+        "full_name": "M.A.E Building East Turn-Around Staircase (Floor 3) — Step 16",
+        "building": "M.A.E Building",
+        "height": 10.29,
+        "grounded_height": 3.29,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09920108277488,
+              14.572869101375158
+            ],
+            [
+              121.0992029688114,
+              14.572874337073246
+            ],
+            [
+              121.09917564100533,
+              14.57288341219159
+            ],
+            [
+              121.09917375496883,
+              14.572878176493502
+            ],
+            [
+              121.09920108277488,
+              14.572869101375158
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7217,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-MAE-EAST-T17",
+        "staircase_id": "STAIRS-F3-MAE-EAST",
+        "step_number": 17,
+        "label": "",
+        "name": "MAE East Staircase (Step 17)",
+        "full_name": "M.A.E Building East Turn-Around Staircase (Floor 3) — Step 17",
+        "building": "M.A.E Building",
+        "height": 10.5,
+        "grounded_height": 3.5,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.0992029688114,
+              14.572874337073246
+            ],
+            [
+              121.0992048548479,
+              14.572879572771335
+            ],
+            [
+              121.09917752704185,
+              14.572888647889679
+            ],
+            [
+              121.09917564100533,
+              14.57288341219159
+            ],
+            [
+              121.0992029688114,
+              14.572874337073246
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7301,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-JAVIER-WEST-T01",
+        "staircase_id": "STAIRS-F3-JAVIER-WEST",
+        "step_number": 1,
+        "label": "",
+        "name": "Javier West Wing Staircase (Step 1)",
+        "full_name": "Javier Building West Wing U-Shaped Staircase (Floor 3) — Step 1",
+        "building": "Javier Building",
+        "height": 7.21,
+        "grounded_height": 0.21,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09995473589714,
+              14.573056398928376
+            ],
+            [
+              121.09996512317774,
+              14.573087301652041
+            ],
+            [
+              121.0999567700657,
+              14.573089887654145
+            ],
+            [
+              121.09994638278512,
+              14.57305898493048
+            ],
+            [
+              121.09995473589714,
+              14.573056398928376
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7302,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-JAVIER-WEST-T02",
+        "staircase_id": "STAIRS-F3-JAVIER-WEST",
+        "step_number": 2,
+        "label": "",
+        "name": "Javier West Wing Staircase (Step 2)",
+        "full_name": "Javier Building West Wing U-Shaped Staircase (Floor 3) — Step 2",
+        "building": "Javier Building",
+        "height": 7.41,
+        "grounded_height": 0.41,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.0999630977285,
+              14.573053810226893
+            ],
+            [
+              121.0999734850091,
+              14.573084712950559
+            ],
+            [
+              121.09996512317774,
+              14.573087301652041
+            ],
+            [
+              121.09995473589714,
+              14.573056398928376
+            ],
+            [
+              121.0999630977285,
+              14.573053810226893
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7303,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-JAVIER-WEST-T03",
+        "staircase_id": "STAIRS-F3-JAVIER-WEST",
+        "step_number": 3,
+        "label": "",
+        "name": "Javier West Wing Staircase (Step 3)",
+        "full_name": "Javier Building West Wing U-Shaped Staircase (Floor 3) — Step 3",
+        "building": "Javier Building",
+        "height": 7.62,
+        "grounded_height": 0.62,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09997145084054,
+              14.57305122422479
+            ],
+            [
+              121.09998183812112,
+              14.573082126948455
+            ],
+            [
+              121.0999734850091,
+              14.573084712950559
+            ],
+            [
+              121.0999630977285,
+              14.573053810226893
+            ],
+            [
+              121.09997145084054,
+              14.57305122422479
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7304,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-JAVIER-WEST-T04",
+        "staircase_id": "STAIRS-F3-JAVIER-WEST",
+        "step_number": 4,
+        "label": "",
+        "name": "Javier West Wing Staircase (Step 4)",
+        "full_name": "Javier Building West Wing U-Shaped Staircase (Floor 3) — Step 4",
+        "building": "Javier Building",
+        "height": 7.82,
+        "grounded_height": 0.82,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09997981267189,
+              14.57304863552331
+            ],
+            [
+              121.09999019995249,
+              14.573079538246976
+            ],
+            [
+              121.09998183812112,
+              14.573082126948455
+            ],
+            [
+              121.09997145084054,
+              14.57305122422479
+            ],
+            [
+              121.09997981267189,
+              14.57304863552331
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7305,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-JAVIER-WEST-T05",
+        "staircase_id": "STAIRS-F3-JAVIER-WEST",
+        "step_number": 5,
+        "label": "",
+        "name": "Javier West Wing Staircase (Step 5)",
+        "full_name": "Javier Building West Wing U-Shaped Staircase (Floor 3) — Step 5",
+        "building": "Javier Building",
+        "height": 8.03,
+        "grounded_height": 1.03,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09998816578394,
+              14.573046049521203
+            ],
+            [
+              121.09999855306452,
+              14.573076952244868
+            ],
+            [
+              121.09999019995249,
+              14.573079538246976
+            ],
+            [
+              121.09997981267189,
+              14.57304863552331
+            ],
+            [
+              121.09998816578394,
+              14.573046049521203
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7306,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-JAVIER-WEST-T06",
+        "staircase_id": "STAIRS-F3-JAVIER-WEST",
+        "step_number": 6,
+        "label": "",
+        "name": "Javier West Wing Staircase (Step 6)",
+        "full_name": "Javier Building West Wing U-Shaped Staircase (Floor 3) — Step 6",
+        "building": "Javier Building",
+        "height": 8.24,
+        "grounded_height": 1.24,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09999651889598,
+              14.573043463519099
+            ],
+            [
+              121.10000690617656,
+              14.573074366242764
+            ],
+            [
+              121.09999855306452,
+              14.573076952244868
+            ],
+            [
+              121.09998816578394,
+              14.573046049521203
+            ],
+            [
+              121.09999651889598,
+              14.573043463519099
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7307,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-JAVIER-WEST-T07",
+        "staircase_id": "STAIRS-F3-JAVIER-WEST",
+        "step_number": 7,
+        "label": "",
+        "name": "Javier West Wing Staircase (Step 7)",
+        "full_name": "Javier Building West Wing U-Shaped Staircase (Floor 3) — Step 7",
+        "building": "Javier Building",
+        "height": 8.44,
+        "grounded_height": 1.44,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.10000488072734,
+              14.573040874817616
+            ],
+            [
+              121.10001526800792,
+              14.573071777541282
+            ],
+            [
+              121.10000690617656,
+              14.573074366242764
+            ],
+            [
+              121.09999651889598,
+              14.573043463519099
+            ],
+            [
+              121.10000488072734,
+              14.573040874817616
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7308,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-JAVIER-WEST-T08",
+        "staircase_id": "STAIRS-F3-JAVIER-WEST",
+        "step_number": 8,
+        "label": "",
+        "name": "Javier West Wing Staircase (Step 8)",
+        "full_name": "Javier Building West Wing U-Shaped Staircase (Floor 3) — Step 8",
+        "building": "Javier Building",
+        "height": 8.65,
+        "grounded_height": 1.65,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.10001323383936,
+              14.573038288815512
+            ],
+            [
+              121.10002362111995,
+              14.573069191539178
+            ],
+            [
+              121.10001526800792,
+              14.573071777541282
+            ],
+            [
+              121.10000488072734,
+              14.573040874817616
+            ],
+            [
+              121.10001323383936,
+              14.573038288815512
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7309,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-JAVIER-WEST-T09",
+        "staircase_id": "STAIRS-F3-JAVIER-WEST",
+        "step_number": 9,
+        "label": "",
+        "name": "Javier West Wing Staircase (Step 9)",
+        "full_name": "Javier Building West Wing U-Shaped Staircase (Floor 3) — Step 9",
+        "building": "Javier Building",
+        "height": 8.85,
+        "grounded_height": 1.85,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.10002379294028,
+              14.573035019871307
+            ],
+            [
+              121.10004456966547,
+              14.573096831756702
+            ],
+            [
+              121.10003401056456,
+              14.573100100700907
+            ],
+            [
+              121.10001323383936,
+              14.573038288815512
+            ],
+            [
+              121.10002379294028,
+              14.573035019871307
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7310,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-JAVIER-WEST-T10",
+        "staircase_id": "STAIRS-F3-JAVIER-WEST",
+        "step_number": 10,
+        "label": "",
+        "name": "Javier West Wing Staircase (Step 10)",
+        "full_name": "Javier Building West Wing U-Shaped Staircase (Floor 3) — Step 10",
+        "building": "Javier Building",
+        "height": 9.06,
+        "grounded_height": 2.06,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.10002362111995,
+              14.573069191539178
+            ],
+            [
+              121.10003401056456,
+              14.573100100700907
+            ],
+            [
+              121.10002565745252,
+              14.573102686703011
+            ],
+            [
+              121.10001526800792,
+              14.573071777541282
+            ],
+            [
+              121.10002362111995,
+              14.573069191539178
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7311,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-JAVIER-WEST-T11",
+        "staircase_id": "STAIRS-F3-JAVIER-WEST",
+        "step_number": 11,
+        "label": "",
+        "name": "Javier West Wing Staircase (Step 11)",
+        "full_name": "Javier Building West Wing U-Shaped Staircase (Floor 3) — Step 11",
+        "building": "Javier Building",
+        "height": 9.26,
+        "grounded_height": 2.26,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.10001526800792,
+              14.573071777541282
+            ],
+            [
+              121.10002565745252,
+              14.573102686703011
+            ],
+            [
+              121.10001729562116,
+              14.573105275404494
+            ],
+            [
+              121.10000690617656,
+              14.573074366242764
+            ],
+            [
+              121.10001526800792,
+              14.573071777541282
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7312,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-JAVIER-WEST-T12",
+        "staircase_id": "STAIRS-F3-JAVIER-WEST",
+        "step_number": 12,
+        "label": "",
+        "name": "Javier West Wing Staircase (Step 12)",
+        "full_name": "Javier Building West Wing U-Shaped Staircase (Floor 3) — Step 12",
+        "building": "Javier Building",
+        "height": 9.47,
+        "grounded_height": 2.47,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.10000690617656,
+              14.573074366242764
+            ],
+            [
+              121.10001729562116,
+              14.573105275404494
+            ],
+            [
+              121.10000894250912,
+              14.573107861406598
+            ],
+            [
+              121.09999855306452,
+              14.573076952244868
+            ],
+            [
+              121.10000690617656,
+              14.573074366242764
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7313,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-JAVIER-WEST-T13",
+        "staircase_id": "STAIRS-F3-JAVIER-WEST",
+        "step_number": 13,
+        "label": "",
+        "name": "Javier West Wing Staircase (Step 13)",
+        "full_name": "Javier Building West Wing U-Shaped Staircase (Floor 3) — Step 13",
+        "building": "Javier Building",
+        "height": 9.68,
+        "grounded_height": 2.68,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09999855306452,
+              14.573076952244868
+            ],
+            [
+              121.10000894250912,
+              14.573107861406598
+            ],
+            [
+              121.10000058939708,
+              14.573110447408705
+            ],
+            [
+              121.09999019995249,
+              14.573079538246976
+            ],
+            [
+              121.09999855306452,
+              14.573076952244868
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7314,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-JAVIER-WEST-T14",
+        "staircase_id": "STAIRS-F3-JAVIER-WEST",
+        "step_number": 14,
+        "label": "",
+        "name": "Javier West Wing Staircase (Step 14)",
+        "full_name": "Javier Building West Wing U-Shaped Staircase (Floor 3) — Step 14",
+        "building": "Javier Building",
+        "height": 9.88,
+        "grounded_height": 2.88,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09999019995249,
+              14.573079538246976
+            ],
+            [
+              121.10000058939708,
+              14.573110447408705
+            ],
+            [
+              121.09999222756574,
+              14.573113036110184
+            ],
+            [
+              121.09998183812112,
+              14.573082126948455
+            ],
+            [
+              121.09999019995249,
+              14.573079538246976
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7315,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-JAVIER-WEST-T15",
+        "staircase_id": "STAIRS-F3-JAVIER-WEST",
+        "step_number": 15,
+        "label": "",
+        "name": "Javier West Wing Staircase (Step 15)",
+        "full_name": "Javier Building West Wing U-Shaped Staircase (Floor 3) — Step 15",
+        "building": "Javier Building",
+        "height": 10.09,
+        "grounded_height": 3.09,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09998183812112,
+              14.573082126948455
+            ],
+            [
+              121.09999222756574,
+              14.573113036110184
+            ],
+            [
+              121.0999838744537,
+              14.573115622112288
+            ],
+            [
+              121.0999734850091,
+              14.573084712950559
+            ],
+            [
+              121.09998183812112,
+              14.573082126948455
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7316,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-JAVIER-WEST-T16",
+        "staircase_id": "STAIRS-F3-JAVIER-WEST",
+        "step_number": 16,
+        "label": "",
+        "name": "Javier West Wing Staircase (Step 16)",
+        "full_name": "Javier Building West Wing U-Shaped Staircase (Floor 3) — Step 16",
+        "building": "Javier Building",
+        "height": 10.29,
+        "grounded_height": 3.29,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.0999734850091,
+              14.573084712950559
+            ],
+            [
+              121.0999838744537,
+              14.573115622112288
+            ],
+            [
+              121.09997551262234,
+              14.573118210813771
+            ],
+            [
+              121.09996512317774,
+              14.573087301652041
+            ],
+            [
+              121.0999734850091,
+              14.573084712950559
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7317,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-JAVIER-WEST-T17",
+        "staircase_id": "STAIRS-F3-JAVIER-WEST",
+        "step_number": 17,
+        "label": "",
+        "name": "Javier West Wing Staircase (Step 17)",
+        "full_name": "Javier Building West Wing U-Shaped Staircase (Floor 3) — Step 17",
+        "building": "Javier Building",
+        "height": 10.5,
+        "grounded_height": 3.5,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09996512317774,
+              14.573087301652041
+            ],
+            [
+              121.09997551262234,
+              14.573118210813771
+            ],
+            [
+              121.0999671595103,
+              14.573120796815875
+            ],
+            [
+              121.0999567700657,
+              14.573089887654145
+            ],
+            [
+              121.09996512317774,
+              14.573087301652041
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7401,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-JAVIER-EAST-T01",
+        "staircase_id": "STAIRS-F3-JAVIER-EAST",
+        "step_number": 1,
+        "label": "",
+        "name": "Javier East Wing Staircase (Step 1)",
+        "full_name": "Javier Building East Wing U-Shaped Staircase (Floor 3) — Step 1",
+        "building": "Javier Building",
+        "height": 7.21,
+        "grounded_height": 0.21,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09909308361695,
+              14.573323153953444
+            ],
+            [
+              121.09910347089753,
+              14.57335405667711
+            ],
+            [
+              121.0990951177855,
+              14.573356642679213
+            ],
+            [
+              121.09908473050491,
+              14.573325739955548
+            ],
+            [
+              121.09909308361695,
+              14.573323153953444
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7402,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-JAVIER-EAST-T02",
+        "staircase_id": "STAIRS-F3-JAVIER-EAST",
+        "step_number": 2,
+        "label": "",
+        "name": "Javier East Wing Staircase (Step 2)",
+        "full_name": "Javier Building East Wing U-Shaped Staircase (Floor 3) — Step 2",
+        "building": "Javier Building",
+        "height": 7.41,
+        "grounded_height": 0.41,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09908473050491,
+              14.573325739955548
+            ],
+            [
+              121.0990951177855,
+              14.573356642679213
+            ],
+            [
+              121.09908675595413,
+              14.573359231380694
+            ],
+            [
+              121.09907636867355,
+              14.57332832865703
+            ],
+            [
+              121.09908473050491,
+              14.573325739955548
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7403,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-JAVIER-EAST-T03",
+        "staircase_id": "STAIRS-F3-JAVIER-EAST",
+        "step_number": 3,
+        "label": "",
+        "name": "Javier East Wing Staircase (Step 3)",
+        "full_name": "Javier Building East Wing U-Shaped Staircase (Floor 3) — Step 3",
+        "building": "Javier Building",
+        "height": 7.62,
+        "grounded_height": 0.62,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09907636867355,
+              14.57332832865703
+            ],
+            [
+              121.09908675595413,
+              14.573359231380694
+            ],
+            [
+              121.0990784028421,
+              14.5733618173828
+            ],
+            [
+              121.09906801556151,
+              14.573330914659135
+            ],
+            [
+              121.09907636867355,
+              14.57332832865703
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7404,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-JAVIER-EAST-T04",
+        "staircase_id": "STAIRS-F3-JAVIER-EAST",
+        "step_number": 4,
+        "label": "",
+        "name": "Javier East Wing Staircase (Step 4)",
+        "full_name": "Javier Building East Wing U-Shaped Staircase (Floor 3) — Step 4",
+        "building": "Javier Building",
+        "height": 7.82,
+        "grounded_height": 0.82,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09906801556151,
+              14.573330914659135
+            ],
+            [
+              121.0990784028421,
+              14.5733618173828
+            ],
+            [
+              121.09907004973007,
+              14.573364403384904
+            ],
+            [
+              121.09905966244949,
+              14.573333500661239
+            ],
+            [
+              121.09906801556151,
+              14.573330914659135
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7405,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-JAVIER-EAST-T05",
+        "staircase_id": "STAIRS-F3-JAVIER-EAST",
+        "step_number": 5,
+        "label": "",
+        "name": "Javier East Wing Staircase (Step 5)",
+        "full_name": "Javier Building East Wing U-Shaped Staircase (Floor 3) — Step 5",
+        "building": "Javier Building",
+        "height": 8.03,
+        "grounded_height": 1.03,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09905966244949,
+              14.573333500661239
+            ],
+            [
+              121.09907004973007,
+              14.573364403384904
+            ],
+            [
+              121.09906168789871,
+              14.573366992086385
+            ],
+            [
+              121.09905130061813,
+              14.573336089362721
+            ],
+            [
+              121.09905966244949,
+              14.573333500661239
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7406,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-JAVIER-EAST-T06",
+        "staircase_id": "STAIRS-F3-JAVIER-EAST",
+        "step_number": 6,
+        "label": "",
+        "name": "Javier East Wing Staircase (Step 6)",
+        "full_name": "Javier Building East Wing U-Shaped Staircase (Floor 3) — Step 6",
+        "building": "Javier Building",
+        "height": 8.24,
+        "grounded_height": 1.24,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09905130061813,
+              14.573336089362721
+            ],
+            [
+              121.09906168789871,
+              14.573366992086385
+            ],
+            [
+              121.09905333478667,
+              14.573369578088489
+            ],
+            [
+              121.09904294750609,
+              14.573338675364825
+            ],
+            [
+              121.09905130061813,
+              14.573336089362721
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7407,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-JAVIER-EAST-T07",
+        "staircase_id": "STAIRS-F3-JAVIER-EAST",
+        "step_number": 7,
+        "label": "",
+        "name": "Javier East Wing Staircase (Step 7)",
+        "full_name": "Javier Building East Wing U-Shaped Staircase (Floor 3) — Step 7",
+        "building": "Javier Building",
+        "height": 8.44,
+        "grounded_height": 1.44,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09904294750609,
+              14.573338675364825
+            ],
+            [
+              121.09905333478667,
+              14.573369578088489
+            ],
+            [
+              121.09904497295531,
+              14.573372166789971
+            ],
+            [
+              121.09903458567473,
+              14.573341264066308
+            ],
+            [
+              121.09904294750609,
+              14.573338675364825
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7408,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-JAVIER-EAST-T08",
+        "staircase_id": "STAIRS-F3-JAVIER-EAST",
+        "step_number": 8,
+        "label": "",
+        "name": "Javier East Wing Staircase (Step 8)",
+        "full_name": "Javier Building East Wing U-Shaped Staircase (Floor 3) — Step 8",
+        "building": "Javier Building",
+        "height": 8.65,
+        "grounded_height": 1.65,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09903458567473,
+              14.573341264066308
+            ],
+            [
+              121.09904497295531,
+              14.573372166789971
+            ],
+            [
+              121.09903661984328,
+              14.573374752792075
+            ],
+            [
+              121.0990262325627,
+              14.573343850068412
+            ],
+            [
+              121.09903458567473,
+              14.573341264066308
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7409,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-JAVIER-EAST-T09",
+        "staircase_id": "STAIRS-F3-JAVIER-EAST",
+        "step_number": 9,
+        "label": "",
+        "name": "Javier East Wing Staircase (Step 9)",
+        "full_name": "Javier Building East Wing U-Shaped Staircase (Floor 3) — Step 9",
+        "building": "Javier Building",
+        "height": 8.85,
+        "grounded_height": 1.85,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.0990262325627,
+              14.573343850068412
+            ],
+            [
+              121.09904700928787,
+              14.573405661953807
+            ],
+            [
+              121.09903645018696,
+              14.573408930898012
+            ],
+            [
+              121.09901567346178,
+              14.573347119012617
+            ],
+            [
+              121.0990262325627,
+              14.573343850068412
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7410,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-JAVIER-EAST-T10",
+        "staircase_id": "STAIRS-F3-JAVIER-EAST",
+        "step_number": 10,
+        "label": "",
+        "name": "Javier East Wing Staircase (Step 10)",
+        "full_name": "Javier Building East Wing U-Shaped Staircase (Floor 3) — Step 10",
+        "building": "Javier Building",
+        "height": 9.06,
+        "grounded_height": 2.06,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09904497295531,
+              14.573372166789971
+            ],
+            [
+              121.09905536239991,
+              14.573403075951703
+            ],
+            [
+              121.09904700928787,
+              14.573405661953807
+            ],
+            [
+              121.09903661984328,
+              14.573374752792075
+            ],
+            [
+              121.09904497295531,
+              14.573372166789971
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7411,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-JAVIER-EAST-T11",
+        "staircase_id": "STAIRS-F3-JAVIER-EAST",
+        "step_number": 11,
+        "label": "",
+        "name": "Javier East Wing Staircase (Step 11)",
+        "full_name": "Javier Building East Wing U-Shaped Staircase (Floor 3) — Step 11",
+        "building": "Javier Building",
+        "height": 9.26,
+        "grounded_height": 2.26,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09905333478667,
+              14.573369578088489
+            ],
+            [
+              121.09906372423127,
+              14.57340048725022
+            ],
+            [
+              121.09905536239991,
+              14.573403075951703
+            ],
+            [
+              121.09904497295531,
+              14.573372166789971
+            ],
+            [
+              121.09905333478667,
+              14.573369578088489
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7412,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-JAVIER-EAST-T12",
+        "staircase_id": "STAIRS-F3-JAVIER-EAST",
+        "step_number": 12,
+        "label": "",
+        "name": "Javier East Wing Staircase (Step 12)",
+        "full_name": "Javier Building East Wing U-Shaped Staircase (Floor 3) — Step 12",
+        "building": "Javier Building",
+        "height": 9.47,
+        "grounded_height": 2.47,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09906168789871,
+              14.573366992086385
+            ],
+            [
+              121.09907207734331,
+              14.573397901248116
+            ],
+            [
+              121.09906372423127,
+              14.57340048725022
+            ],
+            [
+              121.09905333478667,
+              14.573369578088489
+            ],
+            [
+              121.09906168789871,
+              14.573366992086385
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7413,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-JAVIER-EAST-T13",
+        "staircase_id": "STAIRS-F3-JAVIER-EAST",
+        "step_number": 13,
+        "label": "",
+        "name": "Javier East Wing Staircase (Step 13)",
+        "full_name": "Javier Building East Wing U-Shaped Staircase (Floor 3) — Step 13",
+        "building": "Javier Building",
+        "height": 9.68,
+        "grounded_height": 2.68,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09907004973007,
+              14.573364403384904
+            ],
+            [
+              121.09908043917467,
+              14.573395312546634
+            ],
+            [
+              121.09907207734331,
+              14.573397901248116
+            ],
+            [
+              121.09906168789871,
+              14.573366992086385
+            ],
+            [
+              121.09907004973007,
+              14.573364403384904
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7414,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-JAVIER-EAST-T14",
+        "staircase_id": "STAIRS-F3-JAVIER-EAST",
+        "step_number": 14,
+        "label": "",
+        "name": "Javier East Wing Staircase (Step 14)",
+        "full_name": "Javier Building East Wing U-Shaped Staircase (Floor 3) — Step 14",
+        "building": "Javier Building",
+        "height": 9.88,
+        "grounded_height": 2.88,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.0990784028421,
+              14.5733618173828
+            ],
+            [
+              121.0990887922867,
+              14.57339272654453
+            ],
+            [
+              121.09908043917467,
+              14.573395312546634
+            ],
+            [
+              121.09907004973007,
+              14.573364403384904
+            ],
+            [
+              121.0990784028421,
+              14.5733618173828
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7415,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-JAVIER-EAST-T15",
+        "staircase_id": "STAIRS-F3-JAVIER-EAST",
+        "step_number": 15,
+        "label": "",
+        "name": "Javier East Wing Staircase (Step 15)",
+        "full_name": "Javier Building East Wing U-Shaped Staircase (Floor 3) — Step 15",
+        "building": "Javier Building",
+        "height": 10.09,
+        "grounded_height": 3.09,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09908675595413,
+              14.573359231380694
+            ],
+            [
+              121.09909714539873,
+              14.573390140542426
+            ],
+            [
+              121.0990887922867,
+              14.57339272654453
+            ],
+            [
+              121.0990784028421,
+              14.5733618173828
+            ],
+            [
+              121.09908675595413,
+              14.573359231380694
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7416,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-JAVIER-EAST-T16",
+        "staircase_id": "STAIRS-F3-JAVIER-EAST",
+        "step_number": 16,
+        "label": "",
+        "name": "Javier East Wing Staircase (Step 16)",
+        "full_name": "Javier Building East Wing U-Shaped Staircase (Floor 3) — Step 16",
+        "building": "Javier Building",
+        "height": 10.29,
+        "grounded_height": 3.29,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.0990951177855,
+              14.573356642679213
+            ],
+            [
+              121.09910550723009,
+              14.573387551840943
+            ],
+            [
+              121.09909714539873,
+              14.573390140542426
+            ],
+            [
+              121.09908675595413,
+              14.573359231380694
+            ],
+            [
+              121.0990951177855,
+              14.573356642679213
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7417,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-JAVIER-EAST-T17",
+        "staircase_id": "STAIRS-F3-JAVIER-EAST",
+        "step_number": 17,
+        "label": "",
+        "name": "Javier East Wing Staircase (Step 17)",
+        "full_name": "Javier Building East Wing U-Shaped Staircase (Floor 3) — Step 17",
+        "building": "Javier Building",
+        "height": 10.5,
+        "grounded_height": 3.5,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09910347089753,
+              14.57335405667711
+            ],
+            [
+              121.09911386034213,
+              14.573384965838839
+            ],
+            [
+              121.09910550723009,
+              14.573387551840943
+            ],
+            [
+              121.0990951177855,
+              14.573356642679213
+            ],
+            [
+              121.09910347089753,
+              14.57335405667711
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7501,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-CED-T01",
+        "staircase_id": "STAIRS-F3-CED",
+        "step_number": 1,
+        "label": "",
+        "name": "CED Staircase (Step 1)",
+        "full_name": "CED Building U-Shaped Staircase (Floor 3) — Step 1",
+        "building": "CED Building",
+        "height": 7.27,
+        "grounded_height": 0.27,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.0990996037018,
+              14.572964288832813
+            ],
+            [
+              121.09910320841709,
+              14.572974958804934
+            ],
+            [
+              121.09909880635823,
+              14.57297618823751
+            ],
+            [
+              121.09909520164292,
+              14.572965518265388
+            ],
+            [
+              121.0990996037018,
+              14.572964288832813
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7502,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-CED-T02",
+        "staircase_id": "STAIRS-F3-CED",
+        "step_number": 2,
+        "label": "",
+        "name": "CED Staircase (Step 2)",
+        "full_name": "CED Building U-Shaped Staircase (Floor 3) — Step 2",
+        "building": "CED Building",
+        "height": 7.54,
+        "grounded_height": 0.54,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09910400576068,
+              14.572963059400232
+            ],
+            [
+              121.09910761047597,
+              14.572973729372354
+            ],
+            [
+              121.09910320841709,
+              14.572974958804934
+            ],
+            [
+              121.0990996037018,
+              14.572964288832813
+            ],
+            [
+              121.09910400576068,
+              14.572963059400232
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7503,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-CED-T03",
+        "staircase_id": "STAIRS-F3-CED",
+        "step_number": 3,
+        "label": "",
+        "name": "CED Staircase (Step 3)",
+        "full_name": "CED Building U-Shaped Staircase (Floor 3) — Step 3",
+        "building": "CED Building",
+        "height": 7.81,
+        "grounded_height": 0.81,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09910840781956,
+              14.572961829967653
+            ],
+            [
+              121.09911201253485,
+              14.572972499939775
+            ],
+            [
+              121.09910761047597,
+              14.572973729372354
+            ],
+            [
+              121.09910400576068,
+              14.572963059400232
+            ],
+            [
+              121.09910840781956,
+              14.572961829967653
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7504,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-CED-T04",
+        "staircase_id": "STAIRS-F3-CED",
+        "step_number": 4,
+        "label": "",
+        "name": "CED Staircase (Step 4)",
+        "full_name": "CED Building U-Shaped Staircase (Floor 3) — Step 4",
+        "building": "CED Building",
+        "height": 8.08,
+        "grounded_height": 1.08,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09911280068832,
+              14.57296060310174
+            ],
+            [
+              121.09911640540362,
+              14.572971273073863
+            ],
+            [
+              121.09911201253485,
+              14.572972499939775
+            ],
+            [
+              121.09910840781956,
+              14.572961829967653
+            ],
+            [
+              121.09911280068832,
+              14.57296060310174
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7505,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-CED-T05",
+        "staircase_id": "STAIRS-F3-CED",
+        "step_number": 5,
+        "label": "",
+        "name": "CED Staircase (Step 5)",
+        "full_name": "CED Building U-Shaped Staircase (Floor 3) — Step 5",
+        "building": "CED Building",
+        "height": 8.35,
+        "grounded_height": 1.35,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.0991172027472,
+              14.572959373669164
+            ],
+            [
+              121.09912080746248,
+              14.572970043641286
+            ],
+            [
+              121.09911640540362,
+              14.572971273073863
+            ],
+            [
+              121.09911280068832,
+              14.57296060310174
+            ],
+            [
+              121.0991172027472,
+              14.572959373669164
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7506,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-CED-T06",
+        "staircase_id": "STAIRS-F3-CED",
+        "step_number": 6,
+        "label": "",
+        "name": "CED Staircase (Step 6)",
+        "full_name": "CED Building U-Shaped Staircase (Floor 3) — Step 6",
+        "building": "CED Building",
+        "height": 8.62,
+        "grounded_height": 1.62,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09912160480607,
+              14.572958144236585
+            ],
+            [
+              121.09912520952136,
+              14.572968814208707
+            ],
+            [
+              121.09912080746248,
+              14.572970043641286
+            ],
+            [
+              121.0991172027472,
+              14.572959373669164
+            ],
+            [
+              121.09912160480607,
+              14.572958144236585
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7507,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-CED-T07",
+        "staircase_id": "STAIRS-F3-CED",
+        "step_number": 7,
+        "label": "",
+        "name": "CED Staircase (Step 7)",
+        "full_name": "CED Building U-Shaped Staircase (Floor 3) — Step 7",
+        "building": "CED Building",
+        "height": 8.88,
+        "grounded_height": 1.88,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09912680639452,
+              14.572945021869879
+            ],
+            [
+              121.0991340136391,
+              14.572966355343551
+            ],
+            [
+              121.09912520952136,
+              14.572968814208707
+            ],
+            [
+              121.09911800227678,
+              14.572947480735035
+            ],
+            [
+              121.09912680639452,
+              14.572945021869879
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7508,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-CED-T08",
+        "staircase_id": "STAIRS-F3-CED",
+        "step_number": 8,
+        "label": "",
+        "name": "CED Staircase (Step 8)",
+        "full_name": "CED Building U-Shaped Staircase (Floor 3) — Step 8",
+        "building": "CED Building",
+        "height": 9.15,
+        "grounded_height": 2.15,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09911800227678,
+              14.572947480735035
+            ],
+            [
+              121.09912160480607,
+              14.572958144236585
+            ],
+            [
+              121.0991172027472,
+              14.572959373669164
+            ],
+            [
+              121.09911360021789,
+              14.572948710167614
+            ],
+            [
+              121.09911800227678,
+              14.572947480735035
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7509,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-CED-T09",
+        "staircase_id": "STAIRS-F3-CED",
+        "step_number": 9,
+        "label": "",
+        "name": "CED Staircase (Step 9)",
+        "full_name": "CED Building U-Shaped Staircase (Floor 3) — Step 9",
+        "building": "CED Building",
+        "height": 9.42,
+        "grounded_height": 2.42,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09911360021789,
+              14.572948710167614
+            ],
+            [
+              121.0991172027472,
+              14.572959373669164
+            ],
+            [
+              121.09911280068832,
+              14.57296060310174
+            ],
+            [
+              121.09910919815903,
+              14.572949939600191
+            ],
+            [
+              121.09911360021789,
+              14.572948710167614
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7510,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-CED-T10",
+        "staircase_id": "STAIRS-F3-CED",
+        "step_number": 10,
+        "label": "",
+        "name": "CED Staircase (Step 10)",
+        "full_name": "CED Building U-Shaped Staircase (Floor 3) — Step 10",
+        "building": "CED Building",
+        "height": 9.69,
+        "grounded_height": 2.69,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09910919815903,
+              14.572949939600191
+            ],
+            [
+              121.09911280068832,
+              14.57296060310174
+            ],
+            [
+              121.09910840781956,
+              14.572961829967653
+            ],
+            [
+              121.09910480529027,
+              14.572951166466103
+            ],
+            [
+              121.09910919815903,
+              14.572949939600191
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7511,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-CED-T11",
+        "staircase_id": "STAIRS-F3-CED",
+        "step_number": 11,
+        "label": "",
+        "name": "CED Staircase (Step 11)",
+        "full_name": "CED Building U-Shaped Staircase (Floor 3) — Step 11",
+        "building": "CED Building",
+        "height": 9.96,
+        "grounded_height": 2.96,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09910480529027,
+              14.572951166466103
+            ],
+            [
+              121.09910840781956,
+              14.572961829967653
+            ],
+            [
+              121.09910400576068,
+              14.572963059400232
+            ],
+            [
+              121.09910040323139,
+              14.572952395898682
+            ],
+            [
+              121.09910480529027,
+              14.572951166466103
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7512,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-CED-T12",
+        "staircase_id": "STAIRS-F3-CED",
+        "step_number": 12,
+        "label": "",
+        "name": "CED Staircase (Step 12)",
+        "full_name": "CED Building U-Shaped Staircase (Floor 3) — Step 12",
+        "building": "CED Building",
+        "height": 10.23,
+        "grounded_height": 3.23,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09910040323139,
+              14.572952395898682
+            ],
+            [
+              121.09910400576068,
+              14.572963059400232
+            ],
+            [
+              121.0990996037018,
+              14.572964288832813
+            ],
+            [
+              121.0990960011725,
+              14.572953625331262
+            ],
+            [
+              121.09910040323139,
+              14.572952395898682
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7513,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-CED-T13",
+        "staircase_id": "STAIRS-F3-CED",
+        "step_number": 13,
+        "label": "",
+        "name": "CED Staircase (Step 13)",
+        "full_name": "CED Building U-Shaped Staircase (Floor 3) — Step 13",
+        "building": "CED Building",
+        "height": 10.5,
+        "grounded_height": 3.5,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.0990960011725,
+              14.572953625331262
+            ],
+            [
+              121.0990996037018,
+              14.572964288832813
+            ],
+            [
+              121.09909520164292,
+              14.572965518265388
+            ],
+            [
+              121.09909159911363,
+              14.572954854763838
+            ],
+            [
+              121.0990960011725,
+              14.572953625331262
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7601,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-CAS-T01",
+        "staircase_id": "STAIRS-F3-CAS",
+        "step_number": 1,
+        "label": "",
+        "name": "CAS Top Staircase (Step 1)",
+        "full_name": "CAS Building Top U-Shaped Staircase (Floor 3) — Step 1",
+        "building": "CAS Building",
+        "height": 7.23,
+        "grounded_height": 0.23,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09889567571354,
+              14.572939723687458
+            ],
+            [
+              121.09890209495721,
+              14.572958162646007
+            ],
+            [
+              121.09889949675528,
+              14.572958996137565
+            ],
+            [
+              121.0988930775116,
+              14.572940557179017
+            ],
+            [
+              121.09889567571354,
+              14.572939723687458
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7602,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-CAS-T02",
+        "staircase_id": "STAIRS-F3-CAS",
+        "step_number": 2,
+        "label": "",
+        "name": "CAS Top Staircase (Step 2)",
+        "full_name": "CAS Building Top U-Shaped Staircase (Floor 3) — Step 2",
+        "building": "CAS Building",
+        "height": 7.47,
+        "grounded_height": 0.47,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.0988930775116,
+              14.572940557179017
+            ],
+            [
+              121.09889949675528,
+              14.572958996137565
+            ],
+            [
+              121.09889688986371,
+              14.572959832416718
+            ],
+            [
+              121.09889047062002,
+              14.57294139345817
+            ],
+            [
+              121.0988930775116,
+              14.572940557179017
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7603,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-CAS-T03",
+        "staircase_id": "STAIRS-F3-CAS",
+        "step_number": 3,
+        "label": "",
+        "name": "CAS Top Staircase (Step 3)",
+        "full_name": "CAS Building Top U-Shaped Staircase (Floor 3) — Step 3",
+        "building": "CAS Building",
+        "height": 7.7,
+        "grounded_height": 0.7,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09889047062002,
+              14.57294139345817
+            ],
+            [
+              121.09889688986371,
+              14.572959832416718
+            ],
+            [
+              121.09889429166176,
+              14.572960665908276
+            ],
+            [
+              121.09888787241809,
+              14.572942226949726
+            ],
+            [
+              121.09889047062002,
+              14.57294139345817
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7604,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-CAS-T04",
+        "staircase_id": "STAIRS-F3-CAS",
+        "step_number": 4,
+        "label": "",
+        "name": "CAS Top Staircase (Step 4)",
+        "full_name": "CAS Building Top U-Shaped Staircase (Floor 3) — Step 4",
+        "building": "CAS Building",
+        "height": 7.93,
+        "grounded_height": 0.93,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09888787241809,
+              14.572942226949726
+            ],
+            [
+              121.09889429166176,
+              14.572960665908276
+            ],
+            [
+              121.09889168477018,
+              14.572961502187432
+            ],
+            [
+              121.0988852655265,
+              14.572943063228884
+            ],
+            [
+              121.09888787241809,
+              14.572942226949726
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7605,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-CAS-T05",
+        "staircase_id": "STAIRS-F3-CAS",
+        "step_number": 5,
+        "label": "",
+        "name": "CAS Top Staircase (Step 5)",
+        "full_name": "CAS Building Top U-Shaped Staircase (Floor 3) — Step 5",
+        "building": "CAS Building",
+        "height": 8.17,
+        "grounded_height": 1.17,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.0988852655265,
+              14.572943063228884
+            ],
+            [
+              121.09889168477018,
+              14.572961502187432
+            ],
+            [
+              121.09888908656825,
+              14.57296233567899
+            ],
+            [
+              121.09888266732456,
+              14.57294389672044
+            ],
+            [
+              121.0988852655265,
+              14.572943063228884
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7606,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-CAS-T06",
+        "staircase_id": "STAIRS-F3-CAS",
+        "step_number": 6,
+        "label": "",
+        "name": "CAS Top Staircase (Step 6)",
+        "full_name": "CAS Building Top U-Shaped Staircase (Floor 3) — Step 6",
+        "building": "CAS Building",
+        "height": 8.4,
+        "grounded_height": 1.4,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09888266732456,
+              14.57294389672044
+            ],
+            [
+              121.09888908656825,
+              14.57296233567899
+            ],
+            [
+              121.09888647967666,
+              14.572963171958147
+            ],
+            [
+              121.09888006043298,
+              14.572944732999598
+            ],
+            [
+              121.09888266732456,
+              14.57294389672044
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7607,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-CAS-T07",
+        "staircase_id": "STAIRS-F3-CAS",
+        "step_number": 7,
+        "label": "",
+        "name": "CAS Top Staircase (Step 7)",
+        "full_name": "CAS Building Top U-Shaped Staircase (Floor 3) — Step 7",
+        "building": "CAS Building",
+        "height": 8.63,
+        "grounded_height": 1.63,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09888006043298,
+              14.572944732999598
+            ],
+            [
+              121.09888647967666,
+              14.572963171958147
+            ],
+            [
+              121.09888388147472,
+              14.572964005449704
+            ],
+            [
+              121.09887746223104,
+              14.572945566491155
+            ],
+            [
+              121.09888006043298,
+              14.572944732999598
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7608,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-CAS-T08",
+        "staircase_id": "STAIRS-F3-CAS",
+        "step_number": 8,
+        "label": "",
+        "name": "CAS Top Staircase (Step 8)",
+        "full_name": "CAS Building Top U-Shaped Staircase (Floor 3) — Step 8",
+        "building": "CAS Building",
+        "height": 8.87,
+        "grounded_height": 1.87,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09887746223104,
+              14.572945566491155
+            ],
+            [
+              121.0988903007184,
+              14.572982444408252
+            ],
+            [
+              121.09888334900752,
+              14.572984674485998
+            ],
+            [
+              121.09887051052017,
+              14.5729477965689
+            ],
+            [
+              121.09887746223104,
+              14.572945566491155
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7609,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-CAS-T09",
+        "staircase_id": "STAIRS-F3-CAS",
+        "step_number": 9,
+        "label": "",
+        "name": "CAS Top Staircase (Step 9)",
+        "full_name": "CAS Building Top U-Shaped Staircase (Floor 3) — Step 9",
+        "building": "CAS Building",
+        "height": 9.1,
+        "grounded_height": 2.1,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09888647967666,
+              14.572963171958147
+            ],
+            [
+              121.09889289892034,
+              14.572981610916695
+            ],
+            [
+              121.0988903007184,
+              14.572982444408252
+            ],
+            [
+              121.09888388147472,
+              14.572964005449704
+            ],
+            [
+              121.09888647967666,
+              14.572963171958147
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7610,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-CAS-T10",
+        "staircase_id": "STAIRS-F3-CAS",
+        "step_number": 10,
+        "label": "",
+        "name": "CAS Top Staircase (Step 10)",
+        "full_name": "CAS Building Top U-Shaped Staircase (Floor 3) — Step 10",
+        "building": "CAS Building",
+        "height": 9.33,
+        "grounded_height": 2.33,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09888908656825,
+              14.57296233567899
+            ],
+            [
+              121.09889550581192,
+              14.572980774637537
+            ],
+            [
+              121.09889289892034,
+              14.572981610916695
+            ],
+            [
+              121.09888647967666,
+              14.572963171958147
+            ],
+            [
+              121.09888908656825,
+              14.57296233567899
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7611,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-CAS-T11",
+        "staircase_id": "STAIRS-F3-CAS",
+        "step_number": 11,
+        "label": "",
+        "name": "CAS Top Staircase (Step 11)",
+        "full_name": "CAS Building Top U-Shaped Staircase (Floor 3) — Step 11",
+        "building": "CAS Building",
+        "height": 9.57,
+        "grounded_height": 2.57,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09889168477018,
+              14.572961502187432
+            ],
+            [
+              121.09889810401386,
+              14.57297994114598
+            ],
+            [
+              121.09889550581192,
+              14.572980774637537
+            ],
+            [
+              121.09888908656825,
+              14.57296233567899
+            ],
+            [
+              121.09889168477018,
+              14.572961502187432
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7612,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-CAS-T12",
+        "staircase_id": "STAIRS-F3-CAS",
+        "step_number": 12,
+        "label": "",
+        "name": "CAS Top Staircase (Step 12)",
+        "full_name": "CAS Building Top U-Shaped Staircase (Floor 3) — Step 12",
+        "building": "CAS Building",
+        "height": 9.8,
+        "grounded_height": 2.8,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09889429166176,
+              14.572960665908276
+            ],
+            [
+              121.09890071090544,
+              14.572979104866823
+            ],
+            [
+              121.09889810401386,
+              14.57297994114598
+            ],
+            [
+              121.09889168477018,
+              14.572961502187432
+            ],
+            [
+              121.09889429166176,
+              14.572960665908276
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7613,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-CAS-T13",
+        "staircase_id": "STAIRS-F3-CAS",
+        "step_number": 13,
+        "label": "",
+        "name": "CAS Top Staircase (Step 13)",
+        "full_name": "CAS Building Top U-Shaped Staircase (Floor 3) — Step 13",
+        "building": "CAS Building",
+        "height": 10.03,
+        "grounded_height": 3.03,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09889688986371,
+              14.572959832416718
+            ],
+            [
+              121.09890330910738,
+              14.572978271375266
+            ],
+            [
+              121.09890071090544,
+              14.572979104866823
+            ],
+            [
+              121.09889429166176,
+              14.572960665908276
+            ],
+            [
+              121.09889688986371,
+              14.572959832416718
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7614,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-CAS-T14",
+        "staircase_id": "STAIRS-F3-CAS",
+        "step_number": 14,
+        "label": "",
+        "name": "CAS Top Staircase (Step 14)",
+        "full_name": "CAS Building Top U-Shaped Staircase (Floor 3) — Step 14",
+        "building": "CAS Building",
+        "height": 10.27,
+        "grounded_height": 3.27,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09889949675528,
+              14.572958996137565
+            ],
+            [
+              121.09890591599896,
+              14.572977435096114
+            ],
+            [
+              121.09890330910738,
+              14.572978271375266
+            ],
+            [
+              121.09889688986371,
+              14.572959832416718
+            ],
+            [
+              121.09889949675528,
+              14.572958996137565
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7615,
+      "properties": {
+        "feature_type": "stair_tread",
+        "indoor": "staircase",
+        "floor_level": 3,
+        "level": "3",
+        "type": "stair_tread",
+        "code": "STAIRS-F3-CAS-T15",
+        "staircase_id": "STAIRS-F3-CAS",
+        "step_number": 15,
+        "label": "",
+        "name": "CAS Top Staircase (Step 15)",
+        "full_name": "CAS Building Top U-Shaped Staircase (Floor 3) — Step 15",
+        "building": "CAS Building",
+        "height": 10.5,
+        "grounded_height": 3.5,
+        "color": "#D5D8DC",
+        "outline_color": "#AEB6BF",
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09890209495721,
+              14.572958162646007
+            ],
+            [
+              121.0989085142009,
+              14.572976601604555
+            ],
+            [
+              121.09890591599896,
+              14.572977435096114
+            ],
+            [
+              121.09889949675528,
+              14.572958996137565
+            ],
+            [
+              121.09890209495721,
+              14.572958162646007
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
