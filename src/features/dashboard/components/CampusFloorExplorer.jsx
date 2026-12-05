@@ -1,3 +1,4 @@
+
 import React, { useEffect, useRef, useState } from 'react';
 import mapboxgl from 'mapbox-gl';
 import { Plus, Minus, Compass, Layers } from 'lucide-react';
@@ -7,6 +8,7 @@ import { floorFeatures, fitFloorOverview } from '../../directions/components/Rou
 
 const FLOORS = [1, 2, 3, 4, 5, 6];
 const EMPTY = { type: 'FeatureCollection', features: [] };
+const PAN_LIMIT = 0.0020;
 const control = 'w-9 h-9 rounded-md bg-[#E5EEF7] text-[#0B2545] flex items-center justify-center shadow-sm hover:bg-[#D5E2EE] focus-visible:ring-2 focus-visible:ring-[#0B2545]';
 
 function explorerFeatures(data, selected) {
@@ -31,7 +33,7 @@ function explorerFeatures(data, selected) {
   }) };
 }
 
-export default function CampusFloorExplorer({ activeFilter = "all", onMapReady, lokiFloor }) {
+export default function CampusFloorExplorer({ activeFilter = "all", onMapReady, onZoomStateChange, lokiFloor }) {
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const dataRef = useRef(null);
@@ -44,15 +46,44 @@ export default function CampusFloorExplorer({ activeFilter = "all", onMapReady, 
   const readyCallback = useRef(onMapReady);
   useEffect(() => { readyCallback.current = onMapReady; }, [onMapReady]);
   useEffect(() => { if (ready || error) readyCallback.current?.(); }, [ready, error]);
+
   useEffect(() => {
     if (!MAPBOX_TOKEN) { setError('Mapbox token is missing.'); return undefined; }
     mapboxgl.accessToken = MAPBOX_TOKEN;
     let map;
     let disposed = false;
     try {
-      map = new mapboxgl.Map({ container: containerRef.current, style: { version: 8, glyphs: 'mapbox://fonts/mapbox/{fontstack}/{range}.pbf', sources: {}, layers: [{ id: 'background', type: 'background', paint: { 'background-color': '#F8F9F9' } }] }, center: RTU_PASIG_CENTER, zoom: 18, pitch: 45, bearing: -15, attributionControl: false });
+      const [lng, lat] = RTU_PASIG_CENTER;
+      map = new mapboxgl.Map({
+        container: containerRef.current,
+        style: {
+          version: 8,
+          glyphs: 'mapbox://fonts/mapbox/{fontstack}/{range}.pbf',
+          sources: {},
+          layers: [{
+            id: 'background',
+            type: 'background',
+            paint: { 'background-color': '#F8F9F9' }
+          }]
+        },
+        center: RTU_PASIG_CENTER,
+        maxBounds: [
+          [lng - PAN_LIMIT, lat - PAN_LIMIT],
+          [lng + PAN_LIMIT, lat + PAN_LIMIT]
+        ],
+        zoom: 18,
+        pitch: 45,
+        bearing: -15,
+        attributionControl: false
+      });
     } catch (e) { setError('The floor map could not be initialized.'); return undefined; }
     mapRef.current = map;
+    const handleZoom = () => {
+      onZoomStateChange?.(map.getZoom() > 18.5);
+    };
+
+    map.on('zoom', handleZoom);
+    onZoomStateChange?.(map.getZoom() > 18.5);
     const observer = new ResizeObserver(() => { if (!disposed) map.resize(); });
     observer.observe(containerRef.current);
     map.on('load', async () => {
@@ -73,8 +104,15 @@ export default function CampusFloorExplorer({ activeFilter = "all", onMapReady, 
         setReady(true);
       } catch (e) { if (!disposed) setError('Unable to load campus floor data. Please reload and try again.'); console.error(e); }
     });
-    return () => { disposed = true; observer.disconnect(); map.remove(); mapRef.current = null; };
+    return () => {
+      disposed = true;
+      observer.disconnect();
+      map.off('zoom', handleZoom);
+      map.remove();
+      mapRef.current = null;
+    };
   }, []);
+
   useEffect(() => {
     const map = mapRef.current;
     if (!ready || !map) return;
@@ -86,6 +124,7 @@ export default function CampusFloorExplorer({ activeFilter = "all", onMapReady, 
     map.setLayoutProperty('explorer-extruded', 'visibility', is3D ? 'visible' : 'none');
     fitFloorOverview(map, dataRef.current, floor, { pitch: is3D ? 45 : 0, bearing: is3D ? -15 : 0 });
   }, [ready, floor, is3D]);
+
   useEffect(() => {
     const map = mapRef.current;
     if (!ready || !map) return;
@@ -103,7 +142,9 @@ export default function CampusFloorExplorer({ activeFilter = "all", onMapReady, 
     explorerFeatures(dataRef.current, floor).features.filter(f => allowed.includes(f.properties?.building || f.properties?.name)).forEach(f => add(f.geometry?.coordinates));
     if (!bounds.isEmpty()) map.fitBounds(bounds, { padding: 42, maxZoom: 19.5, pitch: map.getPitch(), bearing: map.getBearing(), duration: 550 });
   }, [ready, floor, activeFilter, is3D]);
+
   const reset = () => { const map = mapRef.current; if (!ready || !map) return; map.stop(); fitFloorOverview(map, dataRef.current, floor, { pitch: map.getPitch(), bearing: map.getBearing() }); };
+
   return <div className="relative flex-1 min-h-0 w-full bg-[#F8F9F9] overflow-hidden">
     <div ref={containerRef} className="absolute inset-0" />
     <div className="absolute top-3 right-3 flex flex-col items-end gap-2 z-20">

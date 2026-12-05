@@ -1,3 +1,4 @@
+
 import React, { useCallback, useState } from 'react';
 import { useDashboardState } from './hooks/useDashboardState';
 import DesktopTopNav from './components/desktop/DesktopTopNav';
@@ -29,18 +30,19 @@ export default function DashboardDesktopView({
     setActiveNav,
   } = useDashboardState();
 
-
-  // Skeleton for the search bar, filter ribbon and map until the map has painted
-  // (at least 600ms, so it never just flashes by when the map is already cached)
   const [mapReady, setMapReady] = useState(false);
+  const [isMapZoomed, setIsMapZoomed] = useState(false);
+
   const handleMapReady = useCallback(() => {
     setMapReady(true);
     onMapReady?.();
   }, [onMapReady]);
+
   const loading = useMinLoading(!mapReady);
 
   return (
     <div className="w-screen h-[100dvh] bg-[#F8F9F9] flex flex-col overflow-hidden">
+
       {/* 1. Deep Navy Top Header */}
       <DesktopTopNav
         activeNav={activeNav}
@@ -48,7 +50,7 @@ export default function DashboardDesktopView({
         onProfileClick={onLoginClick}
       />
 
-      {/* 2. White Wide Search Pill Section */}
+      {/* 2. Search Section */}
       {loading ? (
         <DesktopSearchSkeleton />
       ) : (
@@ -60,26 +62,34 @@ export default function DashboardDesktopView({
         />
       )}
 
-      {/* 3. Full-Width Building Filter Ribbon */}
+      {/* 3. Building Filter Ribbon */}
       {loading ? (
         <DesktopRibbonSkeleton />
       ) : (
-        <DesktopFilterRibbon activeFilter={activeFilter} setActiveFilter={setActiveFilter} />
+        <DesktopFilterRibbon
+          activeFilter={activeFilter}
+          setActiveFilter={setActiveFilter}
+        />
       )}
 
-
-      {/* Campus title remains visible above the detailed map. */}
-      <div className="relative h-28 shrink-0">
-        <DesktopCampusHeader />
-      </div>
-
-      {/* 4. Full-Height Map Workspace */}
+      {/* 4. Map Workspace with Floating Animated Header */}
       <div className="relative flex-1 min-h-0 w-full overflow-hidden flex flex-col">
-        <CampusFloorExplorer lokiFloor={lokiFloor} activeFilter={activeFilter} onMapReady={handleMapReady} />
+
+        <DesktopCampusHeader
+          isHidden={isMapZoomed || activeFilter !== 'all'}
+        />
+
+        <CampusFloorExplorer
+          lokiFloor={lokiFloor}
+          activeFilter={activeFilter}
+          onMapReady={handleMapReady}
+          onZoomStateChange={setIsMapZoomed}
+        />
 
         <SkeletonFadeOverlay visible={loading} className="z-40">
           <DesktopMapSkeleton />
         </SkeletonFadeOverlay>
+
       </div>
     </div>
   );
