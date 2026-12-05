@@ -1,0 +1,1828 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 1,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "MAE 3rd-Floor Main Hallway Corridor",
+        "building": "M.A.E Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 0,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09984046212232,
+            14.572690142351552
+          ],
+          [
+            121.09978258536196,
+            14.572709362279
+          ],
+          [
+            121.09972148745337,
+            14.572729651897202
+          ],
+          [
+            121.09966038954477,
+            14.572749941515404
+          ],
+          [
+            121.09959930029517,
+            14.572770228258095
+          ],
+          [
+            121.09953820238657,
+            14.572790517876298
+          ],
+          [
+            121.09947710447797,
+            14.5728108074945
+          ],
+          [
+            121.09937581148834,
+            14.572844445243046
+          ],
+          [
+            121.09929381941117,
+            14.572871673473596
+          ],
+          [
+            121.09927130600947,
+            14.572879149806836
+          ],
+          [
+            121.09924799597971,
+            14.572886890687249
+          ],
+          [
+            121.0992238806629,
+            14.57289489899035
+          ],
+          [
+            121.09918449086894,
+            14.572907979698005
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 2,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "MAE Entrance — E301",
+        "building": "M.A.E Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 1,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09978258536196,
+            14.572709362279
+          ],
+          [
+            121.09977562153487,
+            14.572690030470673
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 3,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "MAE Entrance — E302",
+        "building": "M.A.E Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 2,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09972148745337,
+            14.572729651897202
+          ],
+          [
+            121.09971452362628,
+            14.572710320088875
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "MAE Entrance — E303",
+        "building": "M.A.E Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 3,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09966038954477,
+            14.572749941515404
+          ],
+          [
+            121.09965342571768,
+            14.572730609707078
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 5,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "MAE Entrance — E304",
+        "building": "M.A.E Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 4,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09959930029517,
+            14.572770228258095
+          ],
+          [
+            121.09959233646806,
+            14.572750896449769
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 6,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "MAE Entrance — E305",
+        "building": "M.A.E Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 5,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09953820238657,
+            14.572790517876298
+          ],
+          [
+            121.09953123855948,
+            14.572771186067971
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "MAE Entrance — E306",
+        "building": "M.A.E Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 6,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09947710447797,
+            14.5728108074945
+          ],
+          [
+            121.09947014065088,
+            14.572791475686174
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 8,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "MAE Entrance — ICS FACULTY ROOM",
+        "building": "M.A.E Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 7,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09937581148834,
+            14.572844445243046
+          ],
+          [
+            121.09936884766124,
+            14.57282511343472
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 9,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "MAE Entrance — FACULTY CR 1",
+        "building": "M.A.E Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 8,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09929381941117,
+            14.572871673473596
+          ],
+          [
+            121.09928685558407,
+            14.57285234166527
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 10,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "MAE Entrance — FACULTY CR 2",
+        "building": "M.A.E Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 9,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09927130600947,
+            14.572879149806836
+          ],
+          [
+            121.09926434218238,
+            14.57285981799851
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 11,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "MAE Entrance — MALE CR",
+        "building": "M.A.E Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 10,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09924799597971,
+            14.572886890687249
+          ],
+          [
+            121.09924103215262,
+            14.572867558878922
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 12,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "MAE Entrance — FEMALE CR",
+        "building": "M.A.E Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 11,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.0992238806629,
+            14.57289489899035
+          ],
+          [
+            121.09921691683581,
+            14.572875567182024
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 13,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "Javier 3rd-Floor Main Circulation Hallway",
+        "building": "Javier Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 12,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09991998939249,
+            14.57306715594131
+          ],
+          [
+            121.09987904619486,
+            14.572945347705534
+          ],
+          [
+            121.09987024839732,
+            14.572948071375807
+          ],
+          [
+            121.09985833780124,
+            14.572951758723278
+          ],
+          [
+            121.09979811343295,
+            14.572970403312567
+          ],
+          [
+            121.09972773977195,
+            14.572992189975396
+          ],
+          [
+            121.09965736611096,
+            14.573013976638222
+          ],
+          [
+            121.09958523114658,
+            14.57303630857498
+          ],
+          [
+            121.09949638123881,
+            14.573063815215326
+          ],
+          [
+            121.0994110539378,
+            14.573090231307809
+          ],
+          [
+            121.0993459554676,
+            14.57311038484822
+          ],
+          [
+            121.09928085699738,
+            14.573130538388636
+          ],
+          [
+            121.0992157672465,
+            14.573150689229672
+          ],
+          [
+            121.0991506687763,
+            14.573170842770086
+          ],
+          [
+            121.09909625147755,
+            14.573187689575029
+          ],
+          [
+            121.09908380900274,
+            14.573191541584427
+          ],
+          [
+            121.09907853381193,
+            14.573193174706844
+          ],
+          [
+            121.09911947700957,
+            14.573314982942618
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 15,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "Javier Entrance — Room 304",
+        "building": "Javier Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "round2": true,
+        "_editor_dataset": "p3",
+        "_editor_index": 13,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09985833780124,
+            14.572951758723278
+          ],
+          [
+            121.09985283903458,
+            14.57293539959394
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 16,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "Javier Entrance — Room 305",
+        "building": "Javier Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 14,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09979811343295,
+            14.572970403312567
+          ],
+          [
+            121.09979261466628,
+            14.572954044183227
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 17,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "Javier Entrance — Room 306",
+        "building": "Javier Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 15,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09972773977195,
+            14.572992189975396
+          ],
+          [
+            121.09972224100528,
+            14.572975830846056
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "Javier Entrance — Room 307",
+        "building": "Javier Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 16,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09965736611096,
+            14.573013976638222
+          ],
+          [
+            121.09965186734429,
+            14.572997617508882
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "Javier Entrance — Room 308",
+        "building": "Javier Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 17,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09958523114658,
+            14.57303630857498
+          ],
+          [
+            121.09957973237992,
+            14.57301994944564
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "Javier Entrance — Room 309",
+        "building": "Javier Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 18,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09949638123881,
+            14.573063815215326
+          ],
+          [
+            121.09949088247215,
+            14.573047456085986
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "Javier Entrance — Room 310",
+        "building": "Javier Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 19,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.0994110539378,
+            14.573090231307809
+          ],
+          [
+            121.09940555517113,
+            14.573073872178469
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 22,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "Javier Entrance — Room 311",
+        "building": "Javier Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 20,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.0993459554676,
+            14.57311038484822
+          ],
+          [
+            121.09934045670094,
+            14.57309402571888
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 23,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "Javier Entrance — Room 312",
+        "building": "Javier Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 21,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09928085699738,
+            14.573130538388636
+          ],
+          [
+            121.09927535823073,
+            14.573114179259298
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 24,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "Javier Entrance — Room 313",
+        "building": "Javier Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 22,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.0992157672465,
+            14.573150689229672
+          ],
+          [
+            121.09921026847984,
+            14.573134330100334
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 25,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "Javier Entrance — Room 314",
+        "building": "Javier Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 23,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.0991506687763,
+            14.573170842770086
+          ],
+          [
+            121.09914517000965,
+            14.573154483640746
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 26,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "Javier Entrance — Room 315",
+        "building": "Javier Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "round2": true,
+        "_editor_dataset": "p3",
+        "_editor_index": 24,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09909625147755,
+            14.573187689575029
+          ],
+          [
+            121.09909075271088,
+            14.57317133044569
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 28,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "Javier Entrance — Room 301",
+        "building": "Javier Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 25,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09990837944241,
+            14.573032615709547
+          ],
+          [
+            121.09993477283504,
+            14.573024444698719
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 29,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "Javier Entrance — Room 302",
+        "building": "Javier Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 26,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09988515737827,
+            14.572963528807957
+          ],
+          [
+            121.0999115507709,
+            14.572955357797127
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 30,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "Javier Entrance — Room 317",
+        "building": "Javier Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 27,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09908464499534,
+            14.573211355809267
+          ],
+          [
+            121.09905825160273,
+            14.573219526820091
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 31,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "Javier Entrance — Room 318",
+        "building": "Javier Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 28,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09910786705949,
+            14.573280442710857
+          ],
+          [
+            121.09908147366687,
+            14.573288613721683
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 32,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "BFMU Central Stairs 3rd-Floor Lobby Threshold Connector",
+        "building": "Javier Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 29,
+        "_calibration_status": "review",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09947878564374,
+            14.573069262555874
+          ],
+          [
+            121.09950141476729,
+            14.573136585426989
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 33,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "Javier Utility Entrance — ELECTRICAL ROOM",
+        "building": "Javier Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 30,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09955252496366,
+            14.573046433933953
+          ],
+          [
+            121.09956230415553,
+            14.573075527560668
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 34,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "Javier Utility Entrance — FEMALE RESTROOM",
+        "building": "Javier Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 31,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09953839094005,
+            14.573050809622274
+          ],
+          [
+            121.09954817013192,
+            14.57307990324899
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 35,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "Javier Utility Entrance — STOCKROOM (West)",
+        "building": "Javier Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 32,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.0995242394778,
+            14.573055190709347
+          ],
+          [
+            121.09953401866967,
+            14.573084284336064
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 36,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "Javier Utility Entrance — STOCKROOM (East)",
+        "building": "Javier Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 33,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09943333180966,
+            14.573083334402401
+          ],
+          [
+            121.09944311100153,
+            14.573112428029118
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 37,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "Javier Utility Entrance — MALE RESTROOM",
+        "building": "Javier Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 34,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09941918034743,
+            14.573087715489475
+          ],
+          [
+            121.09942895953928,
+            14.573116809116192
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 38,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "Javier Utility Entrance — ELECTRICAL OFFICE",
+        "building": "Javier Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 35,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09940504632382,
+            14.573092091177797
+          ],
+          [
+            121.09941482551568,
+            14.573121184804512
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 39,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "CED 3rd-Floor Corridor",
+        "building": "CED Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 36,
+        "_calibration_status": "linked",
+        "_calibration_group": "CED Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09913740198981,
+            14.572926491352833
+          ],
+          [
+            121.09911980294441,
+            14.57293140651648
+          ],
+          [
+            121.09908679209792,
+            14.572940625977486
+          ],
+          [
+            121.09907826368323,
+            14.572943007842689
+          ],
+          [
+            121.09905379044152,
+            14.572949842871827
+          ],
+          [
+            121.09898777793862,
+            14.57296827922717
+          ],
+          [
+            121.09898710807148,
+            14.572967893146433
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 41,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "CED Entrance — PCED 301",
+        "building": "CED Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 37,
+        "_calibration_status": "linked",
+        "_calibration_group": "CED Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09911980294441,
+            14.57293140651648
+          ],
+          [
+            121.09911379800026,
+            14.57291363185704
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 42,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "CED Entrance — PCED 302",
+        "building": "CED Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 38,
+        "_calibration_status": "linked",
+        "_calibration_group": "CED Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09905379044152,
+            14.572949842871827
+          ],
+          [
+            121.09904778549736,
+            14.572932068212387
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 43,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "CED Entrance — PCED 303",
+        "building": "CED Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 39,
+        "_calibration_status": "linked",
+        "_calibration_group": "CED Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09898777793862,
+            14.57296827922717
+          ],
+          [
+            121.09898177299446,
+            14.57295050456773
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 45,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "CAS 3rd-Floor Main Corridor",
+        "building": "CAS Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 40,
+        "_calibration_status": "linked",
+        "_calibration_group": "CAS Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09891552044886,
+            14.572953855808356
+          ],
+          [
+            121.0989187300707,
+            14.572963075287628
+          ],
+          [
+            121.09892934616853,
+            14.572993569501262
+          ],
+          [
+            121.0989446527367,
+            14.573037536857884
+          ],
+          [
+            121.09895995224177,
+            14.573082928518136
+          ],
+          [
+            121.09895917245608,
+            14.573083284228735
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 46,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "CAS Stairs + Female C.R. - Centre Path",
+        "building": "CAS Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "center_path": true,
+        "_editor_dataset": "p3",
+        "_editor_index": 41,
+        "_calibration_status": "review",
+        "_calibration_group": "CAS Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09891552044886,
+            14.572953855808356
+          ],
+          [
+            121.09886434716715,
+            14.572970271968174
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 47,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "CAS Entrance — PCASMAB 301",
+        "building": "CAS Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 42,
+        "_calibration_status": "linked",
+        "_calibration_group": "CAS Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09892934616853,
+            14.572993569501262
+          ],
+          [
+            121.0989159206769,
+            14.572997876338913
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 48,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "CAS Entrance — PCASMAB 302",
+        "building": "CAS Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 43,
+        "_calibration_status": "linked",
+        "_calibration_group": "CAS Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.0989446527367,
+            14.573037536857884
+          ],
+          [
+            121.09893122724506,
+            14.573041843695535
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 49,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "CAS Entrance — PCASMAB 303",
+        "building": "CAS Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "_editor_dataset": "p3",
+        "_editor_index": 44,
+        "_calibration_status": "linked",
+        "_calibration_group": "CAS Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09895995224177,
+            14.573082928518136
+          ],
+          [
+            121.09894702966295,
+            14.573087235355844
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "MAE West Stairs - Centre Path",
+        "building": "M.A.E Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "center_path": true,
+        "_editor_dataset": "p3",
+        "_editor_index": 45,
+        "_calibration_status": "review",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09984046212232,
+            14.572690142351552
+          ],
+          [
+            121.09981697016774,
+            14.572624901015727
+          ]
+        ]
+      },
+      "id": 50
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "MAE East Stairs - Centre Path",
+        "building": "M.A.E Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "center_path": true,
+        "_editor_dataset": "p3",
+        "_editor_index": 46,
+        "_calibration_status": "review",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09918449086894,
+            14.572907979698005
+          ],
+          [
+            121.09916098159636,
+            14.572842744113206
+          ]
+        ]
+      },
+      "id": 51
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "Javier West Stairs - Centre Path",
+        "building": "Javier Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "center_path": true,
+        "_editor_dataset": "p3",
+        "_editor_index": 47,
+        "_calibration_status": "review",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09991998939249,
+            14.57306715594131
+          ],
+          [
+            121.09993037667307,
+            14.573098058664973
+          ],
+          [
+            121.10002890503006,
+            14.573067555717389
+          ]
+        ]
+      },
+      "id": 52
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "Javier East Stairs - Centre Path",
+        "building": "Javier Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "center_path": true,
+        "_editor_dataset": "p3",
+        "_editor_index": 48,
+        "_calibration_status": "review",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09911947700957,
+            14.573314982942618
+          ],
+          [
+            121.09912986429015,
+            14.573345885666283
+          ],
+          [
+            121.09903134465249,
+            14.57337638591449
+          ]
+        ]
+      },
+      "id": 53
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "CED Stairs - Centre Path",
+        "building": "CED Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "center_path": true,
+        "round2": true,
+        "_editor_dataset": "p3",
+        "_editor_index": 49,
+        "_calibration_status": "review",
+        "_calibration_group": "CED Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09907826368323,
+            14.572943007842689
+          ],
+          [
+            121.09908667322824,
+            14.572967900130593
+          ],
+          [
+            121.09909520164292,
+            14.572965518265388
+          ],
+          [
+            121.09912600686495,
+            14.572956914804005
+          ]
+        ]
+      },
+      "id": 54
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "CED Female Restroom - Centre Path",
+        "building": "CED Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "center_path": true,
+        "_editor_dataset": "p3",
+        "_editor_index": 50,
+        "_calibration_status": "linked",
+        "_calibration_group": "CED Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09913740198981,
+            14.572926491352833
+          ],
+          [
+            121.09914581153483,
+            14.572951383640735
+          ]
+        ]
+      },
+      "id": 55
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "Javier Entrance — Room 303",
+        "building": "Javier Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "round2": true,
+        "_editor_dataset": "p3",
+        "_editor_index": 51,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09987904619486,
+            14.572945347705534
+          ],
+          [
+            121.09989506359236,
+            14.572940388952018
+          ],
+          [
+            121.0998895648257,
+            14.57292402982268
+          ]
+        ]
+      },
+      "id": 56
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "floor_level": 3,
+        "level": "3",
+        "name": "Javier Entrance — Room 316",
+        "building": "Javier Building",
+        "campus": "Rizal Technological University - Pasig Branch",
+        "round2": true,
+        "_editor_dataset": "p3",
+        "_editor_index": 52,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09907853381193,
+            14.573193174706844
+          ],
+          [
+            121.09906251641443,
+            14.573198133460357
+          ],
+          [
+            121.09905701764777,
+            14.573181774331017
+          ]
+        ]
+      },
+      "id": 57
+    }
+  ]
+}

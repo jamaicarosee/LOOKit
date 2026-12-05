@@ -5,6 +5,7 @@ from typing import List, Optional
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from pydantic import BaseModel, Field, field_validator
 from database import supabase
+from services.graph_service import campus_graph_service
 from dependencies import get_current_user_profile, require_admin
 from services.audit_service import diff, error_text, get_client_ip, log_audit
 from services.rate_limit_service import rate_limit
@@ -46,7 +47,12 @@ class StaffCreate(BaseModel):
     role: Optional[str] = Field(default=None, max_length=150)
     email: Optional[str] = Field(default=None, max_length=254)
     department_id: Optional[int] = Field(default=None, ge=1)
-    office_location_id: Optional[int] = Field(default=None, ge=1)
+    office_location_id: Optional[int] = Field(
+        default=None,
+        ge=1,
+        le=2147483647,
+        strict=True
+    )
     section: Optional[str] = Field(default=None, max_length=80)
     secondary_role: Optional[str] = Field(default=None, max_length=150)
     secondary_department_id: Optional[int] = Field(default=None, ge=1)
@@ -70,7 +76,12 @@ class StaffUpdate(BaseModel):
     role: Optional[str] = Field(default=None, max_length=150)
     email: Optional[str] = Field(default=None, max_length=254)
     department_id: Optional[int] = Field(default=None, ge=1)
-    office_location_id: Optional[int] = Field(default=None, ge=1)
+    office_location_id: Optional[int] = Field(
+        default=None,
+        ge=1,
+        le=2147483647,
+        strict=True
+    )
     section: Optional[str] = Field(default=None, max_length=80)
     secondary_role: Optional[str] = Field(default=None, max_length=150)
     secondary_department_id: Optional[int] = Field(default=None, ge=1)
@@ -89,6 +100,55 @@ class StaffUpdate(BaseModel):
 
 
 # --- Internal Helpers ---
+
+# 12G.4.5C.2 — Preview-scoped office validation.
+
+def _preview_office_locations():
+    campus_graph_service.ensure_loaded()
+
+    aliases = getattr(
+        campus_graph_service,
+        "_db_preview_aliases",
+        None
+    )
+
+    if aliases is None:
+        return None
+
+    return [
+        loc
+        for loc in campus_graph_service.get_all_locations()
+        if loc.get("type") == "room"
+        and type(loc.get("dbId")) is int
+        and loc["dbId"] > 0
+    ]
+
+
+def _validate_preview_office_assignment(location_id):
+    if location_id is None:
+        return
+
+    offices = _preview_office_locations()
+
+    # Preserve existing non-preview behavior.
+    if offices is None:
+        return
+
+    if type(location_id) is not int:
+        raise HTTPException(
+            status_code=422,
+            detail="Office must use a valid database location ID."
+        )
+
+    if not any(
+        loc["dbId"] == location_id
+        for loc in offices
+    ):
+        raise HTTPException(
+            status_code=422,
+            detail="Selected office is unavailable or is not a valid room."
+        )
+
 
 def _clean(value: Optional[str]) -> Optional[str]:
     if value is None:
@@ -268,6 +328,29 @@ def get_departments(_admin: dict = Depends(require_admin)):
 def get_admin_locations(_admin: dict = Depends(require_admin)):
     """Admin-only: provides the Office dropdown data for the Admin Staff form."""
     try:
+        offices = _preview_office_locations()
+
+        if offices is not None:
+            return {
+                "locations": sorted(
+                    [
+                        {
+                            "id": loc["dbId"],
+                            "name": loc.get("fullName") or loc["name"],
+                            "code": loc["id"],
+                            "building": loc.get("building"),
+                            "floor": loc.get("floor")
+                        }
+                        for loc in offices
+                    ],
+                    key=lambda loc: (
+                        loc.get("building") or "",
+                        loc.get("floor") or 0,
+                        loc["name"]
+                    )
+                )
+            }
+
         res = supabase.table("location").select("locationid, name, code, building_code").order("name").limit(5000).execute()
         return {
             "locations": [
@@ -315,6 +398,11 @@ def add_staff(payload: StaffCreate, request: Request, admin: dict = Depends(requ
     """Admin-only: adds a new staff member with automatic/explicit section and optional secondary position."""
     ip = get_client_ip(request)
     data = payload.model_dump(exclude_none=True)
+
+    _validate_preview_office_assignment(
+        data.get("office_location_id")
+    )
+
     requested_section = data.pop("section", None)
     secondary_role = data.pop("secondary_role", None)
     secondary_department_id = data.pop("secondary_department_id", None)
@@ -379,6 +467,14 @@ def update_staff(employee_number: int, payload: StaffUpdate, request: Request, a
         before = _fetch_staff_row(employee_number)
         if not before:
             raise HTTPException(status_code=404, detail="Staff member not found.")
+
+        if "office_location_id" in data:
+            new_office = data["office_location_id"]
+
+            if new_office != before.get("office_location_id"):
+                _validate_preview_office_assignment(
+                    new_office
+                )
 
         name_keys = ("title", "first_name", "middle_initial", "last_name")
         name_touched = any(k in data for k in name_keys)

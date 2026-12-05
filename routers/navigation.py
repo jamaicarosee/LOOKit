@@ -161,8 +161,32 @@ def get_recent_searches(profile: dict = Depends(get_current_user_profile)):
 )
 def add_recent_search(payload: RecentSearchCreate, profile: dict = Depends(get_current_user_profile)):
     try:
+        # 12G.4.5B.3: preserve verified database identities.
+        campus_graph_service.ensure_loaded()
+
+        aliases = getattr(
+            campus_graph_service,
+            "_db_preview_aliases",
+            None
+        )
+
         loc_id = None
-        if payload.location_id is not None:
+
+        if aliases is not None:
+            if payload.location_id is not None:
+                location = campus_graph_service.resolve_location_object(
+                    payload.location_id
+                )
+
+                if location is None:
+                    raise HTTPException(
+                        status_code=400,
+                        detail="Invalid or unavailable location identity."
+                    )
+
+                loc_id = location.get("dbId")
+
+        elif payload.location_id is not None:
             try:
                 loc_id = int(payload.location_id)
             except (ValueError, TypeError):
@@ -192,6 +216,8 @@ def add_recent_search(payload: RecentSearchCreate, profile: dict = Depends(get_c
             print(f"[LOOKit Nav] Recent-search prune skipped: {prune_exc}")
 
         return {"status": "added", "data": res.data[0] if res.data else None}
+    except HTTPException:
+        raise
     except Exception as exc:
         print(f"[LOOKit Nav] Failed to save recent search for {profile['id']}: {exc}")
         raise HTTPException(

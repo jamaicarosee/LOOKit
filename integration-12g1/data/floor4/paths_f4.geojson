@@ -1,0 +1,1834 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 4500,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "MAE 4th-Floor Main Corridor",
+        "building": "M.A.E Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 0,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09983814084663,
+            14.572683698415444
+          ],
+          [
+            121.09979955633973,
+            14.572696511700407
+          ],
+          [
+            121.09977705159703,
+            14.57270398515813
+          ],
+          [
+            121.09975453819534,
+            14.57271146149137
+          ],
+          [
+            121.09973042287852,
+            14.572719469794473
+          ],
+          [
+            121.09968219224488,
+            14.57273548640068
+          ],
+          [
+            121.09960822706131,
+            14.572760049030881
+          ],
+          [
+            121.09953588111087,
+            14.57278407394019
+          ],
+          [
+            121.09946352650142,
+            14.572808101725009
+          ],
+          [
+            121.09939118055098,
+            14.572832126634319
+          ],
+          [
+            121.09931882594152,
+            14.572856154419142
+          ],
+          [
+            121.09924647999108,
+            14.572880179328452
+          ],
+          [
+            121.09918216959323,
+            14.572901535761897
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4501,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "MAE West Stairs Link",
+        "building": "M.A.E Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 1,
+        "_calibration_status": "review",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09983814084663,
+            14.572683698415444
+          ],
+          [
+            121.09983349829523,
+            14.572670810543226
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4502,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "MAE East Stairs Link",
+        "building": "M.A.E Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 2,
+        "_calibration_status": "review",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09918216959323,
+            14.572901535761897
+          ],
+          [
+            121.09917752704185,
+            14.572888647889679
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4503,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "MAE Entrance — FACULTY CR 1",
+        "building": "M.A.E Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 3,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09979955633973,
+            14.572696511700407
+          ],
+          [
+            121.09979491378833,
+            14.572683623828189
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4504,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "MAE Entrance — FACULTY CR 2",
+        "building": "M.A.E Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 4,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09977705159703,
+            14.57270398515813
+          ],
+          [
+            121.09977240904564,
+            14.572691097285913
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4505,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "MAE Entrance — GENT'S CR",
+        "building": "M.A.E Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 5,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09975453819534,
+            14.57271146149137
+          ],
+          [
+            121.09974989564394,
+            14.572698573619153
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4506,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "MAE Entrance — LADY'S CR",
+        "building": "M.A.E Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 6,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09973042287852,
+            14.572719469794473
+          ],
+          [
+            121.09972578032713,
+            14.572706581922255
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4507,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "MAE Entrance — E402",
+        "building": "M.A.E Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 7,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09968219224488,
+            14.57273548640068
+          ],
+          [
+            121.0996775496935,
+            14.572722598528461
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4508,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "MAE Entrance — E403",
+        "building": "M.A.E Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 8,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09960822706131,
+            14.572760049030881
+          ],
+          [
+            121.09960358450992,
+            14.572747161158663
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4509,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "MAE Entrance — E404",
+        "building": "M.A.E Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 9,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09953588111087,
+            14.57278407394019
+          ],
+          [
+            121.09953123855948,
+            14.572771186067971
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4510,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "MAE Entrance — E405",
+        "building": "M.A.E Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 10,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09946352650142,
+            14.572808101725009
+          ],
+          [
+            121.09945888395004,
+            14.57279521385279
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4511,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "MAE Entrance — E406",
+        "building": "M.A.E Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 11,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09939118055098,
+            14.572832126634319
+          ],
+          [
+            121.09938653799958,
+            14.5728192387621
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4512,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "MAE Entrance — E407",
+        "building": "M.A.E Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 12,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09931882594152,
+            14.572856154419142
+          ],
+          [
+            121.09931418339013,
+            14.572843266546924
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4513,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "MAE Entrance — E408",
+        "building": "M.A.E Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 13,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09924647999108,
+            14.572880179328452
+          ],
+          [
+            121.09924183743968,
+            14.572867291456234
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4514,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "Javier 4th-Floor West Corridor",
+        "building": "Javier Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 14,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09987904619486,
+            14.572945347705534
+          ],
+          [
+            121.09991998939249,
+            14.57306715594131
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4515,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "Javier West Stairs Link",
+        "building": "Javier Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 15,
+        "_calibration_status": "review",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09991998939249,
+            14.57306715594131
+          ],
+          [
+            121.09993037667307,
+            14.573098058664973
+          ],
+          [
+            121.09999547514329,
+            14.573077905124558
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4516,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "Javier Entrance — 401",
+        "building": "Javier Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 16,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09990837944241,
+            14.573032615709547
+          ],
+          [
+            121.09993477283504,
+            14.573024444698719
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4517,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "Javier Entrance — 402",
+        "building": "Javier Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 17,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09988515737827,
+            14.572963528807957
+          ],
+          [
+            121.0999115507709,
+            14.572955357797127
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4519,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "Javier 4th-Floor North Corridor",
+        "building": "Javier Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 18,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09987904619486,
+            14.572945347705534
+          ],
+          [
+            121.09986989962437,
+            14.572948179350844
+          ],
+          [
+            121.09985833780124,
+            14.572951758723278
+          ],
+          [
+            121.09979881969817,
+            14.572970184663118
+          ],
+          [
+            121.09972773977195,
+            14.572992189975396
+          ],
+          [
+            121.09965665984573,
+            14.57301419528767
+          ],
+          [
+            121.09958557991952,
+            14.573036200599947
+          ],
+          [
+            121.09949638123881,
+            14.573063815215326
+          ],
+          [
+            121.09940401744362,
+            14.573092409704156
+          ],
+          [
+            121.09928702155919,
+            14.573128629929878
+          ],
+          [
+            121.09916958098924,
+            14.573164987823775
+          ],
+          [
+            121.09910285200553,
+            14.573185646147481
+          ],
+          [
+            121.0990912901824,
+            14.573189225519911
+          ],
+          [
+            121.09907853381193,
+            14.573193174706844
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4520,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "Javier Entrance — 404",
+        "building": "Javier Building",
+        "color": "#BDC3C7",
+        "round2": true,
+        "_editor_dataset": "p4",
+        "_editor_index": 19,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09985833780124,
+            14.572951758723278
+          ],
+          [
+            121.09985283903458,
+            14.57293539959394
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4521,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "Javier Entrance — 405",
+        "building": "Javier Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 20,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09979881969817,
+            14.572970184663118
+          ],
+          [
+            121.09979332093151,
+            14.572953825533778
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4522,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "Javier Entrance — 406",
+        "building": "Javier Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 21,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09972773977195,
+            14.572992189975396
+          ],
+          [
+            121.09972224100528,
+            14.572975830846056
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4523,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "Javier Entrance — PCCSC",
+        "building": "Javier Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 22,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09965665984573,
+            14.57301419528767
+          ],
+          [
+            121.09965116107908,
+            14.572997836158331
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4524,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "Javier Entrance — STUDENT COUNCIL OFFICE",
+        "building": "Javier Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 23,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09958557991952,
+            14.573036200599947
+          ],
+          [
+            121.09958008115287,
+            14.57301984147061
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4525,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "Javier Entrance — 409",
+        "building": "Javier Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 24,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09940401744362,
+            14.573092409704156
+          ],
+          [
+            121.09939851867696,
+            14.573076050574816
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4526,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "Javier Entrance — TRAINING HALL",
+        "building": "Javier Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 25,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09928702155919,
+            14.573128629929878
+          ],
+          [
+            121.09928152279254,
+            14.573112270800538
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4527,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "Javier Entrance — 411",
+        "building": "Javier Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 26,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09916958098924,
+            14.573164987823775
+          ],
+          [
+            121.09916408222259,
+            14.573148628694437
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4528,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "Javier Entrance — 412",
+        "building": "Javier Building",
+        "color": "#BDC3C7",
+        "round2": true,
+        "_editor_dataset": "p4",
+        "_editor_index": 27,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09910285200553,
+            14.573185646147481
+          ],
+          [
+            121.09909735323886,
+            14.57316928701814
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4529,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "Javier BFMU Central Stairs Runway",
+        "building": "Javier Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 28,
+        "_calibration_status": "review",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09947878564374,
+            14.573069262555874
+          ],
+          [
+            121.09949594629687,
+            14.573120316430593
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4530,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "Javier Entrance — ELECTRICAL ROOM",
+        "building": "Javier Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 29,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09955252496366,
+            14.573046433933953
+          ],
+          [
+            121.09956230415553,
+            14.573075527560668
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4531,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "Javier Entrance — FEMALE RESTROOM",
+        "building": "Javier Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 30,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09953839094005,
+            14.573050809622274
+          ],
+          [
+            121.09954817013192,
+            14.57307990324899
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4532,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "Javier Entrance — STOCKROOM (Left Flank)",
+        "building": "Javier Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 31,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.0995242394778,
+            14.573055190709347
+          ],
+          [
+            121.09953401866967,
+            14.573084284336064
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4533,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "Javier Entrance — STOCKROOM (Right Flank)",
+        "building": "Javier Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 32,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09943333180966,
+            14.573083334402401
+          ],
+          [
+            121.09944311100153,
+            14.573112428029118
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4534,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "Javier Entrance — MALE RESTROOM",
+        "building": "Javier Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 33,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09941918034743,
+            14.573087715489475
+          ],
+          [
+            121.09942895953928,
+            14.573116809116192
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4535,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "Javier Entrance — ELECTRICAL OFFICE",
+        "building": "Javier Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 34,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09940504632382,
+            14.573092091177797
+          ],
+          [
+            121.09941482551568,
+            14.573121184804512
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4536,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "Javier 4th-Floor East Corridor",
+        "building": "Javier Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 35,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09907853381193,
+            14.573193174706844
+          ],
+          [
+            121.09909625494541,
+            14.573245896041028
+          ],
+          [
+            121.09911947700957,
+            14.573314982942618
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4538,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "Javier Entrance — PEMU",
+        "building": "Javier Building",
+        "color": "#BDC3C7",
+        "round2": true,
+        "_editor_dataset": "p4",
+        "_editor_index": 36,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09909625494541,
+            14.573245896041028
+          ],
+          [
+            121.09906986155279,
+            14.573254067051854
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4539,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "Javier East Stairs Link",
+        "building": "Javier Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 37,
+        "_calibration_status": "review",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09911947700957,
+            14.573314982942618
+          ],
+          [
+            121.09912986429015,
+            14.573345885666283
+          ],
+          [
+            121.09906476581995,
+            14.573366039206695
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4540,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "CED 4th-Floor Main Corridor",
+        "building": "CED Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 38,
+        "_calibration_status": "linked",
+        "_calibration_group": "CED Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09913620187537,
+            14.572922939009173
+          ],
+          [
+            121.09911860282999,
+            14.572927854172821
+          ],
+          [
+            121.09908559198348,
+            14.572937073633826
+          ],
+          [
+            121.0990770635688,
+            14.57293945549903
+          ],
+          [
+            121.09905259032708,
+            14.572946290528169
+          ],
+          [
+            121.09898657782419,
+            14.57296472688351
+          ],
+          [
+            121.09898678650121,
+            14.57296451083277
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4541,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "CED 4th-Floor West Corridor to Restroom & Stairs",
+        "building": "CED Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 39,
+        "_calibration_status": "review",
+        "_calibration_group": "CED Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09913620187537,
+            14.572922939009173
+          ],
+          [
+            121.09914220900554,
+            14.572940720139185
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4542,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "CED Entrance — PCED 401",
+        "building": "CED Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 40,
+        "_calibration_status": "linked",
+        "_calibration_group": "CED Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09911860282999,
+            14.572927854172821
+          ],
+          [
+            121.09911379800026,
+            14.57291363185704
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4543,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "CED Entrance — PCED 402",
+        "building": "CED Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 41,
+        "_calibration_status": "linked",
+        "_calibration_group": "CED Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09905259032708,
+            14.572946290528169
+          ],
+          [
+            121.09904778549736,
+            14.572932068212387
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4544,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "CED Entrance — PCED 403",
+        "building": "CED Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p4",
+        "_editor_index": 42,
+        "_calibration_status": "linked",
+        "_calibration_group": "CED Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09898657782419,
+            14.57296472688351
+          ],
+          [
+            121.09898177299446,
+            14.57295050456773
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4548,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "CAS 4th-Floor Main Corridor",
+        "building": "CAS Building",
+        "color": "#BDC3C7",
+        "aligned_to_floor3": true,
+        "_editor_dataset": "p4",
+        "_editor_index": 43,
+        "_calibration_status": "linked",
+        "_calibration_group": "CAS Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.0989171975491,
+            14.572953317802101
+          ],
+          [
+            121.09893102326879,
+            14.572993031495008
+          ],
+          [
+            121.09894632983695,
+            14.573036998851627
+          ],
+          [
+            121.09896261616746,
+            14.573082384096155
+          ],
+          [
+            121.09896201091291,
+            14.573082263550724
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4549,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "CAS Top Staircase Link",
+        "building": "CAS Building",
+        "color": "#BDC3C7",
+        "aligned_to_floor3": true,
+        "_editor_dataset": "p4",
+        "_editor_index": 44,
+        "_calibration_status": "review",
+        "_calibration_group": "CAS Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.0989171975491,
+            14.572953317802101
+          ],
+          [
+            121.09890712625797,
+            14.572956548627236
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4550,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "CAS Entrance — MALE CR",
+        "building": "CAS Building",
+        "color": "#BDC3C7",
+        "aligned_to_floor3": true,
+        "_editor_dataset": "p4",
+        "_editor_index": 45,
+        "_calibration_status": "linked",
+        "_calibration_group": "CAS Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.0989171975491,
+            14.572953317802101
+          ],
+          [
+            121.09887692976385,
+            14.57296623552745
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4551,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "CAS Entrance — PCASMAB 401",
+        "building": "CAS Building",
+        "color": "#BDC3C7",
+        "aligned_to_floor3": true,
+        "_editor_dataset": "p4",
+        "_editor_index": 46,
+        "_calibration_status": "linked",
+        "_calibration_group": "CAS Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09893102326879,
+            14.572993031495008
+          ],
+          [
+            121.0989159206769,
+            14.572997876338913
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4552,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "CAS Entrance — PCASMAB 402",
+        "building": "CAS Building",
+        "color": "#BDC3C7",
+        "aligned_to_floor3": true,
+        "_editor_dataset": "p4",
+        "_editor_index": 47,
+        "_calibration_status": "linked",
+        "_calibration_group": "CAS Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09894632983695,
+            14.573036998851627
+          ],
+          [
+            121.09893122724506,
+            14.573041843695535
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4553,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "CAS Entrance — PCASMAB 403",
+        "building": "CAS Building",
+        "color": "#BDC3C7",
+        "aligned_to_floor3": true,
+        "_editor_dataset": "p4",
+        "_editor_index": 48,
+        "_calibration_status": "linked",
+        "_calibration_group": "CAS Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09896261616746,
+            14.573082384096155
+          ],
+          [
+            121.0989470274294,
+            14.57308722894006
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "CED Stairs - Centre Path",
+        "building": "CED Building",
+        "color": "#BDC3C7",
+        "center_path": true,
+        "round2": true,
+        "_editor_dataset": "p4",
+        "_editor_index": 49,
+        "_calibration_status": "review",
+        "_calibration_group": "CED Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.0990770635688,
+            14.57293945549903
+          ],
+          [
+            121.09908667322824,
+            14.572967900130593
+          ],
+          [
+            121.09909520164292,
+            14.572965518265388
+          ],
+          [
+            121.09912600686495,
+            14.572956914804005
+          ]
+        ]
+      },
+      "id": 4554
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "Javier Entrance — 403",
+        "building": "Javier Building",
+        "color": "#BDC3C7",
+        "round2": true,
+        "_editor_dataset": "p4",
+        "_editor_index": 50,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09987904619486,
+            14.572945347705534
+          ],
+          [
+            121.09989506359236,
+            14.572940388952018
+          ],
+          [
+            121.0998895648257,
+            14.57292402982268
+          ]
+        ]
+      },
+      "id": 4555
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 4,
+        "level": "4",
+        "name": "Javier Entrance — 413",
+        "building": "Javier Building",
+        "color": "#BDC3C7",
+        "round2": true,
+        "_editor_dataset": "p4",
+        "_editor_index": 51,
+        "_calibration_status": "linked",
+        "_calibration_group": "Javier Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09907853381193,
+            14.573193174706844
+          ],
+          [
+            121.09906251641443,
+            14.573198133460357
+          ],
+          [
+            121.09905701764777,
+            14.573181774331017
+          ]
+        ]
+      },
+      "id": 4556
+    }
+  ]
+}

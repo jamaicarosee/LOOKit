@@ -1,0 +1,1305 @@
+[
+  {
+    "id": "STAIRS-MAE-WEST",
+    "type": "stairs",
+    "layout": "u_turn",
+    "name": "MAE West Staircase",
+    "full_name": "M.A.E Building West Turn-Around Staircase (Mirrored Flip)",
+    "building": "M.A.E Building",
+    "floor_level": 3,
+    "steps": 17,
+    "direction": "south",
+    "step_increment": 0.2,
+    "start_height": 0.0,
+    "target_height": 3.5,
+    "bounds": [
+      121.09978818290537,
+      14.572611798437315,
+      121.09986083476029,
+      14.57267988566157
+    ],
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            121.09984284717649,
+            14.572611798437315
+          ],
+          [
+            121.09986083476029,
+            14.572661732549365
+          ],
+          [
+            121.09980617048917,
+            14.57267988566157
+          ],
+          [
+            121.09978818290537,
+            14.57262995154952
+          ],
+          [
+            121.09984284717649,
+            14.572611798437315
+          ]
+        ]
+      ]
+    },
+    "flights": [
+      {
+        "kind": "steps",
+        "bounds": [
+          121.09981841230605,
+          14.57261985335745,
+          121.09986083476029,
+          14.572670810543226
+        ],
+        "steps": 8,
+        "direction": "south",
+        "start_step": 1,
+        "start_height": 0.0,
+        "target_height": 1.75
+      },
+      {
+        "kind": "landing",
+        "bounds": [
+          121.09978818290537,
+          14.572611798437315,
+          121.0998457487711,
+          14.572638006469656
+        ],
+        "step_number": 9,
+        "height": 1.75
+      },
+      {
+        "kind": "steps",
+        "bounds": [
+          121.0997910845,
+          14.57262893135131,
+          121.09983349829523,
+          14.57267988566157
+        ],
+        "steps": 8,
+        "direction": "north",
+        "start_step": 10,
+        "start_height": 1.75,
+        "target_height": 3.5
+      }
+    ]
+  },
+  {
+    "id": "STAIRS-MAE-EAST",
+    "type": "stairs",
+    "layout": "u_turn",
+    "name": "MAE East Restroom Corner Staircase",
+    "full_name": "M.A.E Building East Turn-Around Staircase (Mirrored Flip)",
+    "building": "M.A.E Building",
+    "floor_level": 3,
+    "steps": 17,
+    "direction": "south",
+    "step_increment": 0.2,
+    "start_height": 0.0,
+    "target_height": 3.5,
+    "bounds": [
+      121.09913220299298,
+      14.572829638659282,
+      121.0992048548479,
+      14.57289772588354
+    ],
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            121.0991868672641,
+            14.572829638659282
+          ],
+          [
+            121.0992048548479,
+            14.572879572771335
+          ],
+          [
+            121.09915019057678,
+            14.57289772588354
+          ],
+          [
+            121.09913220299298,
+            14.572847791771487
+          ],
+          [
+            121.0991868672641,
+            14.572829638659282
+          ]
+        ]
+      ]
+    },
+    "flights": [
+      {
+        "kind": "steps",
+        "bounds": [
+          121.0991351045876,
+          14.572846768697763,
+          121.09917752704185,
+          14.57289772588354
+        ],
+        "steps": 8,
+        "direction": "south",
+        "start_step": 1,
+        "start_height": 0.0,
+        "target_height": 1.75
+      },
+      {
+        "kind": "landing",
+        "bounds": [
+          121.09913220299298,
+          14.572829638659282,
+          121.09918976885871,
+          14.572855846691624
+        ],
+        "step_number": 9,
+        "height": 1.75
+      },
+      {
+        "kind": "steps",
+        "bounds": [
+          121.09916244105266,
+          14.57283769357942,
+          121.0992048548479,
+          14.572888647889679
+        ],
+        "steps": 8,
+        "direction": "north",
+        "start_step": 10,
+        "start_height": 1.75,
+        "target_height": 3.5
+      }
+    ]
+  },
+  {
+    "id": "STAIRS-CAS-NORTH",
+    "type": "stairs",
+    "layout": "u_turn",
+    "name": "CAS Female CR Staircase",
+    "full_name": "CAS Building North Turn-Around Staircase (Mirrored Flip)",
+    "building": "CAS Building",
+    "floor_level": 2,
+    "steps": 15,
+    "direction": "west",
+    "step_increment": 0.2,
+    "start_height": 0.0,
+    "target_height": 3.5,
+    "bounds": [
+      121.09887051052017,
+      14.572939723687458,
+      121.0989085142009,
+      14.572984674485998
+    ],
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            121.09889567571354,
+            14.572939723687458
+          ],
+          [
+            121.0989085142009,
+            14.572976601604555
+          ],
+          [
+            121.09888334900752,
+            14.572984674485998
+          ],
+          [
+            121.09887051052017,
+            14.5729477965689
+          ],
+          [
+            121.09889567571354,
+            14.572939723687458
+          ]
+        ]
+      ]
+    },
+    "flights": [
+      {
+        "kind": "steps",
+        "bounds": [
+          121.09887746223104,
+          14.572939723687458,
+          121.09890209495721,
+          14.572964005449704
+        ],
+        "steps": 7,
+        "direction": "west",
+        "start_step": 1,
+        "start_height": 0.0,
+        "target_height": 1.75
+      },
+      {
+        "kind": "landing",
+        "bounds": [
+          121.09887051052017,
+          14.572945566491155,
+          121.0988903007184,
+          14.572984674485998
+        ],
+        "step_number": 8,
+        "height": 1.75
+      },
+      {
+        "kind": "steps",
+        "bounds": [
+          121.09888388147472,
+          14.572958162646007,
+          121.0989085142009,
+          14.572982444408252
+        ],
+        "steps": 7,
+        "direction": "east",
+        "start_step": 9,
+        "start_height": 1.75,
+        "target_height": 3.5
+      }
+    ]
+  },
+  {
+    "id": "STAIRS-JAVIER-SECURITY",
+    "type": "stairs",
+    "name": "Javier West Security Staircase",
+    "full_name": "Javier Building West Wing U-Shaped Security Staircase",
+    "building": "Javier Building",
+    "direction": "east",
+    "layout": "u_turn",
+    "steps": 17,
+    "start_height": 0.2,
+    "target_height": 3.4,
+    "step_increment": 0.2,
+    "bounds": [
+      121.09993860877097,
+      14.573022008537032,
+      121.10003144706766,
+      14.57308280913158
+    ],
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            121.10001941946236,
+            14.573022008537032
+          ],
+          [
+            121.10003144706766,
+            14.573057791315808
+          ],
+          [
+            121.09995063637628,
+            14.57308280913158
+          ],
+          [
+            121.09993860877097,
+            14.573047026352805
+          ],
+          [
+            121.10001941946236,
+            14.573022008537032
+          ]
+        ]
+      ]
+    },
+    "flights": [
+      {
+        "kind": "steps",
+        "bounds": [
+          121.09993860877097,
+          14.573025134414317,
+          121.10001533628824,
+          14.573064917742192
+        ],
+        "steps": 8,
+        "direction": "east",
+        "start_step": 1
+      },
+      {
+        "kind": "landing",
+        "bounds": [
+          121.10000932248559,
+          14.573022008537032,
+          121.10003144706766,
+          14.573060917193093
+        ],
+        "step_number": 9,
+        "height": 1.8
+      },
+      {
+        "kind": "steps",
+        "bounds": [
+          121.09994462257362,
+          14.573043025803704,
+          121.1000213500909,
+          14.57308280913158
+        ],
+        "steps": 8,
+        "direction": "west",
+        "start_step": 10
+      }
+    ]
+  },
+  {
+    "id": "STAIRS-JAVIER-JANITORIAL",
+    "type": "stairs",
+    "name": "Javier East Janitorial Staircase",
+    "full_name": "Javier Building East Wing U-Shaped Janitorial Staircase",
+    "building": "Javier Building",
+    "direction": "west",
+    "layout": "u_turn",
+    "steps": 17,
+    "start_height": 0.2,
+    "target_height": 3.4,
+    "step_increment": 0.2,
+    "bounds": [
+      121.09901129998386,
+      14.573309089862573,
+      121.09910413828054,
+      14.573369890457117
+    ],
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            121.09909211067523,
+            14.573309089862573
+          ],
+          [
+            121.09910413828054,
+            14.573344872641346
+          ],
+          [
+            121.09902332758917,
+            14.573369890457117
+          ],
+          [
+            121.09901129998386,
+            14.573334107678342
+          ],
+          [
+            121.09909211067523,
+            14.573309089862573
+          ]
+        ]
+      ]
+    },
+    "flights": [
+      {
+        "kind": "steps",
+        "bounds": [
+          121.09902139696062,
+          14.573309089862573,
+          121.09909812447788,
+          14.573348873190444
+        ],
+        "steps": 8,
+        "direction": "west",
+        "start_step": 1
+      },
+      {
+        "kind": "landing",
+        "bounds": [
+          121.09901129998386,
+          14.573330981801057,
+          121.09903342456593,
+          14.573369890457117
+        ],
+        "step_number": 9,
+        "height": 1.8
+      },
+      {
+        "kind": "steps",
+        "bounds": [
+          121.09902741076327,
+          14.57332698125196,
+          121.09910413828054,
+          14.573366764579832
+        ],
+        "steps": 8,
+        "direction": "east",
+        "start_step": 10
+      }
+    ]
+  },
+  {
+    "id": "STAIRS-BFMU-CENTRAL",
+    "type": "stairs",
+    "name": "Central BFMU U-Shaped Staircase",
+    "full_name": "Main Lobby / BFMU I (Plumbing) Central U-Shaped Staircase",
+    "building": "Javier Building",
+    "direction": "north",
+    "layout": "u_turn",
+    "steps": 17,
+    "start_height": 0.0,
+    "target_height": 3.5,
+    "step_increment": 0.2,
+    "bounds": [
+      121.09945119381453,
+      14.57308678395814,
+      121.09954070749852,
+      14.573153846203676
+    ],
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            121.099525944576,
+            14.57308678395814
+          ],
+          [
+            121.09954070749852,
+            14.573130704454147
+          ],
+          [
+            121.09946595673706,
+            14.573153846203676
+          ],
+          [
+            121.09945119381453,
+            14.573109925707668
+          ],
+          [
+            121.099525944576,
+            14.57308678395814
+          ]
+        ]
+      ]
+    },
+    "flights": [
+      {
+        "kind": "steps",
+        "bounds": [
+          121.09950371902006,
+          14.57308678395814,
+          121.09953687935283,
+          14.573126196222017
+        ],
+        "steps": 8,
+        "direction": "north",
+        "start_step": 1,
+        "start_height": 0.0,
+        "target_height": 3.5
+      },
+      {
+        "kind": "landing",
+        "bounds": [
+          121.09946212859136,
+          14.573119315512864,
+          121.09954070749852,
+          14.573153846203676
+        ],
+        "step_number": 9,
+        "height": 3.5
+      },
+      {
+        "kind": "steps",
+        "bounds": [
+          121.09945119381453,
+          14.573103044998518,
+          121.0994843541473,
+          14.573142457262392
+        ],
+        "steps": 8,
+        "direction": "south",
+        "start_step": 10,
+        "start_height": 0.0,
+        "target_height": 3.5
+      }
+    ]
+  },
+  {
+    "id": "STAIRS-CANTEEN-WEST",
+    "type": "stairs",
+    "name": "Canteen West Flank Staircase",
+    "full_name": "Canteen Wing West Flank Staircase (Continuous Upstairs Flight 0.0m-3.5m)",
+    "building": "Canteen Wing",
+    "direction": "south",
+    "layout": "continuous",
+    "steps": 15,
+    "start_height": 0,
+    "target_height": 3.5,
+    "bounds": [
+      121.09935032258204,
+      14.573374508897858,
+      121.09938027854251,
+      14.573408634902968
+    ],
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            121.09937038548655,
+            14.573374508897858
+          ],
+          [
+            121.09938027854251,
+            14.573401972339846
+          ],
+          [
+            121.09936021563799,
+            14.573408634902968
+          ],
+          [
+            121.09935032258204,
+            14.57338117146098
+          ],
+          [
+            121.09937038548655,
+            14.573374508897858
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "STAIRS-CANTEEN-EAST",
+    "type": "stairs",
+    "name": "Canteen East Flank Staircase",
+    "full_name": "Canteen Wing East Flank Staircase",
+    "building": "Canteen Wing",
+    "direction": "north",
+    "layout": "u_turn",
+    "steps": 13,
+    "start_height": 3.5,
+    "target_height": 7.0,
+    "step_increment": 0.2,
+    "bounds": [
+      121.09917777467605,
+      14.573431809241102,
+      121.09920773063652,
+      14.573465935246212
+    ],
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            121.09919783758056,
+            14.573431809241102
+          ],
+          [
+            121.09920773063652,
+            14.57345927268309
+          ],
+          [
+            121.099187667732,
+            14.573465935246212
+          ],
+          [
+            121.09917777467605,
+            14.573438471804224
+          ],
+          [
+            121.09919783758056,
+            14.573431809241102
+          ]
+        ]
+      ]
+    },
+    "flights": [
+      {
+        "kind": "steps",
+        "bounds": [
+          121.09917777467605,
+          14.573435139084907,
+          121.0991953753295,
+          14.573459472131722
+        ],
+        "steps": 7,
+        "direction": "north",
+        "start_step": 1
+      },
+      {
+        "kind": "landing",
+        "bounds": [
+          121.09918533954774,
+          14.5734528095686,
+          121.09920773063652,
+          14.573465935246212
+        ],
+        "step_number": 8,
+        "height": 5.0
+      },
+      {
+        "kind": "steps",
+        "bounds": [
+          121.0991878104578,
+          14.573431809241102,
+          121.09920540245226,
+          14.573456139412405
+        ],
+        "steps": 6,
+        "direction": "south",
+        "start_step": 9
+      }
+    ]
+  },
+  {
+    "id": "STAIRS-MAE-CENTRAL-WEST",
+    "type": "stairs",
+    "name": "MAE Central-West Entrance Staircase",
+    "full_name": "M.A.E Building Central-West Upward Entrance Staircase",
+    "building": "M.A.E Building",
+    "direction": "south",
+    "layout": "single",
+    "steps": 8,
+    "start_height": 0.2,
+    "target_height": 1.6,
+    "step_increment": 0.2,
+    "bounds": [
+      121.09967393128382,
+      14.572711476640466,
+      121.09977120093353,
+      14.572760842562941
+    ],
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            121.09976421868362,
+            14.572711476640466
+          ],
+          [
+            121.09977120093353,
+            14.572730859591141
+          ],
+          [
+            121.09968091353373,
+            14.572760842562941
+          ],
+          [
+            121.09967393128382,
+            14.572741459612265
+          ],
+          [
+            121.09976421868362,
+            14.572711476640466
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "STAIRS-MAE-CENTRAL-WIDE",
+    "type": "stairs",
+    "name": "MAE E105-E107 Wide Entrance Staircase",
+    "full_name": "M.A.E Building E105-E107 Hallway Wide Upward Staircase Runway",
+    "building": "M.A.E Building",
+    "direction": "south",
+    "layout": "single",
+    "steps": 8,
+    "start_height": 0.2,
+    "target_height": 1.6,
+    "step_increment": 0.2,
+    "bounds": [
+      121.09938732902559,
+      14.572774772427866,
+      121.09957688630425,
+      14.57285478556559
+    ],
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            121.09956990405433,
+            14.572774772427866
+          ],
+          [
+            121.09957688630425,
+            14.572794155378542
+          ],
+          [
+            121.0993943112755,
+            14.57285478556559
+          ],
+          [
+            121.09938732902559,
+            14.572835402614915
+          ],
+          [
+            121.09956990405433,
+            14.572774772427866
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "STAIRS-PCED-MAIN",
+    "type": "stairs",
+    "name": "PCED Main Entrance Staircase",
+    "full_name": "CED / PCED Activity Area Main Upward Entrance Staircase",
+    "building": "CED Building",
+    "direction": "south",
+    "layout": "single",
+    "steps": 8,
+    "start_height": 0.2,
+    "target_height": 1.6,
+    "step_increment": 0.2,
+    "bounds": [
+      121.0989690697946,
+      14.572953423034221,
+      121.09906040568963,
+      14.573001141451979
+    ],
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            121.09905212074666,
+            14.572953423034221
+          ],
+          [
+            121.09906040568963,
+            14.572977946499558
+          ],
+          [
+            121.09897735473757,
+            14.573001141451979
+          ],
+          [
+            121.0989690697946,
+            14.57297661798664
+          ],
+          [
+            121.09905212074666,
+            14.572953423034221
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "STAIRS-PCED-UTURN",
+    "type": "stairs",
+    "name": "PCED West U-Turn Staircase",
+    "full_name": "CED / PCED Activity Area Tight U-Shaped Turn-Around Staircase",
+    "building": "CED Building",
+    "direction": "east",
+    "layout": "u_turn",
+    "steps": 13,
+    "start_height": 0.2,
+    "target_height": 2.6,
+    "step_increment": 0.2,
+    "bounds": [
+      121.09909415680727,
+      14.57293516361237,
+      121.09912310421532,
+      14.57295805070486
+    ],
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            121.09911758237735,
+            14.57293516361237
+          ],
+          [
+            121.09912310421532,
+            14.572951508275546
+          ],
+          [
+            121.09909967864525,
+            14.57295805070486
+          ],
+          [
+            121.09909415680727,
+            14.572941706041684
+          ],
+          [
+            121.09911758237735,
+            14.57293516361237
+          ]
+        ]
+      ]
+    },
+    "flights": [
+      {
+        "kind": "steps",
+        "bounds": [
+          121.09909691772626,
+          14.572945122342858,
+          121.09911670790432,
+          14.57295805070486
+        ],
+        "steps": 6,
+        "direction": "east",
+        "start_step": 1
+      },
+      {
+        "kind": "landing",
+        "bounds": [
+          121.09911118606634,
+          14.57293516361237,
+          121.09912310421532,
+          14.572953294674447
+        ],
+        "step_number": 7,
+        "height": 1.4
+      },
+      {
+        "kind": "steps",
+        "bounds": [
+          121.09909415680727,
+          14.57293695001127,
+          121.09911394698533,
+          14.572949878373272
+        ],
+        "steps": 6,
+        "direction": "west",
+        "start_step": 8
+      }
+    ]
+  },
+  {
+    "id": "STAIRS-CAS-ENTRY",
+    "type": "stairs",
+    "name": "CAS South Striped Entry Platform",
+    "full_name": "CAS Building South Gateway Striped Entry Platform Extension",
+    "building": "CAS Building",
+    "direction": "west",
+    "layout": "single",
+    "steps": 6,
+    "start_height": 0.2,
+    "target_height": 1.2,
+    "step_increment": 0.2,
+    "bounds": [
+      121.09894799429236,
+      14.573075190693771,
+      121.0989961621698,
+      14.573110801041388
+    ],
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            121.09898826207764,
+            14.573075190693771
+          ],
+          [
+            121.0989961621698,
+            14.573097883316034
+          ],
+          [
+            121.09895589438453,
+            14.573110801041388
+          ],
+          [
+            121.09894799429236,
+            14.573088108419125
+          ],
+          [
+            121.09898826207764,
+            14.573075190693771
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PWD-RAMP-MAE-WEST",
+    "type": "ramp",
+    "name": "PWD RAMP (MAE West Entrance)",
+    "full_name": "M.A.E Building West Entrance Wheelchair Accessible PWD Ramp",
+    "building": "M.A.E Building",
+    "direction": "west",
+    "label": "PWD RAMP",
+    "slices": 12,
+    "start_height": 0.05,
+    "target_height": 1.2,
+    "bounds": [
+      121.0997780420007,
+      14.57269251938194,
+      121.09985492309366,
+      14.57272943026305
+    ],
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            121.09985026672514,
+            14.57269251938194
+          ],
+          [
+            121.09985492309366,
+            14.572705445610922
+          ],
+          [
+            121.09978269836921,
+            14.57272943026305
+          ],
+          [
+            121.0997780420007,
+            14.57271650403407
+          ],
+          [
+            121.09985026672514,
+            14.57269251938194
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PWD-RAMP-MAE-CENTRAL",
+    "type": "ramp",
+    "name": "PWD RAMP (MAE Central Entrance)",
+    "full_name": "M.A.E Building Central Entrance Wheelchair Accessible PWD Ramp",
+    "building": "M.A.E Building",
+    "direction": "east",
+    "label": "PWD RAMP",
+    "slices": 12,
+    "start_height": 0.05,
+    "target_height": 1.2,
+    "bounds": [
+      121.09958774514773,
+      14.572757619811291,
+      121.09966061712338,
+      14.572793199329983
+    ],
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            121.09965596075486,
+            14.572757619811291
+          ],
+          [
+            121.09966061712338,
+            14.572770546040273
+          ],
+          [
+            121.09959240151625,
+            14.572793199329983
+          ],
+          [
+            121.09958774514773,
+            14.572780273101001
+          ],
+          [
+            121.09965596075486,
+            14.572757619811291
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PWD-RAMP-MAE-EAST",
+    "type": "ramp",
+    "name": "PWD RAMP (MAE ICS Corridor Entrance)",
+    "full_name": "M.A.E Building ICS Corridor Wheelchair Accessible PWD Ramp",
+    "building": "M.A.E Building",
+    "direction": "east",
+    "label": "PWD RAMP",
+    "slices": 15,
+    "start_height": 0.05,
+    "target_height": 1.2,
+    "bounds": [
+      121.09925106583084,
+      14.572855701326315,
+      121.09937494304187,
+      14.572905371055887
+    ],
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            121.09937145191691,
+            14.572855701326315
+          ],
+          [
+            121.09937494304187,
+            14.572865392801653
+          ],
+          [
+            121.0992545569558,
+            14.572905371055887
+          ],
+          [
+            121.09925106583084,
+            14.572895679580549
+          ],
+          [
+            121.09937145191691,
+            14.572855701326315
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PWD-RAMP-CAS-SOUTH",
+    "type": "ramp",
+    "name": "PWD RAMP (CAS Gateway)",
+    "full_name": "CAS Building Perimeter Wheelchair Accessible Vertical PWD Ramp",
+    "building": "CAS Building",
+    "direction": "south",
+    "label": "PWD RAMP",
+    "slices": 15,
+    "start_height": 0.05,
+    "target_height": 1.2,
+    "bounds": [
+      121.09896641592104,
+      14.573005423378373,
+      121.09901847537562,
+      14.573098442705387
+    ],
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            121.09898856580983,
+            14.573005423378373
+          ],
+          [
+            121.09901847537562,
+            14.573091337120166
+          ],
+          [
+            121.09899632548684,
+            14.573098442705387
+          ],
+          [
+            121.09896641592104,
+            14.573012528963593
+          ],
+          [
+            121.09898856580983,
+            14.573005423378373
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PWD-RAMP-PCED-WEST",
+    "type": "ramp",
+    "name": "PWD RAMP (PCED Entrance)",
+    "full_name": "CED / PCED Activity Area Wheelchair Accessible Entrance PWD Ramp",
+    "building": "CED Building",
+    "direction": "west",
+    "label": "PWD RAMP",
+    "slices": 10,
+    "start_height": 0.05,
+    "target_height": 1.2,
+    "bounds": [
+      121.09907734414226,
+      14.572968200335133,
+      121.09913231733503,
+      14.572993920000378
+    ],
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            121.09912845029965,
+            14.572968200335133
+          ],
+          [
+            121.09913231733503,
+            14.572979646775813
+          ],
+          [
+            121.09908121117765,
+            14.572993920000378
+          ],
+          [
+            121.09907734414226,
+            14.572982473559698
+          ],
+          [
+            121.09912845029965,
+            14.572968200335133
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PWD-RAMP-LOBBY-WEST",
+    "type": "ramp",
+    "name": "PWD RAMP (Lobby West)",
+    "full_name": "Javier Lobby Wheelchair Accessible PWD Ramp (West)",
+    "building": "Javier Building",
+    "direction": "north",
+    "label": "PWD RAMP",
+    "slices": 6,
+    "start_height": 0.05,
+    "target_height": 1.2,
+    "bounds": [
+      121.09946947764584,
+      14.572994023762401,
+      121.09948139915146,
+      14.5730144074245
+    ],
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            121.09947513648687,
+            14.572994023762401
+          ],
+          [
+            121.09948139915146,
+            14.573012655529544
+          ],
+          [
+            121.09947574031042,
+            14.5730144074245
+          ],
+          [
+            121.09946947764584,
+            14.572995775657358
+          ],
+          [
+            121.09947513648687,
+            14.572994023762401
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PWD-RAMP-LOBBY-EAST",
+    "type": "ramp",
+    "name": "PWD RAMP (Lobby East)",
+    "full_name": "Javier Lobby Wheelchair Accessible PWD Ramp (East)",
+    "building": "Javier Building",
+    "direction": "north",
+    "label": "PWD RAMP",
+    "slices": 6,
+    "start_height": 0.05,
+    "target_height": 1.2,
+    "bounds": [
+      121.09942982216198,
+      14.57300630052396,
+      121.09944174366761,
+      14.573026684186058
+    ],
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            121.09943548100303,
+            14.57300630052396
+          ],
+          [
+            121.09944174366761,
+            14.573024932291103
+          ],
+          [
+            121.09943608482656,
+            14.573026684186058
+          ],
+          [
+            121.09942982216198,
+            14.573008052418915
+          ],
+          [
+            121.09943548100303,
+            14.57300630052396
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "STAIRS-LOBBY-ENTRANCE",
+    "type": "stairs",
+    "name": "Lobby Entrance Stairs",
+    "full_name": "Javier Lobby Entrance Stairs (between the PWD ramps)",
+    "building": "Javier Building",
+    "direction": "north",
+    "layout": "straight",
+    "steps": 6,
+    "start_height": 0.0,
+    "target_height": 1.2,
+    "step_increment": 0.2,
+    "bounds": [
+      121.09944277035757,
+      14.572998032335603,
+      121.0994659147282,
+      14.57301513019783
+    ],
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            121.0994621882913,
+            14.572998032335603
+          ],
+          [
+            121.0994659147282,
+            14.573009118687715
+          ],
+          [
+            121.09944649679449,
+            14.57301513019783
+          ],
+          [
+            121.09944277035757,
+            14.573004043845716
+          ],
+          [
+            121.0994621882913,
+            14.572998032335603
+          ]
+        ]
+      ]
+    },
+    "flights": [
+      {
+        "kind": "steps",
+        "bounds": [
+          121.09944277035757,
+          14.572998032335603,
+          121.09946405150974,
+          14.57300958702177
+        ],
+        "steps": 3,
+        "direction": "north",
+        "start_step": 1,
+        "start_height": 0.2,
+        "target_height": 0.6
+      },
+      {
+        "kind": "steps",
+        "bounds": [
+          121.09944463357603,
+          14.573003575511658,
+          121.0994659147282,
+          14.57301513019783
+        ],
+        "steps": 3,
+        "direction": "north",
+        "start_step": 4,
+        "start_height": 0.8,
+        "target_height": 1.2
+      }
+    ]
+  }
+]

@@ -1,0 +1,983 @@
+{
+  "type": "FeatureCollection",
+  "name": "rtu_pasig_paths",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "level": "0",
+        "type": "pedestrian_path",
+        "id": "path_mae_corridor_west",
+        "name": "M.A.E corridor (west flow)",
+        "oneway": true,
+        "_editor_dataset": "pcampus",
+        "_editor_index": 0,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09947971002302,
+            14.572817529221142
+          ],
+          [
+            121.09980639679962,
+            14.57270904187483
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "level": "0",
+        "type": "pedestrian_path",
+        "id": "path_mae_corridor_east",
+        "name": "M.A.E corridor (east flow)",
+        "oneway": true,
+        "_editor_dataset": "pcampus",
+        "_editor_index": 1,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09947971002302,
+            14.572817529221142
+          ],
+          [
+            121.09923403685653,
+            14.572899113269846
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "level": "0",
+        "type": "pedestrian_path",
+        "id": "path_parking1_to_ramp",
+        "name": "Parking 1 to west PWD ramp",
+        "oneway": true,
+        "_editor_dataset": "pcampus",
+        "_editor_index": 2,
+        "_calibration_status": "review",
+        "_calibration_group": "",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09989117169624,
+            14.57268442533697
+          ],
+          [
+            121.09979185295877,
+            14.572717407468598
+          ],
+          [
+            121.09979071534944,
+            14.572714249428483
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "level": "0",
+        "type": "pedestrian_path",
+        "id": "path_ramp_mid",
+        "name": "PWD ramp (centre) up to corridor",
+        "oneway": true,
+        "_editor_dataset": "pcampus",
+        "_editor_index": 3,
+        "_calibration_status": "review",
+        "_calibration_group": "",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09966361127753,
+            14.572800062310929
+          ],
+          [
+            121.09964958229781,
+            14.572761117411348
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "level": "0",
+        "type": "pedestrian_path",
+        "id": "path_mae_east_ramp",
+        "name": "M.A.E east PWD ramp down to court",
+        "oneway": true,
+        "_editor_dataset": "pcampus",
+        "_editor_index": 4,
+        "_calibration_status": "review",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09928036143678,
+            14.572889620283016
+          ],
+          [
+            121.09924192208229,
+            14.572904747351329
+          ],
+          [
+            121.0992438173302,
+            14.572910008620592
+          ],
+          [
+            121.0992667824465,
+            14.572941276317948
+          ],
+          [
+            121.09927508320845,
+            14.572956191720877
+          ],
+          [
+            121.09931224204244,
+            14.57305934584097
+          ],
+          [
+            121.09931755011833,
+            14.573074081230583
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "level": "0",
+        "type": "pedestrian_path",
+        "id": "path_exit_road",
+        "name": "Exit road to Gate 1",
+        "oneway": true,
+        "_editor_dataset": "pcampus",
+        "_editor_index": 5,
+        "_calibration_status": "review",
+        "_calibration_group": "",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09914668195107,
+            14.572969371274342
+          ],
+          [
+            121.09918981243332,
+            14.572955048345163
+          ],
+          [
+            121.09930033156418,
+            14.572920701574262
+          ],
+          [
+            121.09943215081134,
+            14.572880462375446
+          ],
+          [
+            121.09987720407624,
+            14.572735029436444
+          ],
+          [
+            121.09995598899502,
+            14.572710040086363
+          ],
+          [
+            121.1000474626779,
+            14.572679663169314
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "level": "0",
+        "type": "pedestrian_path",
+        "id": "path_connector_1",
+        "name": "Connector to entrance walkway (west)",
+        "oneway": true,
+        "_editor_dataset": "pcampus",
+        "_editor_index": 6,
+        "_calibration_status": "review",
+        "_calibration_group": "",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09987113605892,
+            14.572718184424888
+          ],
+          [
+            121.09991625815815,
+            14.572843444825802
+          ],
+          [
+            121.09992573670058,
+            14.572869757564911
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "level": "0",
+        "type": "pedestrian_path",
+        "id": "path_connector_2",
+        "name": "Connector to entrance walkway (west-centre)",
+        "oneway": true,
+        "_editor_dataset": "pcampus",
+        "_editor_index": 7,
+        "_calibration_status": "review",
+        "_calibration_group": "",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09973262668449,
+            14.572764181127381
+          ],
+          [
+            121.09977774878371,
+            14.572889441528293
+          ],
+          [
+            121.09978722732615,
+            14.572915754267404
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "level": "0",
+        "type": "pedestrian_path",
+        "id": "path_connector_3",
+        "name": "Connector to entrance walkway (centre)",
+        "oneway": true,
+        "_editor_dataset": "pcampus",
+        "_editor_index": 8,
+        "_calibration_status": "review",
+        "_calibration_group": "",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09958963625326,
+            14.572814020744252
+          ],
+          [
+            121.09963400071389,
+            14.572937177916018
+          ],
+          [
+            121.09964347925632,
+            14.572963490655129
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "level": "0",
+        "type": "pedestrian_path",
+        "id": "path_connector_4",
+        "name": "Centre stair/ramp down to entrance walkway",
+        "oneway": true,
+        "_editor_dataset": "pcampus",
+        "_editor_index": 9,
+        "_calibration_status": "review",
+        "_calibration_group": "",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09947840251394,
+            14.57281796342357
+          ],
+          [
+            121.09948354069003,
+            14.572836291055735
+          ],
+          [
+            121.09949853737928,
+            14.572881986237979
+          ],
+          [
+            121.09953076810811,
+            14.572971459779428
+          ],
+          [
+            121.09954024665055,
+            14.572997772518539
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "level": "0",
+        "type": "pedestrian_path",
+        "id": "path_pced_ramp",
+        "name": "PCED PWD ramp",
+        "oneway": true,
+        "_editor_dataset": "pcampus",
+        "_editor_index": 10,
+        "_calibration_status": "review",
+        "_calibration_group": "CED Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09917025940383,
+            14.572959149825001
+          ],
+          [
+            121.09909536926239,
+            14.572980065578822
+          ],
+          [
+            121.09909088796077,
+            14.572966800907597
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "level": "0",
+        "type": "pedestrian_path",
+        "id": "path_storage_ramp",
+        "name": "Storage PWD ramp",
+        "oneway": true,
+        "_editor_dataset": "pcampus",
+        "_editor_index": 11,
+        "_calibration_status": "review",
+        "_calibration_group": "",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09898554660684,
+            14.573167836062794
+          ],
+          [
+            121.09896734716058,
+            14.573117313813716
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "level": "0",
+        "type": "pedestrian_path",
+        "id": "path_storage_corridor",
+        "name": "Storage corridor",
+        "oneway": true,
+        "_editor_dataset": "pcampus",
+        "_editor_index": 12,
+        "_calibration_status": "review",
+        "_calibration_group": "",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.0989397535675,
+            14.573056941756557
+          ],
+          [
+            121.09891622706273,
+            14.573064754524792
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "level": "0",
+        "type": "pedestrian_path",
+        "id": "path_entrance_walkway",
+        "name": "Entrance walkway (Gate 1 to lobby)",
+        "oneway": false,
+        "_editor_dataset": "pcampus",
+        "_editor_index": 13,
+        "_calibration_status": "review",
+        "_calibration_group": "",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.10009899029116,
+            14.572814577703895
+          ],
+          [
+            121.09996439478502,
+            14.572859274674606
+          ],
+          [
+            121.09949918997499,
+            14.573013761598917
+          ],
+          [
+            121.09946879478417,
+            14.573030926988887
+          ],
+          [
+            121.09947334522145,
+            14.573043559149355
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "level": "0",
+        "type": "pedestrian_path",
+        "id": "path_lobby_down",
+        "name": "Lobby to courtyard ring",
+        "oneway": true,
+        "_editor_dataset": "pcampus",
+        "_editor_index": 14,
+        "_calibration_status": "review",
+        "_calibration_group": "",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09947334522145,
+            14.573043559149355
+          ],
+          [
+            121.09948813183976,
+            14.57308460727808
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "level": "0",
+        "type": "pedestrian_path",
+        "id": "path_ring_west",
+        "name": "Courtyard ring west (to Gate 2)",
+        "oneway": true,
+        "_editor_dataset": "pcampus",
+        "_editor_index": 15,
+        "_calibration_status": "review",
+        "_calibration_group": "",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09948813183976,
+            14.57308460727808
+          ],
+          [
+            121.09988930333998,
+            14.572951384770802
+          ],
+          [
+            121.09995414246552,
+            14.573131380271876
+          ],
+          [
+            121.09996447050683,
+            14.573139731798253
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "level": "0",
+        "type": "pedestrian_path",
+        "id": "path_ring_east",
+        "name": "Courtyard ring east",
+        "oneway": true,
+        "_editor_dataset": "pcampus",
+        "_editor_index": 16,
+        "_calibration_status": "review",
+        "_calibration_group": "",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09948813183976,
+            14.57308460727808
+          ],
+          [
+            121.09910917067623,
+            14.573210454095063
+          ],
+          [
+            121.0990813905036,
+            14.573226751080172
+          ],
+          [
+            121.09914395441051,
+            14.573400430501014
+          ],
+          [
+            121.09912072237232,
+            14.573429353253793
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "level": "0",
+        "type": "pedestrian_path",
+        "id": "path_inner_west",
+        "name": "Stage-side link south",
+        "oneway": true,
+        "_editor_dataset": "pcampus",
+        "_editor_index": 17,
+        "_calibration_status": "review",
+        "_calibration_group": "",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09958352804995,
+            14.57305292775374
+          ],
+          [
+            121.09964836717549,
+            14.573232923254816
+          ],
+          [
+            121.09965257551036,
+            14.573252733507582
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "level": "0",
+        "type": "pedestrian_path",
+        "id": "path_inner_east",
+        "name": "Garden-side link south",
+        "oneway": true,
+        "_editor_dataset": "pcampus",
+        "_editor_index": 18,
+        "_calibration_status": "review",
+        "_calibration_group": "",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09940058068418,
+            14.573113681587838
+          ],
+          [
+            121.09946162701102,
+            14.573283148157593
+          ],
+          [
+            121.09947224316278,
+            14.573312618936821
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "level": "0",
+        "type": "pedestrian_path",
+        "id": "path_south_row",
+        "name": "South walkway east",
+        "oneway": true,
+        "_editor_dataset": "pcampus",
+        "_editor_index": 19,
+        "_calibration_status": "review",
+        "_calibration_group": "",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09965257551036,
+            14.573252733507582
+          ],
+          [
+            121.09918997705952,
+            14.573406354902549
+          ],
+          [
+            121.09912072237232,
+            14.573429353253793
+          ],
+          [
+            121.09903708508502,
+            14.573457127831771
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "level": "0",
+        "type": "pedestrian_path",
+        "id": "path_east_column",
+        "name": "East column north to CED activity area",
+        "oneway": true,
+        "_editor_dataset": "pcampus",
+        "_editor_index": 20,
+        "_calibration_status": "review",
+        "_calibration_group": "",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09903708508502,
+            14.573457127831771
+          ],
+          [
+            121.09886721974841,
+            14.572985576185735
+          ],
+          [
+            121.09888437860747,
+            14.572976342187108
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "level": "0",
+        "type": "pedestrian_path",
+        "id": "path_stage_north",
+        "name": "Stage entrance (north)",
+        "oneway": true,
+        "_editor_dataset": "pcampus",
+        "_editor_index": 21,
+        "_calibration_status": "review",
+        "_calibration_group": "",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09973679133618,
+            14.573003212510999
+          ],
+          [
+            121.09974513226929,
+            14.573026367209993
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "level": "0",
+        "type": "pedestrian_path",
+        "id": "path_stage_west",
+        "name": "Stage entrance (west)",
+        "oneway": true,
+        "_editor_dataset": "pcampus",
+        "_editor_index": 22,
+        "_calibration_status": "review",
+        "_calibration_group": "",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09994921205751,
+            14.57311769330044
+          ],
+          [
+            121.09992700172083,
+            14.573125068990732
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "level": "0",
+        "type": "pedestrian_path",
+        "id": "path_stage_east",
+        "name": "Stage entrance (east)",
+        "oneway": true,
+        "_editor_dataset": "pcampus",
+        "_editor_index": 23,
+        "_calibration_status": "review",
+        "_calibration_group": "",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09964419670894,
+            14.573221345905319
+          ],
+          [
+            121.0996624845183,
+            14.573215272822319
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "level": "0",
+        "type": "pedestrian_path",
+        "id": "path_gate1_parking1",
+        "name": "Gate 1 - Parking 1",
+        "oneway": false,
+        "_editor_dataset": "pcampus",
+        "_editor_index": 24,
+        "_calibration_status": "review",
+        "_calibration_group": "",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.10005652338128,
+            14.572696688194187
+          ],
+          [
+            121.09996109446462,
+            14.572683601049548
+          ],
+          [
+            121.0999220698296,
+            14.5726720451805
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "level": "0",
+        "type": "pedestrian_path",
+        "id": "path_gate1_parking2",
+        "name": "Gate 1 - Parking 2",
+        "oneway": false,
+        "_editor_dataset": "pcampus",
+        "_editor_index": 25,
+        "_calibration_status": "review",
+        "_calibration_group": "",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.10009443985388,
+            14.572801945543427
+          ],
+          [
+            121.10004638476366,
+            14.572839118784152
+          ],
+          [
+            121.10004903995302,
+            14.572846489675356
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "level": "0",
+        "type": "pedestrian_path",
+        "id": "path_gate2_parking2",
+        "name": "Gate 2 - Parking 2",
+        "oneway": false,
+        "_editor_dataset": "pcampus",
+        "_editor_index": 26,
+        "_calibration_status": "review",
+        "_calibration_group": "",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.10008207705368,
+            14.573100676583625
+          ],
+          [
+            121.10007070326334,
+            14.57306910257525
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "level": "0",
+        "type": "pedestrian_path",
+        "id": "path_parking2_east_two_way",
+        "name": "Parking 2 east two-way walkway",
+        "oneway": false,
+        "_editor_dataset": "pcampus",
+        "_editor_index": 27,
+        "_calibration_status": "review",
+        "_calibration_group": "",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09999695774204,
+            14.57286364790289
+          ],
+          [
+            121.10007093965407,
+            14.573069024073748
+          ],
+          [
+            121.10007466793752,
+            14.573093710558405
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "level": "0",
+        "type": "pedestrian_path",
+        "id": "path_gate2_south_link",
+        "name": "Gate 2 south two-way access",
+        "oneway": false,
+        "_editor_dataset": "pcampus",
+        "_editor_index": 28,
+        "_calibration_status": "review",
+        "_calibration_group": "",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.10015502772976,
+            14.573119011801431
+          ],
+          [
+            121.10007760798979,
+            14.573101872238198
+          ]
+        ]
+      }
+    }
+  ]
+}

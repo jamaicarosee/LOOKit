@@ -1,0 +1,25 @@
+{
+  "_note": "Edges listed here still exist (emergency routes ignore this) but cost 'factor' times more in normal routes. Match by edge name (substring) and optionally a lon/lat box [west, south, east, north] on the edge midpoint.",
+  "discouraged": [
+    {
+      "why": "east side of Javier: use the lobby instead",
+      "names": [
+        "East column north"
+      ],
+      "factor": 8
+    },
+    {
+      "why": "back of Javier (south walkway) east of the garden door: use the lobby instead",
+      "names": [
+        "South walkway east"
+      ],
+      "box": [
+        121.09896088323045,
+        14.573332869442094,
+        121.09929821484099,
+        14.573518056464792
+      ],
+      "factor": 8
+    }
+  ]
+}

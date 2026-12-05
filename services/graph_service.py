@@ -1012,6 +1012,46 @@ class CampusGraphService:
             offset += page_size
         return all_rows
 
+    def _load_calibrated_12g2(self, verified_active_graph=None) -> Dict[str, Any]:
+        """Explicit, pinned integration preview. Never falls back to the old map or database."""
+        from hashlib import sha256
+        root = Path(__file__).resolve().parent.parent
+        path = root / "integration-12g2" / "graph.json"
+        data = path.read_bytes()
+        if sha256(data).hexdigest() != "75826f94b4640554b4c693a3572dda79188bf825219369319053b668100bd918":
+            raise RuntimeError("12G.2 graph checksum mismatch")
+        for rel, expected in {'data/macro/rtu_pasig_campus.geojson': '2d00732cbf460aae4aca6f895ef8dfe8c1ad18ba41a0965515e733d0157ecb70', 'data/macro/site_features.geojson': 'f4662b8fd3a6f16d2e74b5e68df8c2a54961dcbcab6ad78322e76d85395eeb10', 'data/macro/paths.geojson': '98230a3850a5938ce53453c7f82212231558b308a1966245e87bbf3924743a55', 'data/macro/route_preferences.json': '75b79d970645bdba017f178f0ebc1f2606f33259199f4333dcea7a4aad535a69', 'data/macro/location_anchors.json': 'e3b05650bb1f4ffe181710aa2cf8447422573098309a8c5b2a4e873cb35952b5', 'data/floor1/buildings_f1.geojson': 'b2b798915b7967ca1ebb3e7c0f1a191af70c1eb46cb9a448aec7c8a8f1c8d67e', 'data/floor1/paths_f1.geojson': '52979ba80b8dd77e62dbc779ec05b2551cc0eec337f146b3512dad971f01fe18', 'data/floor1/structures_f1.json': '4e06ac0f3aebba78a1d77113d26a37ffd08e2c58bdb8105d6bf547ac9147ef50', 'data/floor2/buildings_f2.geojson': '8ec70c0de1a187b68907757184e6c5e9524a83044dc172cd2e3d31856c41003f', 'data/floor2/paths_f2.geojson': 'cc4ee006a138619aef54bb4c510e00a3b6eeb8ced570709f2802a45d438d0aaa', 'data/floor2/structures_f2.json': '8cfe7bc0892300f3ff47397207a3368122669217d7e23431b9c24da1a1e31d02', 'data/floor3/buildings_f3.geojson': 'bc6bdd6855441a9b6db028ad03797913e9461de244cf2698b9aa55d058cf5a56', 'data/floor3/paths_f3.geojson': '226d13948a5128c72e7975955e17a52bd5097757c098bef67c7caccc2116e10a', 'data/floor3/structures_f3.json': 'fd45b3fe6e778c63e7e9183c100872aece26a03b708d199774aa9799e9fcfa1f', 'data/floor4/buildings_f4.geojson': '785f082ba0a495703bd1d1a503c2e36d6d80e7cbab35f91851575af1961ed1b3', 'data/floor4/paths_f4.geojson': '7b84d3a06f37397a9c9cb52f8696ead55ceb8c02d97c5df63f4ff7841187cdf3', 'data/floor4/structures_f4.json': '43f35dc822b4cf325fcc0c600968f2400bc54ea90a8a57ca2dd08d27abed97cc', 'data/floor5/buildings_f5.geojson': '74ef2722b9874ff7daaf68c9da6db652dab4959da2b30cc73d927b1f9a4477ab', 'data/floor5/paths_f5.geojson': 'f3d1d21f48722a81f1cbb563dfe7a14b1dfdf6fc3b3b004da30aa0dcb282cf34', 'data/floor5/structures_f5.json': 'b3a82f02c2e283f6e8b2e6f9b34f8870ee46e812ce16eb766bfe2661db77f53e', 'data/floor6/buildings_f6.geojson': '2870c58c7d3e2ac1fb8014a22d1e9de115d7128d8ac53031e6da7b741ff11203', 'data/floor6/paths_f6.geojson': '89ac4c595a70a06ccb2378a41792aca68a1343133773073dffa0f2f17e6a7c4e', 'data/floor6/structures_f6.json': '1be2b66c4e3a770de2578f69c4b437646491d334eb508e5aedc1101c82f87cd6', 'data/floor1/calibrated_treads_f1.geojson': '493bbbd66861830df5f4f6d0b435a3762e95356012a3942bb68c5dcb294490dd', 'data/floor2/calibrated_treads_f2.geojson': 'cd48bab29f627b899faf37cb7a07c78dd092b9b50c454e6fe77fa4fac1ab1ac9', 'data/floor3/calibrated_treads_f3.geojson': '303eb60fb809b50cd87ce30853c2c6402f07cc60252a0a694897cb6f1e1a61c7', 'data/floor4/calibrated_treads_f4.geojson': '9819cf501f606b652035d9bb400fa4b12632cffbe200fe448522fbaa1bacd653', 'data/floor5/calibrated_treads_f5.geojson': 'f7cdae8e725b210aa05f86640d7fa635c0ac3fdc4cb193a95e310710cf28e9a0', 'data/floor6/calibrated_treads_f6.geojson': 'd2631b3deb8bb84c2bee13c1654daefc08d9c3929ce27ab8dd62651438cc2b53', 'data/macro/approved_direction_arrows.geojson': 'bb2e78cb5c4215e462175967cce65995fdbbd4565e591a36b6f554a7a04b3fe2'}.items():
+            if sha256((root / "integration-12g1" / rel).read_bytes()).hexdigest() != expected:
+                raise RuntimeError(f"12G.2 staged data mismatch: {rel}")
+        graph = json.loads(data)
+        if graph.get("version") != "12G.2":
+            raise RuntimeError("Wrong routing snapshot version")
+        # 12G.4.5C.4: local corrected preview; original graph and DB snapshot remain pinned.
+        corrected = (root / "integration-12g2/graph-map-cleanup-v7.json").read_bytes()
+        if sha256(corrected).hexdigest() != "413f06472103d2a13cf515b30ed98deafaee8adad82c7fd67e64032d854c411d":
+            raise RuntimeError("ICS corrected preview checksum mismatch")
+        graph = json.loads(corrected)
+        if verified_active_graph is not None:
+            if verified_active_graph != graph:
+                raise RuntimeError("Active snapshot differs from pinned V7 graph")
+            graph = verified_active_graph
+        self.nodes, self.edges, self.tags = graph["nodes"], graph["edges"], graph["tags"]
+        self.locations = graph["locations"]
+        self.campus_features, self.site_features = graph["campusFeatures"], graph["siteFeatures"]
+        self.adj = [[] for _ in self.nodes]
+        for e in self.edges:
+            self.adj[e["a"]].append({"edge": e, "to": e["b"], "forward": True})
+            if not e.get("oneway"):
+                self.adj[e["b"]].append({"edge": e, "to": e["a"], "forward": False})
+        self.locations_by_id = {str(l["id"]): l for l in self.locations}
+        self.building_geometry = {f["properties"]["name"]: f["geometry"] for f in self.campus_features if f.get("properties", {}).get("name") and f.get("geometry")}
+        self._calibrated_12g2 = True
+        self._alternatives_geojson_ready = True
+        self._loaded = True
+        mode = "verified active V7 snapshot" if verified_active_graph is not None else "12G.2 calibrated preview"
+        print(f"[Graph Service] Explicit {mode} loaded (no database fallback).")
+        return {"total_nodes": len(self.nodes), "total_edges": len(self.edges), "total_searchable_locations": len(self.locations)}
+
     def reload_graph(self) -> Dict[str, Any]:
         """Loads the routing graph and searchable locations.
 
@@ -1021,8 +1061,78 @@ class CampusGraphService:
           supabase  use the graph stored in the Supabase tables (location / path_segments) instead.
         If the chosen source is missing or fails, the other one is used.
         """
-        data_dir = self._find_geojson_dir()
         source = (os.getenv("GRAPH_SOURCE") or "geojson").strip().lower()
+        self._db_preview_aliases = None
+        if source in ("calibrated12g12_db_snapshot", "calibrated12g12_db_active"):
+            from services.calibrated_db_preview import verify_snapshot
+            active_mode = source == "calibrated12g12_db_active"
+            self._loaded = False
+            root = Path(__file__).resolve().parent.parent
+            snapshot = os.environ.get("LOOKIT_DB_SNAPSHOT")
+            if not snapshot:
+                raise RuntimeError("LOOKIT_DB_SNAPSHOT must be set")
+            from hashlib import sha256
+            filename = "graph-map-cleanup-v7.json" if active_mode else "graph.json"
+            expected_sha = "413f06472103d2a13cf515b30ed98deafaee8adad82c7fd67e64032d854c411d" if active_mode else "75826f94b4640554b4c693a3572dda79188bf825219369319053b668100bd918"
+            raw = (root / "integration-12g2" / filename).read_bytes()
+            if sha256(raw).hexdigest() != expected_sha:
+                raise RuntimeError("Pinned graph checksum mismatch for selected mode")
+            graph = json.loads(raw)
+            payload = json.loads(Path(snapshot).read_text())
+            aliases = verify_snapshot(payload, graph, active=active_mode)
+            result = self._load_calibrated_12g2(payload["graph"] if active_mode else None)
+            self._db_preview_aliases = aliases
+
+            # 12G.4.5B.1: expose audited destination identities
+            # without modifying the pinned graph snapshot.
+            from services.calibrated_db_preview import EXPECTED
+
+            mapping_by_code = {
+                row["candidate_code"]: row
+                for row in EXPECTED
+            }
+
+            enriched = []
+
+            for location in self.locations:
+                canonical = str(location["id"])
+                row = mapping_by_code.get(canonical)
+
+                if row is None:
+                    self._loaded = False
+                    raise RuntimeError(
+                        f"Missing audited mapping: {canonical}"
+                    )
+
+                legacy_id = row["legacy_id"]
+                legacy_code = row["legacy_code"]
+
+                keys = []
+
+                if legacy_id is not None:
+                    keys.append(str(legacy_id))
+
+                if legacy_code and legacy_code != canonical:
+                    keys.append(legacy_code)
+
+                enriched.append({
+                    **location,
+                    "dbId": legacy_id,
+                    "legacyCode": legacy_code,
+                    "aliases": keys
+                })
+
+            self.locations = enriched
+            self.locations_by_id = {
+                str(location["id"]): location
+                for location in enriched
+            }
+
+            return result
+        if source == "calibrated12g2":
+            return self._load_calibrated_12g2()
+        self._calibrated_12g2 = False
+        data_dir = self._find_geojson_dir()
         built_ok = False
 
         if source != "supabase" and data_dir:
@@ -1379,6 +1489,11 @@ class CampusGraphService:
 
     def resolve_location_object(self, loc_or_query: Any) -> Optional[Dict[str, Any]]:
         self.ensure_loaded()
+        aliases = getattr(self, "_db_preview_aliases", None)
+        if aliases is not None:
+            from services.calibrated_db_preview import resolve_explicit
+            # Explicit identifiers fail closed; free-text search is a separate endpoint.
+            return resolve_explicit(loc_or_query, self.locations_by_id, aliases)
         if isinstance(loc_or_query, dict):
             loc_id = loc_or_query.get("id")
             if loc_id and loc_id in self.locations_by_id:
@@ -1408,6 +1523,9 @@ class CampusGraphService:
         return [nid for d, nid in scored if d <= min_d + slack][:max_nodes]
 
     def _resolve_nodes(self, loc: Dict[str, Any]) -> Dict[str, Any]:
+        if getattr(self, "_calibrated_12g2", False) and loc.get("id") in ("gate:Gate 1", "gate:Gate 1 Exit"):
+            pin = self.tags.get(f"anchor:{loc.get('id')}")
+            return {"ids": [pin] if pin is not None else [], "exact": pin is not None}
         if loc.get("type") in ("building", "parking"):
             pin = self.tags.get(f"anchor:{loc.get('id')}")
             if pin is not None:
@@ -1428,6 +1546,8 @@ class CampusGraphService:
         return {"ids": ids, "exact": False}
 
     def _edge_distance(self, edge: Dict[str, Any], mode: Dict[str, Any]) -> float:
+        if edge.get("previewDisabled"):
+            return float("inf")
         d = self._edge_distance_base(edge, mode)
         f = edge.get("costFactor") or 1
         # "Discouraged" walkways (side / back of Javier) cost more, except for emergency routes
@@ -1436,6 +1556,8 @@ class CampusGraphService:
         return d
 
     def _edge_distance_base(self, edge: Dict[str, Any], mode: Dict[str, Any]) -> float:
+        if getattr(self, "_calibrated_12g2", False) and (mode.get("avoidStairs") or mode.get("preferRamps")):
+            return float(edge["pwdBaseCost"]) if edge.get("pwdAllowed") and edge.get("pwdBaseCost") is not None else float("inf")
         kind = edge.get("kind")
         if kind in ("stairs", "entrance-stairs") and mode.get("avoidStairs"):
             return float("inf")
@@ -1731,6 +1853,14 @@ class CampusGraphService:
         if not building:
             return []
         b = building.lower()
+        # Calibrated M.A.E ramp spans have explicit kind/building metadata.
+        # Legacy names also occur on flat approach paths; forcing those can cause detours.
+        if getattr(self, "_calibrated_12g2", False) and ("m.a.e" in b or "mae" in b):
+            return [e for e in self.edges
+                    if e.get("kind") == "ramp" and e.get("floor") == 1
+                    and e.get("floorTo", 1) == 1
+                    and e.get("building") == "M.A.E Building"
+                    and e.get("pwdAllowed") is True and e["a"] != e["b"]]
         keywords: List[str] = []
         if "m.a.e" in b or "mae" in b:
             keywords = ["m.a.e west pwd ramp", "m.a.e centre pwd ramp", "m.a.e east pwd ramp"]
@@ -1760,6 +1890,8 @@ class CampusGraphService:
             if w == float("inf"):
                 continue
             for entry, exit_ in ((r["a"], r["b"]), (r["b"], r["a"])):
+                if getattr(self, "_calibrated_12g2", False) and r.get("oneway") and entry != r["a"]:
+                    continue
                 to_entry = self._shortest_path(sources, [entry], mode)
                 if not to_entry:
                     continue
@@ -1795,6 +1927,8 @@ class CampusGraphService:
         targets: List[int],
         mode: Dict[str, Any],
     ) -> Optional[Dict[str, Any]]:
+        if getattr(self, "_calibrated_12g2", False) and (mode.get("avoidStairs") or mode.get("preferRamps")):
+            return self._shortest_path(sources, targets, mode)
         if mode.get("avoidStairs") or mode.get("preferRamps"):
             from_bldg = from_loc.get("building")
             to_bldg = to_loc.get("building") if to_loc else None
@@ -1838,6 +1972,11 @@ class CampusGraphService:
                 if via_from:
                     return via_from
 
+        if getattr(self, "_calibrated_12g2", False) and not emergency and not (mode.get("avoidStairs") or mode.get("preferRamps")) and to_loc and (from_loc.get("building") in JAVIER_AREA) != (to_loc.get("building") in JAVIER_AREA):
+            lobby = self.tags.get(JAVIER_LOBBY_TAG)
+            if lobby is None:
+                return None
+            return self._shortest_path_via(sources, lobby, targets, mode)
         return self._shortest_path(sources, targets, mode)
 
     def _building_at(self, coord: List[float]) -> Optional[str]:
@@ -1922,6 +2061,12 @@ class CampusGraphService:
 
         if not from_loc or (not emergency and not to_loc):
             return None
+        if getattr(self, "_calibrated_12g2", False):
+            # Preview uses the validated strict Floor 1 PWD contract, never legacy upper-floor stairs fallback.
+            if pwd and ((from_loc.get("floor") or 1) != 1 or (to_loc and (to_loc.get("floor") or 1) != 1)):
+                return None
+            if from_loc.get("id") not in self.locations_by_id or (not emergency and to_loc.get("id") not in self.locations_by_id):
+                return None
 
         src = self._resolve_nodes(from_loc)
         if not src["ids"]:
@@ -1962,7 +2107,10 @@ class CampusGraphService:
                     (x for x in self.site_features if (x.get("properties") or {}).get("name") == name),
                     None,
                 )
-                exits.append({"name": name, "ids": self._nodes_near_geometry(f["geometry"], slack=0.5) if f else []})
+                if getattr(self, "_calibrated_12g2", False) and name == "Gate 1":
+                    exits.append({"name": "Gate 1 Exit", "ids": [self.tags["anchor:gate:Gate 1 Exit"]]})
+                else:
+                    exits.append({"name": name, "ids": self._nodes_near_geometry(f["geometry"], slack=0.5) if f else []})
             targets = [nid for e in exits for nid in e["ids"]]
             if not targets:
                 return None

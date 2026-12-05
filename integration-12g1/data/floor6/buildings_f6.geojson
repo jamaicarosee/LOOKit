@@ -1,0 +1,609 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 6000,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 6,
+        "level": "6",
+        "type": "room",
+        "code": "F6-MAE-E601",
+        "label": "E601",
+        "name": "E601",
+        "full_name": "Room E601 Lecture Hall",
+        "building": "M.A.E Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#E67E22",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09978818290537,
+              14.57262995154952
+            ],
+            [
+              121.09980617048917,
+              14.57267988566157
+            ],
+            [
+              121.0997426220834,
+              14.57270098904989
+            ],
+            [
+              121.0997246344996,
+              14.57265105493784
+            ],
+            [
+              121.09978818290537,
+              14.57262995154952
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 6001,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 6,
+        "level": "6",
+        "type": "room",
+        "code": "F6-MAE-E602",
+        "label": "E602",
+        "name": "E602",
+        "full_name": "Room E602 Lecture Hall",
+        "building": "M.A.E Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#E67E22",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.0997246344996,
+              14.57265105493784
+            ],
+            [
+              121.0997426220834,
+              14.57270098904989
+            ],
+            [
+              121.0996790736776,
+              14.57272209243821
+            ],
+            [
+              121.0996610860938,
+              14.57267215832616
+            ],
+            [
+              121.0997246344996,
+              14.57265105493784
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 6002,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 6,
+        "level": "6",
+        "type": "room",
+        "code": "F6-MAE-E603",
+        "label": "E603",
+        "name": "E603",
+        "full_name": "Room E603 Lecture Hall",
+        "building": "M.A.E Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#E67E22",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.0996610860938,
+              14.57267215832616
+            ],
+            [
+              121.0996790736776,
+              14.57272209243821
+            ],
+            [
+              121.09961552527182,
+              14.572743195826535
+            ],
+            [
+              121.09959753768801,
+              14.572693261714484
+            ],
+            [
+              121.0996610860938,
+              14.57267215832616
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 6003,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 6,
+        "level": "6",
+        "type": "room",
+        "code": "F6-MAE-E604",
+        "label": "E604",
+        "name": "E604",
+        "full_name": "Room E604 Lecture Hall",
+        "building": "M.A.E Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#E67E22",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09959753768801,
+              14.572693261714484
+            ],
+            [
+              121.09961552527182,
+              14.572743195826535
+            ],
+            [
+              121.09955198552504,
+              14.57276429633934
+            ],
+            [
+              121.09953399794124,
+              14.572714362227288
+            ],
+            [
+              121.09959753768801,
+              14.572693261714484
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 6004,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 6,
+        "level": "6",
+        "type": "room",
+        "code": "F6-MAE-E605",
+        "label": "E605",
+        "name": "E605",
+        "full_name": "Room E605 Lecture Hall",
+        "building": "M.A.E Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#E67E22",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09953399794124,
+              14.572714362227288
+            ],
+            [
+              121.09955198552504,
+              14.57276429633934
+            ],
+            [
+              121.09948843711925,
+              14.572785399727664
+            ],
+            [
+              121.09947044953545,
+              14.572735465615612
+            ],
+            [
+              121.09953399794124,
+              14.572714362227288
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 6005,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 6,
+        "level": "6",
+        "type": "room",
+        "code": "F6-MAE-E606",
+        "label": "E606",
+        "name": "E606",
+        "full_name": "Room E606 Lecture Hall",
+        "building": "M.A.E Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#E67E22",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09947044953545,
+              14.572735465615612
+            ],
+            [
+              121.09948843711925,
+              14.572785399727664
+            ],
+            [
+              121.09942488871346,
+              14.572806503115983
+            ],
+            [
+              121.09940690112965,
+              14.572756569003932
+            ],
+            [
+              121.09947044953545,
+              14.572735465615612
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 6006,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 6,
+        "level": "6",
+        "type": "room",
+        "code": "F6-MAE-E607",
+        "label": "E607",
+        "name": "E607",
+        "full_name": "Room E607 Lecture Hall",
+        "building": "M.A.E Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#E67E22",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09940690112965,
+              14.572756569003932
+            ],
+            [
+              121.09942488871346,
+              14.572806503115983
+            ],
+            [
+              121.09936213693574,
+              14.572827341957126
+            ],
+            [
+              121.09934414935194,
+              14.572777407845075
+            ],
+            [
+              121.09940690112965,
+              14.572756569003932
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 6007,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 6,
+        "level": "6",
+        "type": "room",
+        "code": "F6-MAE-E608",
+        "label": "E608",
+        "name": "E608",
+        "full_name": "Room E608 Lecture Hall",
+        "building": "M.A.E Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#E67E22",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09934414935194,
+              14.572777407845075
+            ],
+            [
+              121.09936213693574,
+              14.572827341957126
+            ],
+            [
+              121.09929858852995,
+              14.57284844534545
+            ],
+            [
+              121.09928060094614,
+              14.5727985112334
+            ],
+            [
+              121.09934414935194,
+              14.572777407845075
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 6008,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 6,
+        "level": "6",
+        "type": "room",
+        "code": "F6-MAE-FACCR1",
+        "label": "FACULTY CR 1",
+        "name": "FACULTY CR 1",
+        "full_name": "MAE Faculty Restroom 1",
+        "building": "M.A.E Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#E67E22",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch",
+        "label_slot": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09928060094614,
+              14.5727985112334
+            ],
+            [
+              121.09929858852995,
+              14.57284844534545
+            ],
+            [
+              121.09928429251988,
+              14.572853192817055
+            ],
+            [
+              121.09926630493608,
+              14.572803258705003
+            ],
+            [
+              121.09928060094614,
+              14.5727985112334
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 6009,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 6,
+        "level": "6",
+        "type": "room",
+        "code": "F6-MAE-FACCR2",
+        "label": "FACULTY CR 2",
+        "name": "FACULTY CR 2",
+        "full_name": "MAE Faculty Restroom 2",
+        "building": "M.A.E Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#E67E22",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch",
+        "label_slot": 2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09926630493608,
+              14.572803258705003
+            ],
+            [
+              121.09928429251988,
+              14.572853192817055
+            ],
+            [
+              121.09926919988175,
+              14.572858204835837
+            ],
+            [
+              121.09925121229794,
+              14.572808270723785
+            ],
+            [
+              121.09926630493608,
+              14.572803258705003
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 6010,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 6,
+        "level": "6",
+        "type": "room",
+        "code": "F6-MAE-GCR",
+        "label": "GENT'S CR",
+        "name": "GENT'S CR",
+        "full_name": "MAE Gent's Restroom",
+        "building": "M.A.E Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#E67E22",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch",
+        "label_slot": 3
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09925121229794,
+              14.572808270723785
+            ],
+            [
+              121.09926919988175,
+              14.572858204835837
+            ],
+            [
+              121.09923742134936,
+              14.572868757967752
+            ],
+            [
+              121.09921943376555,
+              14.5728188238557
+            ],
+            [
+              121.09925121229794,
+              14.572808270723785
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 6011,
+      "properties": {
+        "feature_type": "room",
+        "indoor": "room",
+        "floor_level": 6,
+        "level": "6",
+        "type": "room",
+        "code": "F6-MAE-LCR",
+        "label": "LADY'S CR",
+        "name": "LADY'S CR",
+        "full_name": "MAE Lady's Restroom",
+        "building": "M.A.E Building",
+        "base_height": 0,
+        "height": 3.5,
+        "clearance": 3.5,
+        "color": "#E67E22",
+        "outline_color": "#5F6368",
+        "fill-extrusion-opacity": 0.6,
+        "campus": "Rizal Technological University - Pasig Branch",
+        "label_slot": 4
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09921943376555,
+              14.5728188238557
+            ],
+            [
+              121.09923742134936,
+              14.572868757967752
+            ],
+            [
+              121.0992048548479,
+              14.572879572771335
+            ],
+            [
+              121.0991868672641,
+              14.572829638659282
+            ],
+            [
+              121.09921943376555,
+              14.5728188238557
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

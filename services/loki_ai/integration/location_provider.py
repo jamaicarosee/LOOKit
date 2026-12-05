@@ -12,10 +12,13 @@ GRAPH_FIELDS = ('id','name','fullName','type','building','floor','floors','code'
 class GraphData:
     records: tuple
     items: tuple
+    # Internal identity evidence; never included in public catalog item JSON.
+    verified_identities: tuple = ()
 
 
 def adapt_graph(rows):
     records, items, seen = [], [], set()
+    observed_identities = {}
     for row in rows:
         if row.get('type') not in SEARCHABLE:
             continue
@@ -26,6 +29,8 @@ def adapt_graph(rows):
         if graph_id in seen:
             raise CatalogUnavailable('Duplicate searchable graph ID')
         seen.add(graph_id)
+        if 'dbId' in row and 'legacyCode' in row:
+            observed_identities[graph_id] = (row['dbId'], row['legacyCode'])
         kind = row['type']
         raw_code = text(row.get('code'))
         # GeoJSON room IDs carry floor and duplicate suffix; raw code often does not.
@@ -38,7 +43,18 @@ def adapt_graph(rows):
         items.append((rid, encode({k: row[k] for k in GRAPH_FIELDS if k in row})))
     if not records:
         raise CatalogUnavailable('No searchable locations in active graph')
-    return GraphData(tuple(sorted(records,key=lambda r:r.id)), tuple(sorted(items)))
+    verified = ()
+    if observed_identities:
+        from services.calibrated_db_preview import EXPECTED
+        expected = {r['candidate_code']: (r['legacy_id'], r['legacy_code'])
+                    for r in EXPECTED}
+        # Trust only the complete audited identity set from the preview loader.
+        # Other graph sources retain the original strict relationship matching.
+        if seen == set(expected) and observed_identities == expected:
+            verified = tuple(sorted((str(dbid), 'location:' + canonical, legacy)
+                                    for canonical, (dbid, legacy) in expected.items()
+                                    if dbid is not None))
+    return GraphData(tuple(sorted(records,key=lambda r:r.id)), tuple(sorted(items)), verified)
 
 
 def active_graph_rows():

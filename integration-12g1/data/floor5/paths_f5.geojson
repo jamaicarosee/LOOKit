@@ -1,0 +1,620 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 5500,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 5,
+        "level": "5",
+        "name": "MAE 5th-Floor Main Corridor",
+        "building": "M.A.E Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p5",
+        "_editor_index": 0,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09983814084663,
+            14.572683698415444
+          ],
+          [
+            121.09977904316717,
+            14.572703323790194
+          ],
+          [
+            121.09971548610238,
+            14.572724430054027
+          ],
+          [
+            121.0996519376966,
+            14.572745533442347
+          ],
+          [
+            121.09958839794983,
+            14.572766633955153
+          ],
+          [
+            121.09952484954404,
+            14.572787737343477
+          ],
+          [
+            121.09946130113825,
+            14.572808840731797
+          ],
+          [
+            121.0993981597055,
+            14.572829808971015
+          ],
+          [
+            121.09933500095474,
+            14.572850782961263
+          ],
+          [
+            121.09929607874682,
+            14.572863708391223
+          ],
+          [
+            121.09928139308171,
+            14.572868585260908
+          ],
+          [
+            121.09925795316694,
+            14.572876369274015
+          ],
+          [
+            121.09922577632052,
+            14.572887054679516
+          ],
+          [
+            121.09918216959323,
+            14.572901535761897
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 5501,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 5,
+        "level": "5",
+        "name": "MAE West Stairs Link",
+        "building": "M.A.E Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p5",
+        "_editor_index": 1,
+        "_calibration_status": "review",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09983814084663,
+            14.572683698415444
+          ],
+          [
+            121.09983349829523,
+            14.572670810543226
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 5502,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 5,
+        "level": "5",
+        "name": "MAE East Stairs Link",
+        "building": "M.A.E Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p5",
+        "_editor_index": 2,
+        "_calibration_status": "review",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09918216959323,
+            14.572901535761897
+          ],
+          [
+            121.09917752704185,
+            14.572888647889679
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 5503,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 5,
+        "level": "5",
+        "name": "MAE Entrance — E501",
+        "building": "M.A.E Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p5",
+        "_editor_index": 3,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09977904316717,
+            14.572703323790194
+          ],
+          [
+            121.09977440061579,
+            14.572690435917975
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 5504,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 5,
+        "level": "5",
+        "name": "MAE Entrance — E502",
+        "building": "M.A.E Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p5",
+        "_editor_index": 4,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09971548610238,
+            14.572724430054027
+          ],
+          [
+            121.099710843551,
+            14.57271154218181
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 5505,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 5,
+        "level": "5",
+        "name": "MAE Entrance — E503",
+        "building": "M.A.E Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p5",
+        "_editor_index": 5,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.0996519376966,
+            14.572745533442347
+          ],
+          [
+            121.0996472951452,
+            14.57273264557013
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 5506,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 5,
+        "level": "5",
+        "name": "MAE Entrance — E504",
+        "building": "M.A.E Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p5",
+        "_editor_index": 6,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09958839794983,
+            14.572766633955153
+          ],
+          [
+            121.09958375539843,
+            14.572753746082935
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 5507,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 5,
+        "level": "5",
+        "name": "MAE Entrance — E505",
+        "building": "M.A.E Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p5",
+        "_editor_index": 7,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09952484954404,
+            14.572787737343477
+          ],
+          [
+            121.09952020699264,
+            14.572774849471259
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 5508,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 5,
+        "level": "5",
+        "name": "MAE Entrance — E506",
+        "building": "M.A.E Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p5",
+        "_editor_index": 8,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09946130113825,
+            14.572808840731797
+          ],
+          [
+            121.09945665858686,
+            14.572795952859579
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 5509,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 5,
+        "level": "5",
+        "name": "MAE Entrance — E507",
+        "building": "M.A.E Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p5",
+        "_editor_index": 9,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.0993981597055,
+            14.572829808971015
+          ],
+          [
+            121.09939351715411,
+            14.572816921098797
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 5510,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 5,
+        "level": "5",
+        "name": "MAE Entrance — E508",
+        "building": "M.A.E Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p5",
+        "_editor_index": 10,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09933500095474,
+            14.572850782961263
+          ],
+          [
+            121.09933035840335,
+            14.572837895089044
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 5511,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 5,
+        "level": "5",
+        "name": "MAE Entrance — FACULTY CR",
+        "building": "M.A.E Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p5",
+        "_editor_index": 11,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09929607874682,
+            14.572863708391223
+          ],
+          [
+            121.09929143619543,
+            14.572850820519005
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 5512,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 5,
+        "level": "5",
+        "name": "MAE Entrance — FACULTY CR",
+        "building": "M.A.E Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p5",
+        "_editor_index": 12,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09928139308171,
+            14.572868585260908
+          ],
+          [
+            121.09927675053031,
+            14.57285569738869
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 5513,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 5,
+        "level": "5",
+        "name": "MAE Entrance — GENT'S CR",
+        "building": "M.A.E Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p5",
+        "_editor_index": 13,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09925795316694,
+            14.572876369274015
+          ],
+          [
+            121.09925331061554,
+            14.572863481401797
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 5514,
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 5,
+        "level": "5",
+        "name": "MAE Entrance — LADY'S CR",
+        "building": "M.A.E Building",
+        "color": "#BDC3C7",
+        "_editor_dataset": "p5",
+        "_editor_index": 14,
+        "_calibration_status": "global",
+        "_calibration_group": "M.A.E Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09922577632052,
+            14.572887054679516
+          ],
+          [
+            121.09922113376912,
+            14.5728741668073
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 5,
+        "level": "5",
+        "name": "CED Gym to Storage",
+        "building": "CED Building",
+        "color": "#BDC3C7",
+        "center_path": true,
+        "_editor_dataset": "p5",
+        "_editor_index": 15,
+        "_calibration_status": "linked",
+        "_calibration_group": "CED Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.09914581153483,
+            14.572951383640735
+          ],
+          [
+            121.09913118937558,
+            14.572908101989116
+          ],
+          [
+            121.09909818771918,
+            14.572917318883457
+          ],
+          [
+            121.099072051069,
+            14.572924618478972
+          ],
+          [
+            121.09904757782728,
+            14.57293145350811
+          ]
+        ]
+      },
+      "id": 5515
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "highway": "footway",
+        "type": "pedestrian_path",
+        "indoor": "corridor",
+        "floor_level": 5,
+        "level": "5",
+        "name": "CED Gym to Stairs",
+        "building": "CED Building",
+        "color": "#BDC3C7",
+        "center_path": true,
+        "round2": true,
+        "_editor_dataset": "p5",
+        "_editor_index": 16,
+        "_calibration_status": "review",
+        "_calibration_group": "CED Building",
+        "_calibration_conflict": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.099072051069,
+            14.572924618478972
+          ],
+          [
+            121.09908667322824,
+            14.572967900130593
+          ],
+          [
+            121.09909520164292,
+            14.572965518265388
+          ],
+          [
+            121.09912600686495,
+            14.572956914804005
+          ]
+        ]
+      },
+      "id": 5516
+    }
+  ]
+}

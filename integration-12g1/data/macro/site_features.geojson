@@ -1,0 +1,189 @@
+{
+  "type": "FeatureCollection",
+  "name": "rtu_site_features",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Parking 1",
+        "label": "Parking 1",
+        "category": "parking",
+        "color": "#B8BEC4",
+        "height": 0.2,
+        "campus": "Rizal Technological University - Pasig Branch",
+        "role": "parking"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.09996366476621,
+              14.572557969168583
+            ],
+            [
+              121.09999741077223,
+              14.572651649168327
+            ],
+            [
+              121.0998732753389,
+              14.572692872519594
+            ],
+            [
+              121.09983952933287,
+              14.572599192519851
+            ],
+            [
+              121.09996366476621,
+              14.572557969168583
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Parking 2",
+        "label": "Parking 2",
+        "category": "parking",
+        "color": "#B8BEC4",
+        "height": 0.2,
+        "campus": "Rizal Technological University - Pasig Branch",
+        "role": "parking"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.10012595223654,
+              14.572823119720516
+            ],
+            [
+              121.1002020621013,
+              14.573053546721257
+            ],
+            [
+              121.10004917626348,
+              14.573100004568127
+            ],
+            [
+              121.09997306639873,
+              14.572869577567387
+            ],
+            [
+              121.10012595223654,
+              14.572823119720516
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Gate 1",
+        "label": "Gate 1",
+        "category": "gate",
+        "color": "#E74C3C",
+        "height": 1.5,
+        "campus": "Rizal Technological University - Pasig Branch",
+        "role": "entrance/exit",
+        "exit_geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                121.09920744600001,
+                14.573220452000001
+              ],
+              [
+                121.099223446,
+                14.573220452000001
+              ],
+              [
+                121.099223446,
+                14.573236452
+              ],
+              [
+                121.09920744600001,
+                14.573236452
+              ],
+              [
+                121.09920744600001,
+                14.573220452000001
+              ]
+            ]
+          ]
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.10002665672386,
+              14.572664085217209
+            ],
+            [
+              121.10008125736552,
+              14.572815658357232
+            ],
+            [
+              121.10006557591534,
+              14.572820865910883
+            ],
+            [
+              121.10001097527368,
+              14.57266929277086
+            ],
+            [
+              121.10002665672386,
+              14.572664085217209
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Gate 2",
+        "label": "Gate 2",
+        "category": "gate",
+        "color": "#E74C3C",
+        "height": 1.5,
+        "campus": "Rizal Technological University - Pasig Branch",
+        "role": "entrance/exit"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.10017183495748,
+              14.573100136938704
+            ],
+            [
+              121.1001776602073,
+              14.573107044575861
+            ],
+            [
+              121.1000540817996,
+              14.573203683638877
+            ],
+            [
+              121.10004825654977,
+              14.57319677600172
+            ],
+            [
+              121.10017183495748,
+              14.573100136938704
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
