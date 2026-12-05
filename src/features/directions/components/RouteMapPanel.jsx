@@ -595,9 +595,7 @@ export function floorFeatures(data, floor) {
   };
 }
 
-export function fitFloorOverview(map, data, floor, perspective = {}) {
-  if (!map || !data) return;
-
+function getFloorOverviewBounds(data, floor) {
   const selected = floor === 'all' ? [1, 2, 3, 4, 5, 6] : [floor];
   const bounds = new mapboxgl.LngLatBounds();
 
@@ -633,6 +631,50 @@ export function fitFloorOverview(map, data, floor, perspective = {}) {
     }
   }
 
+  return bounds;
+}
+
+// Shared camera boundary for dashboard and navigation.
+export function applyCampusCameraBounds(map, data) {
+  const bounds = getFloorOverviewBounds(data, 'all');
+  if (bounds.isEmpty()) return;
+
+  const margin = 0.0014;
+
+  map.setMaxBounds([
+    [
+      bounds.getWest() - margin,
+      bounds.getSouth() - margin,
+    ],
+    [
+      bounds.getEast() + margin,
+      bounds.getNorth() + margin,
+    ],
+  ]);
+}
+
+function prepareCamera(map) {
+  map.stop();
+  map.resize();
+  map.setPadding({
+    top: 0, bottom: 0, left: 0, right: 0,
+  });
+}
+
+export function fitCampusViewBounds(map, bounds, options) {
+  prepareCamera(map);
+  map.fitBounds(bounds, {
+    ...options,
+    retainPadding: false,
+  });
+}
+
+export function fitFloorOverview(map, data, floor, perspective = {}) {
+  if (!map || !data) return;
+
+  const bounds = getFloorOverviewBounds(data, floor);
+  prepareCamera(map);
+
   if (bounds.isEmpty()) {
     map.easeTo({
       center: RTU_PASIG_CENTER,
@@ -660,6 +702,7 @@ export function fitFloorOverview(map, data, floor, perspective = {}) {
 
   map.fitBounds(bounds, {
     padding,
+    retainPadding: false,
     maxZoom: 19.5,
     pitch: 0,
     bearing: 0,
@@ -1197,10 +1240,14 @@ export default function RouteMapPanel({
             type: 'symbol',
             source: 'lookit-selected-directions',
             minzoom: 18,
-            layout: layout('lookit-route-chevron', 'line'),
+            layout: {
+              ...layout('lookit-route-chevron', 'line'),
+              visibility: 'none',
+            },
           });
         }
 
+        applyCampusCameraBounds(map, dataRef.current);
         setMapLoaded(true);
         map.triggerRepaint();
       } catch {
@@ -1779,7 +1826,7 @@ export default function RouteMapPanel({
       if (pts.length) {
         const [a, b, c, d] = coordsBounds(pts);
 
-        map.fitBounds([[a, b], [c, d]], {
+        fitCampusViewBounds(map, [[a, b], [c, d]], {
           padding: 48,
           duration: 600,
           maxZoom: 20,
@@ -2112,15 +2159,35 @@ export default function RouteMapPanel({
     const map = mapRef.current;
     if (!map || !mapLoaded) return;
 
-    map.stop();
-    map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 });
-
+    pendingRecenterRef.current = false;
     if (guide?.engaged) setFollowMode(false);
 
-    fitFloorOverview(map, dataRef.current, activeFloor, {
-      pitch: map.getPitch(),
-      bearing: map.getBearing(),
-    });
+    const perspective = {
+      pitch: is3D ? 45 : 0,
+      bearing: is3D ? -15 : 0,
+    };
+
+    const points = route
+      ? [route, ...routeChoices].flatMap(r =>
+          (r.legs || [])
+            .filter(l => l.floor === activeFloor)
+            .flatMap(l => l.coords || [])
+        )
+      : [];
+
+    if (points.length) {
+      const [a, b, c, d] = coordsBounds(points);
+      fitCampusViewBounds(map, [[a, b], [c, d]], {
+        padding: 48,
+        duration: 550,
+        maxZoom: 20,
+        ...perspective,
+      });
+    } else {
+      fitFloorOverview(
+        map, dataRef.current, activeFloor, perspective
+      );
+    }
   };
 
   const zoom = dir => () => (

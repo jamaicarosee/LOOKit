@@ -31,7 +31,7 @@ export default function DashboardDesktopView({
   } = useDashboardState();
 
   const [mapReady, setMapReady] = useState(false);
-  const [isMapZoomed, setIsMapZoomed] = useState(false);
+  const [overviewOpacity, setOverviewOpacity] = useState(1);
 
   const handleMapReady = useCallback(() => {
     setMapReady(true);
@@ -75,15 +75,19 @@ export default function DashboardDesktopView({
       {/* 4. Map Workspace with Floating Animated Header */}
       <div className="relative flex-1 min-h-0 w-full overflow-hidden flex flex-col">
 
-        <DesktopCampusHeader
-          isHidden={isMapZoomed || activeFilter !== 'all'}
-        />
+        <div
+          className="absolute inset-0 z-10 pointer-events-none transition-opacity duration-200 ease-out motion-reduce:transition-none"
+          style={{ opacity: activeFilter === 'all' ? overviewOpacity : 0 }}
+          aria-hidden={activeFilter !== 'all' || overviewOpacity === 0}
+        >
+          <DesktopCampusHeader isHidden={false} />
+        </div>
 
         <CampusFloorExplorer
           lokiFloor={lokiFloor}
           activeFilter={activeFilter}
           onMapReady={handleMapReady}
-          onZoomStateChange={setIsMapZoomed}
+          onOverviewOpacityChange={setOverviewOpacity}
         />
 
         <SkeletonFadeOverlay visible={loading} className="z-40">

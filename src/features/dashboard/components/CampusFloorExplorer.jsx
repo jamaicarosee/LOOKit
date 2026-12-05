@@ -4,7 +4,12 @@ import mapboxgl from 'mapbox-gl';
 import { Plus, Minus, Compass, Layers } from 'lucide-react';
 import { fetchRendererData } from '../../navigation/services/rendererDataService';
 import { MAPBOX_TOKEN, RTU_PASIG_CENTER } from '../../navigation/constants';
-import { floorFeatures, fitFloorOverview } from '../../directions/components/RouteMapPanel';
+import {
+  floorFeatures,
+  fitFloorOverview,
+  applyCampusCameraBounds,
+  fitCampusViewBounds,
+} from '../../directions/components/RouteMapPanel';
 
 const FLOORS = [1, 2, 3, 4, 5, 6];
 const EMPTY = { type: 'FeatureCollection', features: [] };
@@ -33,7 +38,36 @@ function explorerFeatures(data, selected) {
   }) };
 }
 
-export default function CampusFloorExplorer({ activeFilter = "all", onMapReady, onZoomStateChange, lokiFloor }) {
+function fitDashboardOverview(map, data, floor, is3D) {
+  const perspective = {
+    pitch: is3D ? 45 : 0,
+    bearing: is3D ? -15 : 0,
+  };
+
+  if (floor === 'all') {
+    const { clientWidth, clientHeight } = map.getContainer();
+
+    const side = Math.min(48, Math.round(clientWidth * 0.08));
+    const top = Math.min(140, Math.round(clientHeight * 0.24));
+    const bottom = Math.min(40, Math.round(clientHeight * 0.07));
+
+    fitFloorOverview(map, data, floor, {
+      ...perspective,
+      maxZoom: 18.15,
+      padding: {
+        top,
+        bottom,
+        left: side,
+        right: side,
+      },
+    });
+    return;
+  }
+
+  fitFloorOverview(map, data, floor, perspective);
+}
+
+export default function CampusFloorExplorer({ activeFilter = "all", onMapReady, onZoomStateChange, onOverviewOpacityChange, lokiFloor }) {
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const dataRef = useRef(null);
@@ -79,11 +113,20 @@ export default function CampusFloorExplorer({ activeFilter = "all", onMapReady, 
     } catch (e) { setError('The floor map could not be initialized.'); return undefined; }
     mapRef.current = map;
     const handleZoom = () => {
-      onZoomStateChange?.(map.getZoom() > 18.5);
+      const zoom = map.getZoom();
+
+      onZoomStateChange?.(zoom > 18.5);
+
+      const opacity = Math.max(
+        0,
+        Math.min(1, (18.85 - zoom) / 0.60)
+      );
+
+      onOverviewOpacityChange?.(opacity);
     };
 
     map.on('zoom', handleZoom);
-    onZoomStateChange?.(map.getZoom() > 18.5);
+    handleZoom();
     const observer = new ResizeObserver(() => { if (!disposed) map.resize(); });
     observer.observe(containerRef.current);
     map.on('load', async () => {
@@ -101,6 +144,7 @@ export default function CampusFloorExplorer({ activeFilter = "all", onMapReady, 
         map.addLayer({ id: 'explorer-extruded', type: 'fill-extrusion', source: 'explorer-floor', paint: { 'fill-extrusion-color': ['coalesce', ['get', 'color'], '#D5D8DC'], 'fill-extrusion-base': ['get', 'explorerBase'], 'fill-extrusion-height': ['get', 'explorerTop'], 'fill-extrusion-opacity': 0.85 } });
         map.addLayer({ id: 'explorer-labels', type: 'symbol', source: 'explorer-floor', layout: { 'text-field': ['get', 'explorerLabel'], 'text-size': 11, 'text-max-width': 10 }, paint: { 'text-color': '#24364A', 'text-halo-color': '#FFFFFF', 'text-halo-width': 1.5 } });
         map.addLayer({ id: 'explorer-establishment-labels', type: 'symbol', source: 'explorer-establishments', layout: { visibility: 'none', 'text-field': ['coalesce', ['get', 'label'], ['get', 'name']], 'text-font': ['Open Sans Bold', 'Arial Unicode MS Bold'], 'text-size': 12, 'text-max-width': 12, 'text-allow-overlap': false }, paint: { 'text-color': '#24364A', 'text-halo-color': '#FFFFFF', 'text-halo-width': 2 } });
+        applyCampusCameraBounds(map, data);
         setReady(true);
       } catch (e) { if (!disposed) setError('Unable to load campus floor data. Please reload and try again.'); console.error(e); }
     });
@@ -122,7 +166,6 @@ export default function CampusFloorExplorer({ activeFilter = "all", onMapReady, 
     map.setLayoutProperty('explorer-establishment-labels', 'visibility', floor === 'all' ? 'visible' : 'none');
     map.setLayoutProperty('explorer-flat', 'visibility', is3D ? 'none' : 'visible');
     map.setLayoutProperty('explorer-extruded', 'visibility', is3D ? 'visible' : 'none');
-    fitFloorOverview(map, dataRef.current, floor, { pitch: is3D ? 45 : 0, bearing: is3D ? -15 : 0 });
   }, [ready, floor, is3D]);
 
   useEffect(() => {
@@ -136,14 +179,35 @@ export default function CampusFloorExplorer({ activeFilter = "all", onMapReady, 
     const color = match ? ['case', match, original, '#D5D8DC'] : original;
     map.setPaintProperty('explorer-flat', 'fill-color', color);
     map.setPaintProperty('explorer-extruded', 'fill-extrusion-color', color);
-    if (!allowed) { fitFloorOverview(map, dataRef.current, floor, { pitch: map.getPitch(), bearing: map.getBearing() }); return; }
+    const perspective = {
+      pitch: is3D ? 45 : 0,
+      bearing: is3D ? -15 : 0,
+    };
+    if (!allowed) {
+      fitDashboardOverview(map, dataRef.current, floor, is3D);
+      return;
+    }
     const bounds = new mapboxgl.LngLatBounds();
     const add = coords => { if (!Array.isArray(coords)) return; if (typeof coords[0] === 'number') bounds.extend(coords.slice(0,2)); else coords.forEach(add); };
     explorerFeatures(dataRef.current, floor).features.filter(f => allowed.includes(f.properties?.building || f.properties?.name)).forEach(f => add(f.geometry?.coordinates));
-    if (!bounds.isEmpty()) map.fitBounds(bounds, { padding: 42, maxZoom: 19.5, pitch: map.getPitch(), bearing: map.getBearing(), duration: 550 });
+    if (!bounds.isEmpty()) {
+      fitCampusViewBounds(map, bounds, {
+        padding: 42,
+        maxZoom: 19.5,
+        duration: 550,
+        ...perspective,
+      });
+    } else {
+      fitFloorOverview(map, dataRef.current, floor, perspective);
+    }
   }, [ready, floor, activeFilter, is3D]);
 
-  const reset = () => { const map = mapRef.current; if (!ready || !map) return; map.stop(); fitFloorOverview(map, dataRef.current, floor, { pitch: map.getPitch(), bearing: map.getBearing() }); };
+  const reset = () => {
+    const map = mapRef.current;
+    if (!ready || !map) return;
+
+    fitDashboardOverview(map, dataRef.current, floor, is3D);
+  };
 
   return <div className="relative flex-1 min-h-0 w-full bg-[#F8F9F9] overflow-hidden">
     <div ref={containerRef} className="absolute inset-0" />
