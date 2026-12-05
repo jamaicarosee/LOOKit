@@ -15,7 +15,7 @@ export const ABOUT_TEXT =
 export const KEY_FEATURES = [
   { id: 'map', icon: MapIcon, title: 'Interactive Campus Map', desc: 'Explore campus buildings and locations.' },
   { id: 'directions', icon: Footprints, title: 'Step-by-step Directions', desc: 'Find routes to your destination.' },
-  { id: 'staff', icon: Users, title: 'Staff Directory', desc: 'Find campus personnel and their offices.' },
+  { id: 'staff', icon: Users, title: 'Employee Directory', desc: 'Find campus personnel and their offices.' },
 ];
 
 export const HOW_TO_USE = [
