@@ -1061,14 +1061,34 @@ class CampusGraphService:
           supabase  use the graph stored in the Supabase tables (location / path_segments) instead.
         If the chosen source is missing or fails, the other one is used.
         """
-        source = (os.getenv("GRAPH_SOURCE") or "geojson").strip().lower()
+        configured_source = os.getenv("GRAPH_SOURCE")
+
+        use_local_default = (
+            not configured_source
+            and (os.getenv("ENV") or "development").strip().lower() == "development"
+            and not os.getenv("RENDER")
+            and not os.getenv("RENDER_SERVICE_ID")
+        )
+
+        local_snapshot = os.path.join(
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+            "integration-12g2",
+            "lookit-local-v7.json",
+        )
+
+        source = (
+            configured_source
+            or ("calibrated12g12_db_active" if use_local_default else "geojson")
+        ).strip().lower()
         self._db_preview_aliases = None
         if source in ("calibrated12g12_db_snapshot", "calibrated12g12_db_active"):
             from services.calibrated_db_preview import verify_snapshot
             active_mode = source == "calibrated12g12_db_active"
             self._loaded = False
             root = Path(__file__).resolve().parent.parent
-            snapshot = os.environ.get("LOOKIT_DB_SNAPSHOT")
+            snapshot = os.environ.get("LOOKIT_DB_SNAPSHOT") or (
+                local_snapshot if use_local_default else None
+            )
             if not snapshot:
                 raise RuntimeError("LOOKIT_DB_SNAPSHOT must be set")
             from hashlib import sha256
