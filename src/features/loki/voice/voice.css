@@ -15,3 +15,6 @@
 
 /* First-use privacy consent only; never an action confirmation. */
 .loki-voice-consent{position:fixed;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(420px,90vw);z-index:152;background:#f8fbff;color:#0b2545;border:1px solid #c9d9e8;border-radius:12px;padding:14px;box-shadow:0 4px 16px #0b25451a;font-size:.875rem}.loki-voice-consent div{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}.loki-voice-consent button{padding:7px 14px;border:1px solid #c9d9e8;border-radius:8px}.loki-voice-consent button:last-child{background:#0b2545;color:white}@media(max-width:1023px){.loki-voice-consent{bottom:calc(85px + env(safe-area-inset-bottom))}}
+
+/* Recognition events indicate activity, not measured amplitude. Keep bars truthful. */
+.loki-voice-stage[data-phase=listening][data-activity=sound] .loki-orb{animation:none;box-shadow:0 0 22px #2588d7,0 0 38px #90d7ff,inset 0 0 10px #90d7ff}
